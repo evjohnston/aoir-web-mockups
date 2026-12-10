@@ -40,6 +40,7 @@ class AoIR_SPIR_CLI {
 		wp_defer_term_counting( true );
 		$progress = WP_CLI\Utils\make_progress_bar( 'Importing SPIR papers', count( $papers ) );
 		$count    = array( 'created' => 0, 'updated' => 0 );
+		$GLOBALS['aoir_spir_pdf_errors'] = array();
 		foreach ( $papers as $p ) {
 			$r = aoir_spir_import_paper( $p, $pdfs );
 			if ( is_wp_error( $r ) ) {
@@ -54,6 +55,9 @@ class AoIR_SPIR_CLI {
 		}
 		$progress->finish();
 		wp_defer_term_counting( false );
+		foreach ( $GLOBALS['aoir_spir_pdf_errors'] as $e ) {
+			WP_CLI::warning( $e . ' (paper imported; PDF still links to spir.aoir.org)' );
+		}
 		WP_CLI::success( sprintf( '%d papers created, %d updated.', $count['created'], $count['updated'] ) );
 	}
 }

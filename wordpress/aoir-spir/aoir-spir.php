@@ -2,7 +2,7 @@
 /**
  * Plugin Name: AoIR SPIR archive
  * Description: Selected Papers of Internet Research on aoir.org: a "SPIR paper" content type with authors, keywords, year and type; search and filters; Google Scholar tags; redirects from the old spir.aoir.org addresses. Import the 2,021 bundled papers from Tools → Import SPIR papers.
- * Version: 0.1.0
+ * Version: 0.1.2
  * Requires at least: 6.6
  * Requires PHP: 7.4
  * Author: Association of Internet Researchers

@@ -3,7 +3,7 @@ Theme Name: AoIR Classic
 Theme URI: https://aoir.org/
 Author: Association of Internet Researchers
 Description: Block theme for aoir.org. Black-and-white "Mac Classic" windows, set entirely in Atkinson Hyperlegible, on a solid desktop colour (orange by default). All copy is edited in the block editor; the desktop colour is under Appearance → Editor → Styles → Colors. Includes a Members-only block and a "Members area" page template that work with the Wild Apricot Login plugin.
-Version: 0.1.0
+Version: 0.2.0
 Requires at least: 6.6
 Tested up to: 6.8
 Requires PHP: 7.4
@@ -382,3 +382,11 @@ html.aoir-readable .aoir-people img { filter: none; }
 }
 .aoir-dragging { z-index: 40; position: relative; box-shadow: 8px 8px 0 var(--aoir-ink) !important; }
 .aoir-dragging .aoir-titlebar { cursor: grabbing; }
+
+/* Readable view sits beside Log in, not in the middle of the menu bar */
+.aoir-menubar { justify-content: flex-start !important; }
+.aoir-menubar .aoir-readable-toggle { margin-left: auto; }
+.aoir-menubar > .wp-block-loginout { margin-left: 0; }
+.aoir-menubar > :first-child + .wp-block-loginout { margin-left: auto; }
+/* several categories in the Type column wrap neatly */
+.finder .aoir-finder-row .wp-block-post-terms { white-space: normal; }

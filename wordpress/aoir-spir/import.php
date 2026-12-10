@@ -90,10 +90,12 @@ function aoir_spir_import_paper( array $p, $pdfs = false ) {
 	update_post_meta( $id, 'spir_pdf_url', $p['pdf_url'] );
 	update_post_meta( $id, 'spir_doi', preg_replace( '#^https?://(dx\.)?doi\.org/#', '', $p['doi'] ) );
 
+	// A PDF that won't copy doesn't undo the paper: it's imported, and the PDF button
+	// keeps pointing at spir.aoir.org until the copy succeeds on a later run.
 	if ( $pdfs && $p['pdf_url'] && ! get_post_meta( $id, 'spir_pdf_id', true ) ) {
 		$pdf = aoir_spir_attach_pdf( $id, $p );
 		if ( is_wp_error( $pdf ) ) {
-			return $pdf;
+			$GLOBALS['aoir_spir_pdf_errors'][] = $pdf->get_error_message();
 		}
 	}
 	return $result;
@@ -107,9 +109,21 @@ function aoir_spir_attach_pdf( $post_id, array $p ) {
 	require_once ABSPATH . 'wp-admin/includes/file.php';
 	require_once ABSPATH . 'wp-admin/includes/media.php';
 	require_once ABSPATH . 'wp-admin/includes/image.php';
-	$tmp = download_url( str_replace( '/article/view/', '/article/download/', $p['pdf_url'] ), 120 );
-	if ( is_wp_error( $tmp ) ) {
-		return new WP_Error( 'aoir_spir_pdf', 'PDF ' . $p['id'] . ': ' . $tmp->get_error_message() );
+	// spir.aoir.org refuses requests that identify as "WordPress" (403), so name ourselves.
+	$url = str_replace( '/article/view/', '/article/download/', $p['pdf_url'] );
+	$tmp = wp_tempnam( 'spir-' . $p['id'] . '.pdf' );
+	$res = wp_safe_remote_get( $url, array(
+		'timeout'    => 120,
+		'stream'     => true,
+		'filename'   => $tmp,
+		'user-agent' => 'AoIR-SPIR-importer/0.1 (+' . home_url( '/spir/' ) . ')',
+	) );
+	$code = is_wp_error( $res ) ? 0 : wp_remote_retrieve_response_code( $res );
+	$type = is_wp_error( $res ) ? '' : (string) wp_remote_retrieve_header( $res, 'content-type' );
+	if ( 200 !== $code || false === strpos( $type, 'pdf' ) ) {
+		wp_delete_file( $tmp );
+		$why = is_wp_error( $res ) ? $res->get_error_message() : ( 200 !== $code ? 'HTTP ' . $code : 'not a PDF (' . $type . ')' );
+		return new WP_Error( 'aoir_spir_pdf', 'PDF ' . $p['id'] . ': ' . $why );
 	}
 	$att = media_handle_sideload( array( 'name' => 'spir-' . $p['year'] . '-' . $p['id'] . '.pdf', 'tmp_name' => $tmp ), $post_id, $p['title'] );
 	if ( is_wp_error( $att ) ) {
@@ -145,17 +159,18 @@ function aoir_spir_import_page() {
 		var go = document.getElementById('aoir-spir-go'), bar = document.getElementById('aoir-spir-bar'),
 			status = document.getElementById('aoir-spir-status'), errs = document.getElementById('aoir-spir-errors');
 		var total = <?php echo (int) $total; ?>, nonce = '<?php echo esc_js( wp_create_nonce( 'aoir_spir_import' ) ); ?>';
-		var made = 0, updated = 0, failed = 0;
+		var made = 0, updated = 0, failed = 0, pdfFailed = 0;
 		function step(offset, pdfs) {
 			var body = new FormData();
 			body.append('action', 'aoir_spir_import_batch'); body.append('_ajax_nonce', nonce);
 			body.append('offset', offset); body.append('pdfs', pdfs ? '1' : '');
 			fetch(ajaxurl, { method: 'POST', body: body, credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (r) {
 				if (!r.success) throw new Error(r.data || 'Import failed');
-				made += r.data.created; updated += r.data.updated; failed += r.data.errors.length;
+				made += r.data.created; updated += r.data.updated; failed += r.data.errors.length; pdfFailed += r.data.pdf_errors.length;
 				r.data.errors.forEach(function (e) { var li = document.createElement('li'); li.textContent = e; errs.appendChild(li); });
+				r.data.pdf_errors.forEach(function (e) { var li = document.createElement('li'); li.textContent = e + ' (paper imported; PDF still links to spir.aoir.org)'; errs.appendChild(li); });
 				bar.value = r.data.next;
-				status.textContent = 'Imported ' + r.data.next + ' of ' + total + ' (' + made + ' new, ' + updated + ' updated' + (failed ? ', ' + failed + ' problems' : '') + ').';
+				status.textContent = 'Imported ' + r.data.next + ' of ' + total + ' (' + made + ' new, ' + updated + ' updated' + (failed ? ', ' + failed + ' problems' : '') + (pdfFailed ? ', ' + pdfFailed + ' PDFs not copied' : '') + ').';
 				if (r.data.next < total) step(r.data.next, pdfs);
 				else { status.textContent += ' Done. Go to Settings → Permalinks and press Save if /spir/ shows "not found".'; go.disabled = false; }
 			}).catch(function (e) {
@@ -164,7 +179,7 @@ function aoir_spir_import_page() {
 			});
 		}
 		go.addEventListener('click', function () {
-			go.disabled = true; bar.hidden = false; errs.innerHTML = ''; made = updated = failed = 0;
+			go.disabled = true; bar.hidden = false; errs.innerHTML = ''; made = updated = failed = pdfFailed = 0;
 			status.textContent = 'Starting…';
 			step(0, document.getElementById('aoir-spir-pdfs').checked);
 		});
@@ -186,7 +201,8 @@ add_action( 'wp_ajax_aoir_spir_import_batch', function () {
 		set_time_limit( 300 ); // phpcs:ignore Squiz.PHP.DiscouragedFunctions
 	}
 	wp_defer_term_counting( true );
-	$out = array( 'created' => 0, 'updated' => 0, 'errors' => array(), 'next' => $offset + count( $papers ) );
+	$out = array( 'created' => 0, 'updated' => 0, 'errors' => array(), 'pdf_errors' => array(), 'next' => $offset + count( $papers ) );
+	$GLOBALS['aoir_spir_pdf_errors'] = array();
 	foreach ( $papers as $p ) {
 		$r = aoir_spir_import_paper( $p, $pdfs );
 		if ( is_wp_error( $r ) ) {
@@ -196,6 +212,7 @@ add_action( 'wp_ajax_aoir_spir_import_batch', function () {
 		}
 	}
 	wp_defer_term_counting( false );
+	$out['pdf_errors'] = $GLOBALS['aoir_spir_pdf_errors'];
 	if ( ! $papers ) {
 		$out['next'] = count( aoir_spir_load_papers() );
 	}

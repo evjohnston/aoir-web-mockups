@@ -38,15 +38,32 @@ function aoir_starter_content( $page ) {
 	return str_replace( '{{home}}', trailingslashit( home_url() ), $content );
 }
 
+/** Is this an old page imported from the Divi site, still in its Divi layout? */
+function aoir_is_divi_page( $post ) {
+	return $post && false !== strpos( $post->post_content, '[et_pb_' );
+}
+
 /**
- * Create every starter page that doesn't exist yet.
+ * Create every starter page that doesn't exist yet. With $replace_divi, starter pages
+ * that exist only as an old Divi import get the new version; the old text is kept as a
+ * revision and in the "_aoir_original_content" field. Pages anyone has rebuilt are left alone.
  *
- * @return array Created page titles.
+ * @return array Titles of pages created or replaced.
  */
-function aoir_build_starter_pages() {
+function aoir_build_starter_pages( $replace_divi = false ) {
 	$made = array();
 	foreach ( aoir_starter_pages() as $page ) {
-		if ( get_page_by_path( aoir_starter_path( $page ) ) ) {
+		$existing = get_page_by_path( aoir_starter_path( $page ) );
+		if ( $existing ) {
+			if ( $replace_divi && aoir_is_divi_page( $existing ) ) {
+				update_post_meta( $existing->ID, '_aoir_original_content', wp_slash( $existing->post_content ) );
+				wp_update_post( wp_slash( array( 'ID' => $existing->ID, 'post_content' => aoir_starter_content( $page ) ) ) );
+				if ( $page['template'] ) {
+					update_post_meta( $existing->ID, '_wp_page_template', $page['template'] );
+				}
+				/* translators: %s: page title */
+				$made[] = sprintf( __( '%s (old Divi version replaced)', 'aoir-classic' ), $page['title'] );
+			}
 			continue;
 		}
 		$parent = 0;
@@ -91,12 +108,22 @@ function aoir_build_starter_pages() {
 	return $made;
 }
 
-/* Build on activation. Runs on the first admin page load after switching themes. */
-add_action( 'after_switch_theme', function () {
+/*
+ * Build on activation, and again whenever a new version of the theme is uploaded,
+ * so pages added in an update appear without anyone pressing a button.
+ */
+function aoir_run_setup() {
 	if ( ! current_user_can( 'publish_pages' ) ) {
 		return;
 	}
-	set_transient( 'aoir_setup_built', aoir_build_starter_pages(), 10 * MINUTE_IN_SECONDS );
+	set_transient( 'aoir_setup_built', aoir_build_starter_pages( true ), 10 * MINUTE_IN_SECONDS );
+	update_option( 'aoir_classic_built_version', AOIR_CLASSIC_VERSION );
+}
+add_action( 'after_switch_theme', 'aoir_run_setup' );
+add_action( 'admin_init', function () {
+	if ( get_option( 'aoir_classic_built_version' ) !== AOIR_CLASSIC_VERSION && ! wp_doing_ajax() ) {
+		aoir_run_setup();
+	}
 } );
 
 add_action( 'admin_notices', function () {
@@ -127,7 +154,7 @@ add_action( 'admin_post_aoir_build_pages', function () {
 	if ( ! current_user_can( 'publish_pages' ) ) {
 		wp_die( esc_html__( 'Not allowed.', 'aoir-classic' ) );
 	}
-	$made = aoir_build_starter_pages();
+	$made = aoir_build_starter_pages( ! empty( $_POST['replace_divi'] ) );
 	wp_safe_redirect( add_query_arg( 'built', count( $made ), admin_url( 'themes.php?page=aoir-setup' ) ) );
 	exit;
 } );
@@ -138,7 +165,10 @@ function aoir_setup_page() {
 	<div class="wrap">
 		<h1><?php esc_html_e( 'AoIR setup', 'aoir-classic' ); ?></h1>
 		<?php if ( isset( $_GET['built'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification ?>
-			<div class="notice notice-success"><p><?php echo esc_html( sprintf( __( '%d pages created.', 'aoir-classic' ), (int) $_GET['built'] ) ); // phpcs:ignore WordPress.Security.NonceVerification ?></p></div>
+			<div class="notice notice-success"><p><?php echo esc_html( sprintf( __( '%d pages created or replaced.', 'aoir-classic' ), (int) $_GET['built'] ) ); // phpcs:ignore WordPress.Security.NonceVerification ?></p></div>
+		<?php endif; ?>
+		<?php if ( isset( $_GET['cleaned'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification ?>
+			<div class="notice notice-success"><p><?php echo esc_html( sprintf( __( '%d posts moved to the Trash.', 'aoir-classic' ), (int) $_GET['cleaned'] ) ); // phpcs:ignore WordPress.Security.NonceVerification ?></p></div>
 		<?php endif; ?>
 		<p><?php esc_html_e( 'These pages come with the theme, filled with text from the mockup and the current aoir.org. Edit them like any page. Building only adds pages that are missing; it never changes pages that already exist.', 'aoir-classic' ); ?></p>
 		<table class="widefat striped" style="max-width:900px">
@@ -148,7 +178,7 @@ function aoir_setup_page() {
 				<tr>
 					<td><?php echo esc_html( ( $page['parent'] ? '— ' : '' ) . $page['title'] ); ?></td>
 					<td><code>/<?php echo esc_html( aoir_starter_path( $page ) ); ?>/</code></td>
-					<td><?php echo $found ? '<a href="' . esc_url( get_edit_post_link( $found->ID ) ) . '">' . esc_html__( 'Edit', 'aoir-classic' ) . '</a> · <a href="' . esc_url( get_permalink( $found ) ) . '">' . esc_html__( 'View', 'aoir-classic' ) . '</a>' : esc_html__( 'Missing', 'aoir-classic' ); ?></td>
+					<td><?php echo $found ? ( aoir_is_divi_page( $found ) ? '<strong>' . esc_html__( 'Old Divi version', 'aoir-classic' ) . '</strong> · ' : '' ) . '<a href="' . esc_url( get_edit_post_link( $found->ID ) ) . '">' . esc_html__( 'Edit', 'aoir-classic' ) . '</a> · <a href="' . esc_url( get_permalink( $found ) ) . '">' . esc_html__( 'View', 'aoir-classic' ) . '</a>' : esc_html__( 'Missing', 'aoir-classic' ); ?></td>
 				</tr>
 			<?php endforeach; ?>
 			</tbody>
@@ -156,8 +186,22 @@ function aoir_setup_page() {
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="margin-top:16px">
 			<input type="hidden" name="action" value="aoir_build_pages">
 			<?php wp_nonce_field( 'aoir_build_pages' ); ?>
+			<p><label><input type="checkbox" name="replace_divi" value="1" checked> <?php esc_html_e( 'Also replace pages marked "Old Divi version" with the new version (the old text is kept as a revision).', 'aoir-classic' ); ?></label></p>
 			<?php submit_button( __( 'Build Missing Pages', 'aoir-classic' ), 'primary', 'submit', false ); ?>
 		</form>
+		<?php $dupes = aoir_duplicate_posts(); ?>
+		<h2><?php esc_html_e( 'Imported posts', 'aoir-classic' ); ?></h2>
+		<?php if ( $dupes ) : ?>
+			<p><?php echo esc_html( sprintf( _n( '%d post is a duplicate (same title and date as another) or WordPress\'s sample "Hello world!" post.', '%d posts are duplicates (same title and date as another) or WordPress\'s sample "Hello world!" post.', count( $dupes ), 'aoir-classic' ), count( $dupes ) ) ); ?></p>
+			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+				<input type="hidden" name="action" value="aoir_clean_posts">
+				<?php wp_nonce_field( 'aoir_clean_posts' ); ?>
+				<?php submit_button( __( 'Move Them to the Trash', 'aoir-classic' ), 'secondary', 'submit', false ); ?>
+				<span class="description"><?php esc_html_e( 'The oldest copy of each post stays. Anything moved can be restored from Posts → Trash for 30 days.', 'aoir-classic' ); ?></span>
+			</form>
+		<?php else : ?>
+			<p><?php esc_html_e( 'No duplicate posts found.', 'aoir-classic' ); ?></p>
+		<?php endif; ?>
 		<h2><?php esc_html_e( 'Next steps', 'aoir-classic' ); ?></h2>
 		<ul style="list-style:disc;padding-left:20px">
 			<li><?php esc_html_e( 'SPIR: install the AoIR SPIR archive plugin, then Tools → Import SPIR papers.', 'aoir-classic' ); ?></li>

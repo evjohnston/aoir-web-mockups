@@ -1,0 +1,65 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:group {"className":"aoir-desktop","layout":{"type":"default"}} -->
+<div class="wp-block-group aoir-desktop">
+<!-- wp:group {"tagName":"main","className":"aoir-main","layout":{"type":"default"}} -->
+<main class="wp-block-group aoir-main">
+<!-- wp:group {"className":"aoir-stage","style":{"spacing":{"blockGap":"26px"}},"layout":{"type":"grid","columnCount":12}} -->
+<div class="wp-block-group aoir-stage">
+<!-- wp:group {"metadata":{"name":"News"},"tagName":"section","className":"is-style-window flush","style":{"layout":{"columnSpan":8}},"layout":{"type":"default"}} -->
+<section class="wp-block-group is-style-window flush">
+<!-- wp:query {"queryId":2,"query":{"perPage":20,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":false},"className":"finder"} -->
+<div class="wp-block-query finder">
+<!-- wp:group {"className":"aoir-finder-head","layout":{"type":"default"}} -->
+<div class="wp-block-group aoir-finder-head">
+<!-- wp:paragraph -->
+<p>Name</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Date</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Type</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+<!-- wp:post-template -->
+<!-- wp:group {"className":"aoir-finder-row","layout":{"type":"default"}} -->
+<div class="wp-block-group aoir-finder-row">
+<!-- wp:post-title {"level":3,"isLink":true} /-->
+<!-- wp:post-date {"format":"j M Y"} /-->
+<!-- wp:post-terms {"term":"category"} /-->
+</div>
+<!-- /wp:group -->
+<!-- /wp:post-template -->
+<!-- wp:query-no-results -->
+<!-- wp:paragraph {"style":{"spacing":{"padding":{"top":"16px","bottom":"16px","left":"16px","right":"16px"}}}} -->
+<p style="padding-top:16px;padding-right:16px;padding-bottom:16px;padding-left:16px">Nothing here yet.</p>
+<!-- /wp:paragraph -->
+<!-- /wp:query-no-results -->
+<!-- wp:query-pagination {"layout":{"type":"flex","justifyContent":"space-between"}} -->
+<!-- wp:query-pagination-previous {"label":"Newer"} /-->
+<!-- wp:query-pagination-numbers /-->
+<!-- wp:query-pagination-next {"label":"Older"} /-->
+<!-- /wp:query-pagination -->
+</div>
+<!-- /wp:query -->
+</section>
+<!-- /wp:group -->
+<!-- wp:group {"metadata":{"name":"Topics"},"tagName":"section","className":"is-style-window flush","style":{"layout":{"columnSpan":4}},"layout":{"type":"default"}} -->
+<section class="wp-block-group is-style-window flush">
+<!-- wp:categories {"showPostCounts":true,"className":"aoir-folders"} /-->
+<!-- wp:paragraph {"fontSize":"small","style":{"spacing":{"padding":{"top":"10px","bottom":"12px","left":"12px","right":"12px"}}}} -->
+<p class="has-small-font-size" style="padding-top:10px;padding-right:12px;padding-bottom:12px;padding-left:12px">Subscribe: <a href="/feed/">RSS</a> · <a href="https://aoir.social/@aoir">@aoir@aoir.social</a></p>
+<!-- /wp:paragraph -->
+</section>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+</main>
+<!-- /wp:group -->
+<!-- wp:template-part {"slug":"desktop-icons","tagName":"div","className":"aoir-icons"} /-->
+</div>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer","className":"aoir-footer"} /-->

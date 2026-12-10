@@ -32,16 +32,33 @@ def name_order(creator):
     return c
 
 
+# Spellings to keep when a title was entered in capitals.
+KEEP = {w.upper(): w for w in """AI AIs AoIR API APIs AR VR XR NFT NFTs ICT ICTs IoT LLM LLMs GPT ChatGPT GenAI US USA UK EU UN NGO NGOs
+LGBTQ LGBTQ+ LGBTQIA+ 2SLGBTQIA+ COVID COVID-19 HIV BIPOC DIY DIY-IT MMO MMOs MMORPG RPG ASMR VTuber VTubers
+TikTok YouTube YouTuber YouTubers WeChat WhatsApp QAnon 4chan 8chan Reddit Twitter Instagram Facebook OnlyFans
+WikiLeaks Wikipedia Twitch Discord Telegram Mastodon Bluesky iPhone iPad eSports esports Web3 SMS URL DNS ID IDs
+II III IV""".split()}
+
+
 def tidy_title(t):
     t = " ".join(html.unescape(t).split())
     letters = [ch for ch in t if ch.isalpha()]
-    # Many titles were entered in capitals; convert those to sentence-ish title case.
+    # Many titles were entered in capitals; convert those to title case, keeping acronyms.
     if letters and sum(ch.isupper() for ch in letters) / len(letters) > 0.8:
-        small = {"a", "an", "and", "as", "at", "but", "by", "for", "in", "of", "on", "or", "the", "to", "via", "vs", "with"}
-        words = t.lower().split(" ")
-        out = []
-        for i, w in enumerate(words):
-            out.append(w if (i and w in small) else (w[:1].upper() + w[1:]))
+        small = {"a", "an", "and", "as", "at", "but", "by", "for", "in", "of", "on", "or", "the", "to", "via", "vs", "with", "from", "into"}
+        out, start = [], True
+        for w in t.split(" "):
+            core = w.strip("\"'“”‘’()[]:;,.?!")
+            lead = w[: len(w) - len(w.lstrip("\"'“”‘’([")) ]
+            tail = w[len(lead) + len(core):]
+            if core.upper() in KEEP:
+                word = KEEP[core.upper()]
+            elif not start and core.lower() in small:
+                word = core.lower()
+            else:
+                word = "-".join(KEEP.get(p.upper(), p[:1].upper() + p[1:].lower()) for p in core.split("-"))
+            out.append(lead + word + tail)
+            start = bool(tail) and tail[-1] in ":?!."
         t = " ".join(out)
     return t
 
