@@ -20,7 +20,7 @@ Goal: one site. Membership, AIR-L, SPIR and the shop all live on the new aoir.or
 
 **Steps**
 1. Upload and activate `aoir-spir.zip` (Plugins → Add New → Upload).
-2. Import: `wp aoir-spir import wp-content/plugins/aoir-spir/data/spir.json --limit=20` to try it, then run it again without `--limit`. Add `--pdfs` to copy all 2,000 PDFs into the Media Library (slow, and kind to the old server). Re-running is safe, because papers are matched by their OJS ID.
+2. Import: **Tools → Import SPIR papers → Import Papers**. It takes a few minutes; keep the page open. Tick "Also copy every PDF" to copy all 2,000 PDFs into the Media Library (an hour or more; it can be done later). Re-running is safe, because papers are matched by their OJS ID. With command-line access, `wp aoir-spir import [--pdfs] [--limit=20]` does the same.
 3. Check a handful of papers against spir.aoir.org.
 4. **DOIs.** 1,400 papers have DOIs under prefix `10.5210`, which belongs to the University of Illinois Chicago library (UIC hosts SPIR's OJS). Each DOI currently points at a spir.aoir.org page. Ask UIC to update those DOI records to the new aoir.org addresses. The plugin stores every DOI, so a list for them is one export away. Until then, the redirects in step 5 keep the DOIs working.
 5. When ready, point the `spir.aoir.org` DNS at the new site and add it as a domain there. The plugin's redirects take over.

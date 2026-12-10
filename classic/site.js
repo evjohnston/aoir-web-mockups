@@ -1,5 +1,5 @@
 /* Shared chrome for the Classic mockup: menu bar, desktop icons, bottom strip,
-   desktop-colour picker, windowshade, and the Readable view switch. */
+   desktop-colour picker, windowshade, window dragging, and the Readable view switch. */
 (function () {
   var page = document.body.getAttribute("data-page") || "home";
 
@@ -126,6 +126,37 @@
   document.addEventListener("click", function (e) {
     if (e.target.closest(".readable-toggle")) setReadable(!root.classList.contains("readable"), true);
   });
+
+  // Drag windows around by their title bar, like the desktop they imitate.
+  // Purely cosmetic (nothing depends on it), so it's mouse/touch only, off on narrow
+  // screens and in Readable view. Double-click a title bar to put the window back.
+  var drag = null;
+  function canDrag() { return window.innerWidth >= 920 && !root.classList.contains("readable"); }
+  document.addEventListener("pointerdown", function (e) {
+    var bar = e.target.closest(".titlebar");
+    if (!bar || e.target.closest("button, a") || e.button !== 0 || !canDrag()) return;
+    var w = bar.parentElement;
+    var m = (w.style.transform || "").match(/translate\((-?[\d.]+)px,\s*(-?[\d.]+)px\)/);
+    drag = { w: w, x: e.clientX, y: e.clientY, ox: m ? +m[1] : 0, oy: m ? +m[2] : 0, id: e.pointerId, bar: bar };
+    w.classList.add("dragging");
+    bar.setPointerCapture(e.pointerId);
+    e.preventDefault();
+  });
+  document.addEventListener("pointermove", function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    drag.w.style.transform = "translate(" + (drag.ox + e.clientX - drag.x) + "px, " + (drag.oy + e.clientY - drag.y) + "px)";
+  });
+  function drop() { if (drag) { drag.w.classList.remove("dragging"); drag = null; } }
+  document.addEventListener("pointerup", drop);
+  document.addEventListener("pointercancel", drop);
+  document.addEventListener("dblclick", function (e) {
+    var bar = e.target.closest(".titlebar");
+    if (bar && !e.target.closest("button, a")) bar.parentElement.style.transform = "";
+  });
+  // Readable view and small screens put every window back in its place.
+  function resetIfNeeded() { if (!canDrag()) document.querySelectorAll(".window").forEach(function (w) { w.style.transform = ""; }); }
+  window.addEventListener("resize", resetIfNeeded);
+  document.addEventListener("click", function (e) { if (e.target.closest(".aoir-readable-toggle, .readable-toggle")) setTimeout(resetIfNeeded, 0); });
 
   // windowshade: the box at the right of a title bar collapses the window
   document.addEventListener("click", function (e) {

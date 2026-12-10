@@ -12,19 +12,11 @@ Requires WordPress 6.6 or newer. Neither piece has been run in real WordPress ye
 ## Install
 
 1. Appearance → Themes → Add New Theme → Upload Theme → `aoir-classic.zip` → Activate.
-2. Plugins → Add New → Upload Plugin → `aoir-spir.zip` → Activate. Then import the papers (MIGRATION.md, section 1).
-3. Settings → Reading: a static homepage (any page; the theme draws its own front page), with **News** as the posts page.
-4. Settings → Permalinks → Save (this makes `/spir/` work).
-5. Create pages and insert the matching pattern (block inserter → Patterns → AoIR):
+   **Activating builds the site's pages** (26 of them): About, Membership, AoIR 2026, Publications, Awards and the four award pages, Ethics, Executive Committee, Members, Mailing List, Shop, Contact, plus Code of Conduct, Bylaws, Privacy, Community, Past Conferences and other pages brought over from the current aoir.org. It also sets Home and News as the front page and posts page. Pages that already exist are never touched. See and rebuild them under **Appearance → AoIR setup**.
+2. Plugins → Add New → Upload Plugin → `aoir-spir.zip` → Activate, then **Tools → Import SPIR papers → Import Papers** (a few minutes; keep the page open).
+3. Settings → Permalinks → Save (this makes `/spir/` work).
 
-   | Page | Slug | Template | Pattern |
-   |---|---|---|---|
-   | Members | `members` | Members area (members only) | Members area dashboard |
-   | Mailing List | `mailing-lists` | Page, full width | AIR-L hub page |
-   | Shop | `shop` | Page, full width | Shop page |
-   | Executive Committee | `executivecommittee` | Page, full width | Executive committee with biographies |
-
-   SPIR needs no page: the plugin serves `/spir/` and a page for each paper.
+Pages brought over from the current aoir.org arrive as a single "Classic" block: select it and choose "Convert to blocks". Their images still load from the current aoir.org until they're uploaded to the new site.
 
 The menu bar and footer link to the same addresses as the current site (`/about/`, `/membership/`, `/codeofconduct/` and so on). Reuse those slugs, and old links keep working when the domain moves over.
 
@@ -38,6 +30,8 @@ The menu bar and footer link to the same addresses as the current site (`/about/
 - **Desktop colour:** Appearance → Editor → Styles → Colors → "Desktop (orange)".
 - **Desktop icons** take their picture from the link's CSS class: `aoir-icon-home`, `-about`, `-news`, `-conference`, `-publications`, `-membership`, `-awards`, `-ethics`, `-members`, `-mail`, `-shop`.
 - **Staff contacts:** the "Professional staff contacts" pattern.
+- **Dragging:** windows can be dragged around by their title bar, as in the mockup (mouse or touch, wide screens only; off in Readable view). Double-click a title bar to put a window back. Positions aren't saved.
+- **Take me back:** the button in the bottom-right corner shows AoIR in the eight past aoir.org designs. Their menus link to the real pages on the new site. Turn it off with `add_filter( 'aoir_time_machine', '__return_false' );`.
 
 ## Members-only content
 
@@ -60,7 +54,7 @@ Done:
 - The collapse button on each window is a real button that says what it does ("Collapse News").
 - The desktop icons repeat the menu bar, so they're out of the tab order and hidden from screen readers. Keyboard users don't tab through the same links twice.
 - Plain labels ("Membership", "At a glance", "Type") instead of Mac in-jokes.
-- Motion off for anyone with "reduce motion" set. Window dragging, the menu-bar clock and the fake scrollbars are gone.
+- Motion off for anyone with "reduce motion" set. The menu-bar clock and the fake scrollbars are gone. Window dragging is cosmetic only, so nothing depends on it.
 - Forms have visible labels; search results announce how many papers match.
 
 Still to do before launch:

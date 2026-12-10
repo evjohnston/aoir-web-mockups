@@ -375,3 +375,10 @@ html.aoir-readable .aoir-people img { filter: none; }
 .aoir-product .wp-element-button { align-self: flex-start; margin-top: auto; }
 .aoir-icon-shop { --aoir-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 5.5 H13.5 L12.5 14.5 H3.5 Z' fill='%23fff' stroke='%23000'/%3E%3Cpath d='M5.5 7 V4 a2.5 2.5 0 0 1 5 0 V7' fill='none' stroke='%23000'/%3E%3C/svg%3E"); }
 .finder .aoir-finder-row--two { grid-template-columns: minmax(0, 1fr) 5em; }
+
+/* dragging windows by the title bar (assets/windows.js) */
+@media (min-width: 921px) {
+  html:not(.aoir-readable) .aoir-titlebar { cursor: grab; user-select: none; touch-action: none; }
+}
+.aoir-dragging { z-index: 40; position: relative; box-shadow: 8px 8px 0 var(--aoir-ink) !important; }
+.aoir-dragging .aoir-titlebar { cursor: grabbing; }

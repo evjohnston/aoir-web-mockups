@@ -305,3 +305,10 @@ a.btn[aria-disabled="true"] { opacity: .45; pointer-events: none; box-shadow: no
 .radios.stack label { display: flex; margin: 4px 0; }
 .details-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 4px 22px; }
 .details-form .check, .details-form .btn-row, .details-form [role="status"] { grid-column: 1 / -1; }
+
+/* dragging windows by the title bar (site.js) */
+@media (min-width: 921px) {
+  html:not(.readable) .titlebar { cursor: grab; user-select: none; touch-action: none; }
+}
+.window.dragging { z-index: 40; box-shadow: 8px 8px 0 var(--black); }
+.window.dragging .titlebar { cursor: grabbing; }

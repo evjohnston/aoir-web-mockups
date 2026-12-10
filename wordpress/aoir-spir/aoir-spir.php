@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: AoIR SPIR archive
- * Description: Selected Papers of Internet Research on aoir.org: a "SPIR paper" content type with authors, keywords, year and type; search and filters; Google Scholar tags; redirects from the old spir.aoir.org addresses; and a WP-CLI importer.
+ * Description: Selected Papers of Internet Research on aoir.org: a "SPIR paper" content type with authors, keywords, year and type; search and filters; Google Scholar tags; redirects from the old spir.aoir.org addresses. Import the 2,021 bundled papers from Tools → Import SPIR papers.
  * Version: 0.1.0
  * Requires at least: 6.6
  * Requires PHP: 7.4
@@ -328,6 +328,7 @@ add_filter( 'allowed_redirect_hosts', function ( $hosts ) {
 
 /* ------------------------------------------------------------- importer */
 
+require_once __DIR__ . '/import.php';   // Tools → Import SPIR papers
 if ( defined( 'WP_CLI' ) && WP_CLI ) {
 	require_once __DIR__ . '/cli.php';
 }

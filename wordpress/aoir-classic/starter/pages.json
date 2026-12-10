@@ -1,0 +1,210 @@
+[
+ {
+  "title": "About",
+  "slug": "about",
+  "parent": "",
+  "template": "page-wide",
+  "file": "about.html",
+  "order": 1
+ },
+ {
+  "title": "Membership",
+  "slug": "membership",
+  "parent": "",
+  "template": "page-wide",
+  "file": "membership.html",
+  "order": 2
+ },
+ {
+  "title": "AoIR 2026",
+  "slug": "aoir2026",
+  "parent": "",
+  "template": "page-wide",
+  "file": "aoir2026.html",
+  "order": 3
+ },
+ {
+  "title": "Publications",
+  "slug": "publications",
+  "parent": "",
+  "template": "page-wide",
+  "file": "publications.html",
+  "order": 4
+ },
+ {
+  "title": "Awards",
+  "slug": "awards",
+  "parent": "",
+  "template": "page-wide",
+  "file": "awards.html",
+  "order": 5
+ },
+ {
+  "title": "Ethics",
+  "slug": "ethics",
+  "parent": "",
+  "template": "page-wide",
+  "file": "ethics.html",
+  "order": 10
+ },
+ {
+  "title": "Community",
+  "slug": "community",
+  "parent": "",
+  "template": "",
+  "file": "community.html",
+  "order": 11
+ },
+ {
+  "title": "Past Conferences",
+  "slug": "past-conferences",
+  "parent": "",
+  "template": "",
+  "file": "past-conferences.html",
+  "order": 12
+ },
+ {
+  "title": "Submission and Review Information for AoIR Conferences",
+  "slug": "sub_review_info_aoir",
+  "parent": "",
+  "template": "",
+  "file": "sub_review_info_aoir.html",
+  "order": 13
+ },
+ {
+  "title": "AoIR's Risky Research Guide",
+  "slug": "riskyresearchguide",
+  "parent": "",
+  "template": "",
+  "file": "riskyresearchguide.html",
+  "order": 14
+ },
+ {
+  "title": "AoIR Code of Conduct",
+  "slug": "codeofconduct",
+  "parent": "",
+  "template": "",
+  "file": "codeofconduct.html",
+  "order": 15
+ },
+ {
+  "title": "Bylaws",
+  "slug": "bylaws",
+  "parent": "",
+  "template": "",
+  "file": "bylaws.html",
+  "order": 16
+ },
+ {
+  "title": "AoIR Privacy Policy",
+  "slug": "aoir-privacy-policy",
+  "parent": "",
+  "template": "",
+  "file": "aoir-privacy-policy.html",
+  "order": 17
+ },
+ {
+  "title": "Diversity and Inclusivity",
+  "slug": "diversity-and-inclusivity",
+  "parent": "",
+  "template": "",
+  "file": "diversity-and-inclusivity.html",
+  "order": 18
+ },
+ {
+  "title": "Support the AoIR Community",
+  "slug": "donate",
+  "parent": "",
+  "template": "",
+  "file": "donate.html",
+  "order": 21
+ },
+ {
+  "title": "Contact",
+  "slug": "contact",
+  "parent": "",
+  "template": "",
+  "file": "contact.html",
+  "order": 22
+ },
+ {
+  "title": "Members",
+  "slug": "members",
+  "parent": "",
+  "template": "members-area",
+  "pattern": "members-dashboard",
+  "order": 22
+ },
+ {
+  "title": "Mailing List",
+  "slug": "mailing-lists",
+  "parent": "",
+  "template": "page-wide",
+  "pattern": "airl-hub",
+  "order": 23
+ },
+ {
+  "title": "Shop",
+  "slug": "shop",
+  "parent": "",
+  "template": "page-wide",
+  "pattern": "shop",
+  "order": 24
+ },
+ {
+  "title": "Executive Committee",
+  "slug": "executivecommittee",
+  "parent": "",
+  "template": "page-wide",
+  "pattern": "executive-committee",
+  "order": 25
+ },
+ {
+  "title": "Nancy Baym Annual Book Award",
+  "slug": "nancy-baym-annual-book-award",
+  "parent": "awards",
+  "template": "page-wide",
+  "file": "nancy-baym-annual-book-award.html",
+  "order": 6
+ },
+ {
+  "title": "Annual Dissertation Award",
+  "slug": "dissertation-award",
+  "parent": "awards",
+  "template": "page-wide",
+  "file": "dissertation-award.html",
+  "order": 7
+ },
+ {
+  "title": "Best Student Paper",
+  "slug": "student-paper",
+  "parent": "awards",
+  "template": "page-wide",
+  "file": "student-paper.html",
+  "order": 8
+ },
+ {
+  "title": "Travel Scholarship",
+  "slug": "travel-scholarship",
+  "parent": "awards",
+  "template": "page-wide",
+  "file": "travel-scholarship.html",
+  "order": 9
+ },
+ {
+  "title": "Mailing List Rules and Etiquette",
+  "slug": "mailing-list-rules-and-etiquette",
+  "parent": "mailing-lists",
+  "template": "",
+  "file": "mailing-list-rules-and-etiquette.html",
+  "order": 19
+ },
+ {
+  "title": "Political Statement Policy and Process",
+  "slug": "political-statement-policy-and-process",
+  "parent": "about",
+  "template": "",
+  "file": "political-statement-policy-and-process.html",
+  "order": 20
+ }
+]

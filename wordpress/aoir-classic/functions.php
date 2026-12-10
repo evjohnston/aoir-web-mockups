@@ -16,6 +16,7 @@ define( 'AOIR_CLASSIC_VERSION', '0.1.0' );
 require_once __DIR__ . '/inc/members.php';
 require_once __DIR__ . '/inc/services.php';
 require_once __DIR__ . '/inc/shop.php';
+require_once __DIR__ . '/inc/setup.php';
 
 /* ------------------------------------------------------------------ setup */
 
@@ -28,6 +29,10 @@ add_action( 'after_setup_theme', function () {
 add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_style( 'aoir-classic', get_stylesheet_uri(), array(), AOIR_CLASSIC_VERSION );
 	wp_enqueue_script( 'aoir-classic', get_theme_file_uri( 'assets/windows.js' ), array(), AOIR_CLASSIC_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
+	// "Take me back": past aoir.org designs. Turn off with add_filter( 'aoir_time_machine', '__return_false' ).
+	if ( apply_filters( 'aoir_time_machine', true ) ) {
+		wp_enqueue_script( 'aoir-timemachine', get_theme_file_uri( 'assets/timemachine/timemachine.js' ), array(), AOIR_CLASSIC_VERSION, array( 'in_footer' => true ) );
+	}
 } );
 
 /* --------------------------------------------------------- block styles */
