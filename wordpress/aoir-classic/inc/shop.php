@@ -41,15 +41,23 @@ function aoir_shop_products( $collection = 'all' ) {
 		return $cached;
 	}
 	$url  = AOIR_FOURTHWALL_API . '/collections/' . rawurlencode( $collection ) . '/products?' . http_build_query( array( 'storefront_token' => $s['token'], 'size' => 50 ) );
-	$resp = wp_remote_get( $url, array( 'timeout' => 10 ) );
-	if ( is_wp_error( $resp ) || 200 !== wp_remote_retrieve_response_code( $resp ) ) {
-		return new WP_Error( 'aoir_shop_api', __( 'The shop could not be reached just now.', 'aoir-classic' ) );
+	// Fourthwall's API refuses requests that identify as "WordPress" (403), so name ourselves.
+	$resp = wp_remote_get( $url, array(
+		'timeout'    => 10,
+		'user-agent' => 'AoIR-site/' . AOIR_CLASSIC_VERSION . ' (+' . home_url( '/shop/' ) . ')',
+		'headers'    => array( 'Accept' => 'application/json' ),
+	) );
+	$code = is_wp_error( $resp ) ? 0 : (int) wp_remote_retrieve_response_code( $resp );
+	if ( 200 !== $code ) {
+		$why = is_wp_error( $resp ) ? $resp->get_error_message() : 'HTTP ' . $code . ( 401 === $code ? ' (the storefront token was not accepted)' : ( 404 === $code ? ' (no collection called "' . $collection . '")' : '' ) );
+		return new WP_Error( 'aoir_shop_api', __( 'The shop could not be reached just now.', 'aoir-classic' ) . ' [' . $why . ']' );
 	}
 	$data = json_decode( wp_remote_retrieve_body( $resp ), true );
 	$out  = array();
-	foreach ( (array) ( isset( $data['results'] ) ? $data['results'] : array() ) as $p ) {
+	$list = isset( $data['results'] ) ? $data['results'] : ( isset( $data['products'] ) ? $data['products'] : ( wp_is_numeric_array( $data ) ? $data : array() ) );
+	foreach ( (array) $list as $p ) {
 		$variant = isset( $p['variants'][0] ) ? $p['variants'][0] : array();
-		$price   = isset( $variant['unitPrice']['value'] ) ? $variant['unitPrice']['value'] : null;
+		$price   = isset( $variant['unitPrice']['value'] ) ? $variant['unitPrice']['value'] : ( isset( $variant['price']['value'] ) ? $variant['price']['value'] : null );
 		$out[]   = array(
 			'name'     => isset( $p['name'] ) ? $p['name'] : '',
 			'url'      => trailingslashit( $s['shop_url'] ) . 'products/' . ( isset( $p['slug'] ) ? $p['slug'] : '' ),
@@ -67,7 +75,7 @@ add_shortcode( 'aoir_shop', function ( $atts ) {
 	$products = aoir_shop_products( sanitize_title( $a['collection'] ) );
 	$shop     = aoir_shop_settings()['shop_url'];
 	if ( is_wp_error( $products ) ) {
-		$msg = current_user_can( 'manage_options' ) ? $products->get_error_message() . ' ' : '';
+		$msg = current_user_can( 'manage_options' ) ? $products->get_error_message() . ' ' : __( 'Products are taking a moment to load.', 'aoir-classic' ) . ' ';
 		return '<p class="aoir-shop-fallback">' . esc_html( $msg ) . '<a href="' . esc_url( $shop ) . '">' . esc_html__( 'Browse the shop', 'aoir-classic' ) . '</a></p>';
 	}
 	$products = array_slice( $products, 0, max( 1, (int) $a['limit'] ) );
