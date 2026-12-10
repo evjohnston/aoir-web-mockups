@@ -90,6 +90,9 @@ def parse(s):
 
 # ---------------------------------------------------------------- inline HTML
 def link(href):
+    m = re.match(r"https?://(?:www\.)?aoir\.org/(?!wp-content/)(.*)$", href)
+    if m:
+        return "{{home}}" + m.group(1)      # a page on the current aoir.org -> the same page on the new site
     if href.startswith(("http", "mailto:", "#")):
         return href
     page, _, frag = href.partition("#")
