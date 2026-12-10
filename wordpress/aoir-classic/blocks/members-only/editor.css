@@ -1,0 +1,5 @@
+.aoir-members-only-editor { outline: 2px dashed #000; outline-offset: 6px; position: relative; padding-top: 28px; }
+.aoir-members-only-editor > .aoir-members-only-label {
+  position: absolute; top: 0; left: 0; background: #000; color: #fff;
+  font: 600 12px/1 Geneva, Verdana, sans-serif; padding: 5px 8px;
+}

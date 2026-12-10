@@ -1,7 +1,7 @@
 /* Shared chrome for the Neon mockup: masthead, nav row, footer, page-color picker. */
 (function () {
   var page = document.body.getAttribute("data-page") || "home";
-  var LOGO = '<img src="../assets/aoir-mark.svg" alt="AoIR">';
+  var LOGO = '<img src="../../assets/aoir-mark.svg" alt="AoIR">';
   var NAV = [
     ["about", "about.html", "About"], ["news", "news.html", "News"], ["conference", "conference.html", "Conferences"],
     ["publications", "publications.html", "Publications"], ["membership", "membership.html", "Membership"],
@@ -59,6 +59,6 @@
 /* time machine switcher ("Take me back to ____") */
 (function () {
   var s = document.createElement("script");
-  s.src = "../assets/timemachine.js";
+  s.src = "../../assets/timemachine.js";
   document.body.appendChild(s);
 })();

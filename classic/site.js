@@ -1,5 +1,5 @@
 /* Shared chrome for the Classic mockup: menu bar, desktop icons, bottom strip,
-   desktop-color picker, live clock, draggable windows and windowshade. */
+   desktop-colour picker, windowshade, and the Readable view switch. */
 (function () {
   var page = document.body.getAttribute("data-page") || "home";
 
@@ -18,6 +18,7 @@
     archive: '<rect x="1.5" y="3.5" width="13" height="3" ' + S + '/><rect x="2.5" y="6.5" width="11" height="8" ' + S + '/><rect x="6" y="8" width="4" height="2"/>',
     airl: '<rect x="1.5" y="4.5" width="13" height="9" ' + S + '/><path d="M2 5 L8 10 L14 5" fill="none" stroke="#000"/>',
     login: '<rect x="3.5" y="7.5" width="9" height="7" ' + S + '/><path d="M5.5 7.5 V5 a2.5 2.5 0 0 1 5 0 V7.5" fill="none" stroke="#000" stroke-width="1.5"/><rect x="7" y="10" width="2" height="3"/>',
+    shop: '<path d="M2.5 5.5 H13.5 L12.5 14.5 H3.5 Z" ' + S + '/><path d="M5.5 7 V4 a2.5 2.5 0 0 1 5 0 V7" fill="none" stroke="#000"/>',
     trash: '<rect x="3.5" y="4.5" width="9" height="10" ' + S + '/><rect x="2" y="3" width="12" height="1.5"/><rect x="6" y="1.5" width="4" height="1.5"/><rect x="6" y="6" width="1" height="7"/><rect x="9" y="6" width="1" height="7"/>'
   };
   function svg(k) { return '<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">' + I[k] + "</svg>"; }
@@ -28,8 +29,11 @@
     ["conference", "conference.html", "Conference"],
     ["publications", "publications.html", "Publications"],
     ["membership", "membership.html", "Membership"],
+    ["airl", "airl.html", "AIR-L"],
     ["awards", "awards.html", "Awards"],
-    ["ethics", "ethics.html", "Ethics"]
+    ["ethics", "ethics.html", "Ethics"],
+    ["shop", "shop.html", "Shop"],
+    ["members", "members.html", "Members"]
   ];
 
   var COLORS = [
@@ -37,7 +41,6 @@
     ["Bondi", "#0d97b0"],
     ["Periwinkle", "#7b86d8"],
     ["Sage", "#93bf9c"],
-    ["Grape", "#6a4bb8"],
     ["Lime", "#c6e34c"],
     ["Platinum", "#b9b9b9"]
   ];
@@ -52,13 +55,13 @@
         return '<a class="m" href="' + n[1] + '"' + (n[0] === page ? ' aria-current="page"' : "") + ">" + n[2] + "</a>";
       }).join("") +
       "</nav>" +
-      '<div class="right"><a class="m" href="login.html"' + (page === "login" ? ' aria-current="page"' : "") + '>Log In…</a><span class="clock" id="clock"></span><span class="app">AoIR</span></div>';
+      '<div class="right"><a class="m" href="login.html"' + (page === "login" ? ' aria-current="page"' : "") + '>Log In…</a><button type="button" class="m readable-toggle" aria-pressed="false">Readable view</button></div>';
   }
 
   var ic = document.getElementById("icons");
   if (ic) {
     var DESK = [
-      ["home", "index.html", "AoIR HD", "archive"],
+      ["home", "index.html", "Home", "archive"],
       ["about", "about.html", "About", "about"],
       ["news", "news.html", "News", "news"],
       ["conference", "conference.html", "Conference", "conference"],
@@ -66,13 +69,16 @@
       ["membership", "membership.html", "Membership", "membership"],
       ["awards", "awards.html", "Awards", "awards"],
       ["ethics", "ethics.html", "Ethics", "ethics"],
-      ["airl", "about.html#air-l", "AIR-L", "airl"],
-      ["trash", "#", "Trash", "trash"]
+      ["airl", "airl.html", "AIR-L", "airl"],
+      ["spir", "spir.html", "SPIR", "publications"],
+      ["shop", "shop.html", "Shop", "shop"],
+      ["members", "members.html", "Members", "login"]
     ];
     ic.className = "icons";
-    ic.setAttribute("aria-label", "Desktop");
+    // Same links as the menu bar: keep them for mouse users, out of the tab order and screen readers.
+    ic.setAttribute("aria-hidden", "true");
     ic.innerHTML = DESK.map(function (d) {
-      return '<a class="icon" href="' + d[1] + '"' + (d[0] === page ? ' aria-current="page"' : "") + ">" + svg(d[3]) + "<span>" + d[2] + "</span></a>";
+      return '<a class="icon" tabindex="-1" href="' + d[1] + '"' + (d[0] === page ? ' aria-current="page"' : "") + ">" + svg(d[3]) + "<span>" + d[2] + "</span></a>";
     }).join("");
   }
 
@@ -106,44 +112,31 @@
     if (b) setDesk(b.getAttribute("data-c"));
   });
 
-  // clock
-  var clock = document.getElementById("clock");
-  function tick() {
-    if (!clock) return;
-    clock.textContent = new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  // Readable view: plain fonts, larger text, no patterns, one column.
+  // On by default for people who ask their system for more contrast.
+  var root = document.documentElement;
+  function setReadable(on, save) {
+    root.classList.toggle("readable", on);
+    document.querySelectorAll(".readable-toggle").forEach(function (b) { b.setAttribute("aria-pressed", on ? "true" : "false"); });
+    if (save) { try { localStorage.setItem("aoir-readable", on ? "1" : "0"); } catch (e) {} }
   }
-  tick(); setInterval(tick, 15000);
-
-  // windowshade: shade box (right) and close box (left) collapse the window; double-click title bar too
+  var pref = null;
+  try { pref = localStorage.getItem("aoir-readable"); } catch (e) {}
+  setReadable(pref ? pref === "1" : window.matchMedia("(prefers-contrast: more)").matches, false);
   document.addEventListener("click", function (e) {
-    var b = e.target.closest(".titlebar button");
+    if (e.target.closest(".readable-toggle")) setReadable(!root.classList.contains("readable"), true);
+  });
+
+  // windowshade: the box at the right of a title bar collapses the window
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest(".titlebar .shade");
     if (!b) return;
     var w = b.closest(".window");
-    w.classList.toggle("shaded");
-    b.setAttribute("aria-expanded", w.classList.contains("shaded") ? "false" : "true");
-  });
-  document.addEventListener("dblclick", function (e) {
-    var t = e.target.closest(".titlebar");
-    if (t && !e.target.closest("button")) t.closest(".window").classList.toggle("shaded");
-  });
-
-  // drag windows by their title bar (desktop widths only)
-  var drag = null;
-  document.addEventListener("pointerdown", function (e) {
-    var t = e.target.closest(".titlebar");
-    if (!t || e.target.closest("button") || window.innerWidth < 920) return;
-    var w = t.closest(".window");
-    var m = (w.style.transform || "").match(/translate\((-?[\d.]+)px,\s*(-?[\d.]+)px\)/);
-    drag = { w: w, x: e.clientX, y: e.clientY, ox: m ? +m[1] : 0, oy: m ? +m[2] : 0 };
-    w.classList.add("dragging");
-    t.setPointerCapture(e.pointerId);
-  });
-  document.addEventListener("pointermove", function (e) {
-    if (!drag) return;
-    drag.w.style.transform = "translate(" + (drag.ox + e.clientX - drag.x) + "px, " + (drag.oy + e.clientY - drag.y) + "px)";
-  });
-  document.addEventListener("pointerup", function () {
-    if (drag) { drag.w.classList.remove("dragging"); drag = null; }
+    var shaded = w.classList.toggle("shaded");
+    var t = w.querySelector(".titlebar .t");
+    var name = t ? t.textContent : "window";
+    b.setAttribute("aria-expanded", shaded ? "false" : "true");
+    b.setAttribute("aria-label", (shaded ? "Expand " : "Collapse ") + name);
   });
 })();
 

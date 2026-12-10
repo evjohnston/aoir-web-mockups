@@ -1,0 +1,86 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:group {"className":"aoir-desktop","layout":{"type":"default"}} -->
+<div class="wp-block-group aoir-desktop">
+<!-- wp:group {"tagName":"main","className":"aoir-main","layout":{"type":"default"}} -->
+<main class="wp-block-group aoir-main">
+<!-- wp:group {"className":"aoir-stage","style":{"spacing":{"blockGap":"26px"}},"layout":{"type":"grid","columnCount":12}} -->
+<div class="wp-block-group aoir-stage">
+<!-- wp:group {"metadata":{"name":"SPIR"},"tagName":"section","className":"is-style-window","style":{"layout":{"columnSpan":12}},"layout":{"type":"default"}} -->
+<section class="wp-block-group is-style-window">
+<!-- wp:heading {"level":1} -->
+<h1 class="wp-block-heading">Selected Papers of Internet Research</h1>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"fontSize":"reading"} -->
+<p class="has-reading-font-size">The open-access archive of papers and panels presented at AoIR's annual conference, from 2011 onwards. Search by title, author, keyword, year or type. Every paper is free to read.</p>
+<!-- /wp:paragraph -->
+</section>
+<!-- /wp:group -->
+<!-- wp:group {"metadata":{"name":"Find papers"},"tagName":"section","className":"is-style-window","style":{"layout":{"columnSpan":4}},"layout":{"type":"default"}} -->
+<section class="wp-block-group is-style-window">
+<!-- wp:shortcode -->
+[aoir_spir_filters]
+<!-- /wp:shortcode -->
+</section>
+<!-- /wp:group -->
+<!-- wp:group {"metadata":{"name":"Papers"},"tagName":"section","className":"is-style-window flush","style":{"layout":{"columnSpan":8}},"layout":{"type":"default"}} -->
+<section class="wp-block-group is-style-window flush">
+<!-- wp:group {"className":"infobar","layout":{"type":"default"}} -->
+<div class="wp-block-group infobar">
+<!-- wp:shortcode -->
+[aoir_spir_count]
+<!-- /wp:shortcode -->
+</div>
+<!-- /wp:group -->
+<!-- wp:query {"queryId":21,"query":{"perPage":25,"pages":0,"offset":0,"postType":"spir_paper","order":"desc","orderBy":"date","inherit":true},"className":"finder"} -->
+<div class="wp-block-query finder">
+<!-- wp:group {"className":"aoir-finder-head","layout":{"type":"default"}} -->
+<div class="wp-block-group aoir-finder-head">
+<!-- wp:paragraph -->
+<p>Title and authors</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Year</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Type</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+<!-- wp:post-template -->
+<!-- wp:group {"className":"aoir-finder-row","layout":{"type":"default"}} -->
+<div class="wp-block-group aoir-finder-row">
+<!-- wp:group {"className":"aoir-finder-main","layout":{"type":"default"}} -->
+<div class="wp-block-group aoir-finder-main">
+<!-- wp:post-title {"level":3,"isLink":true} /-->
+<!-- wp:post-terms {"term":"spir_author","className":"aoir-finder-authors"} /-->
+</div>
+<!-- /wp:group -->
+<!-- wp:post-terms {"term":"spir_year"} /-->
+<!-- wp:post-terms {"term":"spir_type"} /-->
+</div>
+<!-- /wp:group -->
+<!-- /wp:post-template -->
+<!-- wp:query-no-results -->
+<!-- wp:paragraph {"style":{"spacing":{"padding":{"top":"16px","bottom":"16px","left":"16px","right":"16px"}}}} -->
+<p style="padding-top:16px;padding-right:16px;padding-bottom:16px;padding-left:16px">No papers match. Try fewer words, or clear the filters.</p>
+<!-- /wp:paragraph -->
+<!-- /wp:query-no-results -->
+<!-- wp:query-pagination {"layout":{"type":"flex","justifyContent":"space-between"}} -->
+<!-- wp:query-pagination-previous {"label":"Previous"} /-->
+<!-- wp:query-pagination-numbers /-->
+<!-- wp:query-pagination-next {"label":"Next"} /-->
+<!-- /wp:query-pagination -->
+</div>
+<!-- /wp:query -->
+</section>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+</main>
+<!-- /wp:group -->
+<!-- wp:template-part {"slug":"desktop-icons","tagName":"div","className":"aoir-icons"} /-->
+</div>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer","className":"aoir-footer"} /-->

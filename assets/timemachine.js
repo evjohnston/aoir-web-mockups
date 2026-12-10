@@ -24,7 +24,7 @@
 
   // remember which mockup page to come back to
   if (!current) set(KEY, location.href.replace(/[?#].*$/, ""));
-  var back = get(KEY) || ROOT + "windowed/index.html";
+  var back = get(KEY) || ROOT + "classic/index.html";
   var backBase = back.replace(/[^/]*$/, "");
 
   // inside an era page, point "today" links (data-to="membership") at the mockup you came from

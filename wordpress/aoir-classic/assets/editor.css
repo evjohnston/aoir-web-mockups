@@ -1,0 +1,11 @@
+/* Editor only: show windows with a title bar so the canvas looks like the site.
+   (On the live site the title bar is real markup added at render time.) */
+.editor-styles-wrapper .is-style-window, .editor-styles-wrapper .is-style-note { padding: 40px 22px 20px !important; position: relative; }
+.editor-styles-wrapper .is-style-window::before, .editor-styles-wrapper .is-style-note::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 28px;
+  border-bottom: 2px solid #000;
+  background: repeating-linear-gradient(to bottom, #000 0 1px, transparent 1px 3px) 0 7px / 100% 13px no-repeat, #fff;
+  pointer-events: none;
+}
+.editor-styles-wrapper .is-style-note > .aoir-wbody { display: block; }
+.editor-styles-wrapper .aoir-desktop { grid-template-columns: minmax(0, 1fr) 112px; }

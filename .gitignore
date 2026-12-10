@@ -7,3 +7,8 @@ _photos/
 archived-mockups/.claude/
 archived-mockups/WordPress.*.xml
 archived-mockups/skills-lock.json
+
+# SPIR raw harvest (rebuild with tools/harvest_spir.py); data/spir.json is kept
+data/spir-raw/
+data/spir-sets.xml
+tools/__pycache__/

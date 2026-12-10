@@ -1,7 +1,7 @@
 /* Shared chrome for the Flat mockup: plain header and footer, no picker. */
 (function () {
   var page = document.body.getAttribute("data-page") || "home";
-  var LOGO = '<img src="../assets/aoir-mark.svg" alt="AoIR">';
+  var LOGO = '<img src="../../assets/aoir-mark.svg" alt="AoIR">';
   var NAV = [
     ["home", "index.html", "/home"], ["about", "about.html", "/about"], ["news", "news.html", "/news"],
     ["conference", "conference.html", "/conference"], ["publications", "publications.html", "/publications"],
@@ -31,6 +31,6 @@
 /* time machine switcher ("Take me back to ____") */
 (function () {
   var s = document.createElement("script");
-  s.src = "../assets/timemachine.js";
+  s.src = "../../assets/timemachine.js";
   document.body.appendChild(s);
 })();

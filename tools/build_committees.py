@@ -5,6 +5,7 @@ import os, sys
 from html import escape as e
 
 sys.path.insert(0, os.path.dirname(__file__))
+import a11y  # noqa: E402
 from committees_data import TERMS, slugify
 from build_awards import head
 
@@ -117,9 +118,9 @@ CSS["flat"] = CSS["windowed"].replace("border: 2px solid var(--ink); background:
 
 
 def main():
-    for site in ("windowed", "flat", "neon", "classic"):
+    for site in ("classic",):  # the other designs are frozen in archive/
         html = page_neon() if site == "neon" else page_classic() if site == "classic" else page_windowed(site)
-        open(os.path.join(ROOT, site, PAGE + ".html"), "w").write(html)
+        open(os.path.join(ROOT, site, PAGE + ".html"), "w").write(a11y.fix(html))
         css_path = os.path.join(ROOT, site, "style.css")
         css = open(css_path).read()
         if "/* committee portraits" not in css:

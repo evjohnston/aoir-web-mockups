@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPIR: Selected Papers of Internet Research — AoIR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="spir">
+<a class="skip" href="#main">Skip to content</a>
+<header id="menubar"></header>
+<div class="desktop">
+  <main class="stage" id="main">
+
+    <section class="window span-12" aria-labelledby="w1h">
+      <div class="titlebar"><span class="box" aria-hidden="true"></span><span class="t" id="w1" aria-hidden="true">SPIR</span><button class="shade" type="button" aria-expanded="true" aria-label="Collapse SPIR"></button></div>
+      <div class="wbody">
+        <h1 id="w1h">Selected Papers of Internet Research</h1>
+        <p class="read">The open-access archive of papers and panels presented at AoIR's annual conference, from 2011 onwards. Search by title, author, keyword, year or type. Every paper is free to read.</p>
+      </div>
+    </section>
+
+    <section class="window span-4" aria-labelledby="w2">
+      <div class="titlebar"><span class="box" aria-hidden="true"></span><h2 class="t" id="w2">Find papers</h2><button class="shade" type="button" aria-expanded="true" aria-label="Collapse Find papers"></button></div>
+      <div class="wbody">
+        <form id="spir-filters" role="search" aria-label="Filter SPIR papers">
+          <label class="field">Words in the title or keywords
+            <input type="search" name="q" id="f-q" autocomplete="off">
+          </label>
+          <label class="check"><input type="checkbox" name="abs" id="f-abs"> Also search abstracts</label>
+          <label class="field">Author
+            <input type="search" name="author" id="f-author" list="authors-list" autocomplete="off">
+          </label>
+          <datalist id="authors-list"></datalist>
+          <label class="field">Keyword
+            <input type="search" name="kw" id="f-kw" list="kw-list" autocomplete="off">
+          </label>
+          <datalist id="kw-list"></datalist>
+          <label class="field">Year
+            <select name="year" id="f-year"><option value="">All years</option></select>
+          </label>
+          <fieldset class="field radios">
+            <legend>Type</legend>
+            <label><input type="radio" name="type" value="" checked> All</label>
+            <label><input type="radio" name="type" value="paper"> Papers</label>
+            <label><input type="radio" name="type" value="panel"> Panels</label>
+          </fieldset>
+          <label class="field">Sort by
+            <select name="sort" id="f-sort">
+              <option value="new">Newest first</option>
+              <option value="old">Oldest first</option>
+              <option value="title">Title, A to Z</option>
+              <option value="author">First author, A to Z</option>
+            </select>
+          </label>
+          <div class="btn-row"><button type="reset" class="btn" id="f-reset">Clear All</button></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="window span-8" aria-labelledby="w3">
+      <div class="titlebar"><span class="box" aria-hidden="true"></span><h2 class="t" id="w3">Papers</h2><button class="shade" type="button" aria-expanded="true" aria-label="Collapse Papers"></button></div>
+      <div class="infobar"><span id="spir-count" role="status" aria-live="polite">Loading…</span><span id="spir-page-label"></span></div>
+      <div class="wbody flush">
+        <table class="list spir-results">
+          <caption class="sr-only">SPIR papers matching your search</caption>
+          <thead><tr><th scope="col">Title and authors</th><th scope="col">Year</th><th scope="col">Type</th></tr></thead>
+          <tbody id="spir-rows"></tbody>
+        </table>
+      </div>
+      <div class="wfoot" style="padding-top:14px">
+        <button type="button" class="btn" id="spir-prev">Previous</button>
+        <button type="button" class="btn" id="spir-next">Next</button>
+      </div>
+    </section>
+
+    <section class="window span-4" aria-labelledby="w4">
+      <div class="titlebar"><span class="box" aria-hidden="true"></span><h2 class="t" id="w4">Browse by year</h2><button class="shade" type="button" aria-expanded="true" aria-label="Collapse Browse by year"></button></div>
+      <div class="wbody flush">
+        <ul class="year-list" id="spir-years"></ul>
+      </div>
+    </section>
+
+    <footer id="strip"></footer>
+  </main>
+  <nav id="icons"></nav>
+</div>
+<script src="site.js"></script>
+<script src="data/spir-index.js"></script>
+<script src="spir.js"></script>
+</body>
+</html>

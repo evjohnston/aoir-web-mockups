@@ -1,0 +1,377 @@
+/*
+Theme Name: AoIR Classic
+Theme URI: https://aoir.org/
+Author: Association of Internet Researchers
+Description: Block theme for aoir.org. Black-and-white "Mac Classic" windows, set entirely in Atkinson Hyperlegible, on a solid desktop colour (orange by default). All copy is edited in the block editor; the desktop colour is under Appearance → Editor → Styles → Colors. Includes a Members-only block and a "Members area" page template that work with the Wild Apricot Login plugin.
+Version: 0.1.0
+Requires at least: 6.6
+Tested up to: 6.8
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: aoir-classic
+*/
+
+/* Colours, fonts and sizes come from theme.json as --wp--preset--* variables.
+   This file holds the window chrome and the pieces theme.json can't express. */
+
+:root {
+  --aoir-desk: var(--wp--preset--color--desk);
+  --aoir-ink: var(--wp--preset--color--ink);
+  --aoir-paper: var(--wp--preset--color--paper);
+  --aoir-gray: var(--wp--preset--color--gray);
+  --aoir-dither: repeating-conic-gradient(var(--aoir-ink) 0 25%, var(--aoir-paper) 0 50%) 0 0 / 2px 2px;
+  --aoir-dither-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='1' height='1' fill='%23000'/%3E%3Crect x='2' y='2' width='1' height='1' fill='%23000'/%3E%3C/svg%3E");
+}
+
+body { min-height: 100vh; }
+
+/* Links invert on hover, the 1-bit way. Underlines stay on so links never rely on colour. */
+a:hover { background: var(--aoir-ink); color: var(--aoir-paper); text-decoration: none; }
+.wp-block-site-logo a:hover, .aoir-icons a:hover { background: none; }
+
+/* Focus: a black ring with a white halo, visible on orange, white and black. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--aoir-ink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--aoir-paper);
+}
+
+.screen-reader-text:not(:focus) {
+  border: 0; clip: rect(1px, 1px, 1px, 1px); clip-path: inset(50%);
+  height: 1px; width: 1px; margin: -1px; overflow: hidden; padding: 0;
+  position: absolute !important; word-wrap: normal !important;
+}
+
+/* ---------- menu bar ---------- */
+.aoir-menubar {
+  position: sticky; top: 0; z-index: 50;
+  border-bottom: 2px solid var(--aoir-ink);
+}
+.admin-bar .aoir-menubar { top: var(--wp-admin--admin-bar--height, 32px); }
+@media (max-width: 600px) { .admin-bar .aoir-menubar { top: 0; } }
+.aoir-menubar .wp-block-site-logo img, .aoir-menubar .aoir-logo img { height: 18px; width: auto; }
+.aoir-menubar .wp-block-navigation-item__content { padding: 2px 10px; text-decoration: none; }
+.aoir-menubar .wp-block-navigation-item__content:hover,
+.aoir-menubar .current-menu-item > .wp-block-navigation-item__content,
+.aoir-menubar [aria-current="page"] { background: var(--aoir-ink); color: var(--aoir-paper); }
+.aoir-menubar .wp-block-loginout a { display: inline-block; padding: 2px 10px; text-decoration: none; }
+
+/* ---------- desktop: content stage + icon column ---------- */
+.aoir-desktop { display: grid; grid-template-columns: minmax(0, 1fr) 112px; gap: 24px; align-items: start; }
+.aoir-desktop > * { margin-block-start: 0 !important; }
+@media (max-width: 920px) {
+  .aoir-desktop { grid-template-columns: minmax(0, 1fr); }
+  .aoir-icons { display: none !important; }        /* the menu bar covers this on small screens */
+  .aoir-stage { grid-template-columns: minmax(0, 1fr) !important; }
+  .aoir-stage > * { grid-column: 1 / -1 !important; }
+}
+
+/* desktop icons: a Navigation block with the "Desktop icons" style.
+   Each link gets an icon from its CSS class (Link → Advanced → Additional CSS class). */
+.aoir-icons .wp-block-navigation__container { flex-direction: column; align-items: center; gap: 14px; }
+.aoir-icons .wp-block-navigation-item { width: 100%; justify-content: center; }
+.aoir-icons .wp-block-navigation-item__content {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  width: 104px; text-decoration: none; text-align: center;
+}
+.aoir-icons .wp-block-navigation-item__content::before {
+  content: ""; width: 40px; height: 40px;
+  background: var(--aoir-icon, var(--aoir-icon-doc)) center / contain no-repeat;
+  image-rendering: pixelated;
+}
+.aoir-icons .wp-block-navigation-item__label { background: var(--aoir-paper); padding: 0 4px; font-size: 14px; line-height: 1.4; }
+.aoir-icons .wp-block-navigation-item__content:hover .wp-block-navigation-item__label,
+.aoir-icons .wp-block-navigation-item__content[aria-current="page"] .wp-block-navigation-item__label,
+.aoir-icons .current-menu-item .wp-block-navigation-item__label { background: var(--aoir-ink); color: var(--aoir-paper); }
+.aoir-icons .wp-block-navigation-item__content:hover::before { outline: 1px dotted var(--aoir-ink); outline-offset: 2px; }
+
+/* 1-bit icon set, 16px grid, white fill so they read on any desktop colour */
+:root {
+  --aoir-icon-doc: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='3.5' y='1.5' width='9' height='13' fill='%23fff' stroke='%23000'/%3E%3Crect x='5' y='4' width='6' height='1'/%3E%3Crect x='5' y='6' width='6' height='1'/%3E%3Crect x='5' y='8' width='6' height='1'/%3E%3C/svg%3E");
+}
+.aoir-icon-home    { --aoir-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='1.5' y='3.5' width='13' height='3' fill='%23fff' stroke='%23000'/%3E%3Crect x='2.5' y='6.5' width='11' height='8' fill='%23fff' stroke='%23000'/%3E%3Crect x='6' y='8' width='4' height='2'/%3E%3C/svg%3E"); }
+.aoir-icon-about   { --aoir-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='3.5' y='1.5' width='9' height='13' fill='%23fff' stroke='%23000'/%3E%3Crect x='7' y='4' width='2' height='2'/%3E%3Crect x='7' y='7' width='2' height='5'/%3E%3Crect x='6' y='11' width='4' height='1'/%3E%3C/svg%3E"); }
+.aoir-icon-news    { --aoir-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='1.5' y='3.5' width='13' height='10' fill='%23fff' stroke='%23000'/%3E%3Crect x='3' y='5' width='5' height='3'/%3E%3Crect x='9' y='5' width='4' height='1'/%3E%3Crect x='9' y='7' width='4' height='1'/%3E%3Crect x='3' y='9' width='10' height='1'/%3E%3Crect x='3' y='11' width='10' height='1'/%3E%3C/svg%3E"); }
+.aoir-icon-conference { --aoir-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='1.5' y='3.5' width='13' height='11' fill='%23fff' stroke='%23000'/%3E%3Crect x='2' y='4' width='12' height='2'/%3E%3Crect x='4' y='2' width='1' height='3'/%3E%3Crect x='11' y='2' width='1' height='3'/%3E%3Crect x='4' y='8' width='2' height='2'/%3E%3Crect x='7' y='8' width='2' height='2'/%3E%3Crect x='10' y='8' width='2' height='2'/%3E%3Crect x='4' y='11' width='2' height='2'/%3E%3Crect x='7' y='11' width='2' height='2'/%3E%3C/svg%3E"); }
+.aoir-icon-publications { --aoir-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='1.5' y='3.5' width='6' height='10' fill='%23fff' stroke='%23000'/%3E%3Crect x='8.5' y='3.5' width='6' height='10' fill='%23fff' stroke='%23000'/%3E%3Crect x='3' y='6' width='3' height='1'/%3E%3Crect x='3' y='8' width='3' height='1'/%3E%3Crect x='10' y='6' width='3' height='1'/%3E%3Crect x='10' y='8' width='3' height='1'/%3E%3C/svg%3E"); }
+.aoir-icon-membership { --aoir-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='1.5' y='3.5' width='13' height='9' fill='%23fff' stroke='%23000'/%3E%3Crect x='3' y='5' width='4' height='4'/%3E%3Crect x='8' y='5' width='5' height='1'/%3E%3Crect x='8' y='7' width='5' height='1'/%3E%3Crect x='3' y='10' width='10' height='1'/%3E%3C/svg%3E"); }
+.aoir-icon-awards  { --aoir-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='6' r='4.5' fill='%23fff' stroke='%23000'/%3E%3Ccircle cx='8' cy='6' r='2'/%3E%3Cpath d='M5.5 9.5 L4.5 15 L6.5 13.5 L8 15 L9.5 13.5 L11.5 15 L10.5 9.5' fill='%23fff' stroke='%23000'/%3E%3C/svg%3E"); }
+.aoir-icon-ethics  { --aoir-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='7' y='2' width='2' height='12'/%3E%3Crect x='2' y='4' width='12' height='1'/%3E%3Crect x='4' y='13' width='8' height='2'/%3E%3Cpath d='M1.5 9.5 L3.5 5 L5.5 9.5 Z' fill='%23fff' stroke='%23000'/%3E%3Cpath d='M10.5 9.5 L12.5 5 L14.5 9.5 Z' fill='%23fff' stroke='%23000'/%3E%3C/svg%3E"); }
+.aoir-icon-members { --aoir-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='3.5' y='7.5' width='9' height='7' fill='%23fff' stroke='%23000'/%3E%3Cpath d='M5.5 7.5 V5 a2.5 2.5 0 0 1 5 0 V7.5' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3Crect x='7' y='10' width='2' height='3'/%3E%3C/svg%3E"); }
+.aoir-icon-mail    { --aoir-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='1.5' y='4.5' width='13' height='9' fill='%23fff' stroke='%23000'/%3E%3Cpath d='M2 5 L8 10 L14 5' fill='none' stroke='%23000'/%3E%3C/svg%3E"); }
+
+/* ---------- windows (Group block → Styles → Window / Note) ----------
+   The title bar text is the block's name in List View (⋮ → Rename).
+   Use %title% for the current page title or %section% for its top-level page. */
+.is-style-window, .is-style-note {
+  background: var(--aoir-paper);
+  color: var(--aoir-ink);
+  border: 2px solid var(--aoir-ink);
+  box-shadow: 4px 4px 0 var(--aoir-ink);
+  min-width: 0;
+  padding: 0 !important;
+}
+.aoir-titlebar {
+  display: flex; align-items: center; gap: 8px;
+  min-height: 28px; padding: 0 6px;
+  border-bottom: 2px solid var(--aoir-ink);
+  background:
+    repeating-linear-gradient(to bottom, var(--aoir-ink) 0 1px, transparent 1px 3px) 0 7px / 100% 13px no-repeat,
+    var(--aoir-paper);
+}
+.aoir-titlebar .aoir-box, .aoir-titlebar .aoir-shade {
+  width: 16px; height: 16px; flex: none; padding: 0;
+  border: 2px solid var(--aoir-ink); background: var(--aoir-paper);
+}
+.aoir-titlebar .aoir-shade { cursor: pointer; position: relative; display: none; }
+.aoir-js .aoir-titlebar .aoir-shade { display: block; }
+.aoir-titlebar .aoir-shade::after { content: ""; position: absolute; left: 2px; right: 2px; top: 4px; height: 2px; background: var(--aoir-ink); }
+.aoir-titlebar .aoir-shade:hover { background: var(--aoir-ink); }
+.aoir-titlebar .aoir-shade:hover::after { background: var(--aoir-paper); }
+.aoir-titlebar .aoir-t {
+  margin: 0 auto !important; padding: 0 10px;
+  background: var(--aoir-paper);
+  font: 700 15px/28px var(--wp--preset--font-family--ui);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.aoir-titlebar .aoir-t-empty { flex: 1; }
+.aoir-wbody { padding: 20px 22px; max-width: none !important; margin: 0 !important; }
+.aoir-wbody > * { margin-block: 0; }
+.aoir-wbody > * + * { margin-block-start: var(--wp--style--block-gap, 1em); }
+.aoir-shaded > .aoir-wbody { display: none; }
+.aoir-shaded > .aoir-titlebar { border-bottom: 0; }
+
+/* windows that hold a table or list edge to edge: add the class "flush" */
+.flush > .aoir-wbody, .aoir-wbody.flush { padding: 0; }
+
+/* Note: an alert window with a speech-bubble icon */
+.is-style-note > .aoir-wbody { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 18px; }
+.is-style-note > .aoir-wbody::before {
+  content: ""; grid-row: 1 / span 20; width: 44px; height: 44px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='1.5' y='1.5' width='13' height='10' fill='%23fff' stroke='%23000'/%3E%3Cpath d='M3 11.5 L3 15 L6.5 11.5' fill='%23fff' stroke='%23000'/%3E%3Crect x='7' y='3' width='2' height='2'/%3E%3Crect x='7' y='6' width='2' height='4'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.is-style-note > .aoir-wbody > * { grid-column: 2; }
+
+/* ---------- band, chip, slab, inset ---------- */
+.is-style-band {
+  background: var(--aoir-dither-light) var(--aoir-paper) !important;
+  border: 2px solid var(--aoir-ink);
+  padding: 12px !important;
+}
+.is-style-chip { display: inline-block; background: var(--aoir-paper); border: 1px solid var(--aoir-ink); padding: 2px 8px; font-size: 15px; margin: 0; }
+.is-style-slab {
+  display: inline-block; margin: 0;
+  background: var(--aoir-paper); border: 2px solid var(--aoir-ink); box-shadow: 3px 3px 0 var(--aoir-ink);
+  padding: 4px 14px;
+  font: 700 clamp(20px, 3vw, 30px)/1.2 var(--wp--preset--font-family--ui);
+}
+.is-style-inset {
+  border: 2px solid var(--aoir-ink);
+  padding: 14px 16px !important;
+  box-shadow: inset 0 0 0 3px var(--aoir-paper), inset 0 0 0 4px var(--aoir-ink);
+}
+
+/* ruled list (List block → Styles → Ruled) */
+.is-style-ruled { list-style: none; padding: 0 !important; margin-inline: 0; }
+.is-style-ruled li { border-bottom: 1px dotted var(--aoir-ink); padding: 5px 0; margin: 0; }
+
+/* price list: a List block styled Ruled, with the price in bold at the end of each item */
+.is-style-ruled.prices li { display: flex; justify-content: space-between; gap: 12px; font-family: var(--wp--preset--font-family--ui); font-size: 17px; }
+
+/* ---------- Finder list (Table block → Styles → Finder) ---------- */
+.wp-block-table.is-style-finder { margin: 0; }
+.wp-block-table.is-style-finder table { width: 100%; border-collapse: collapse; font-size: 15px; border: 0; }
+.wp-block-table.is-style-finder thead { border: 0; }
+.wp-block-table.is-style-finder th {
+  text-align: left; font-weight: 400; background: var(--aoir-gray);
+  border: 0; border-bottom: 1px solid var(--aoir-ink); border-right: 1px solid var(--aoir-ink);
+  padding: 4px 10px;
+}
+.wp-block-table.is-style-finder th:last-child { border-right: 0; }
+.wp-block-table.is-style-finder td { padding: 6px 10px; border: 0; border-bottom: 1px dotted #6b6b6b; vertical-align: top; }
+.wp-block-table.is-style-finder td:not(:first-child) { white-space: nowrap; width: 1%; }
+.wp-block-table.is-style-finder tr:is(:hover, :focus-within) td { background: var(--aoir-ink); color: var(--aoir-paper); }
+.wp-block-table.is-style-finder tr:is(:hover, :focus-within) td a { color: var(--aoir-paper); }
+.wp-block-table.is-style-finder figcaption { padding: 4px 12px; font-size: 13px; }
+
+/* Finder list for Query Loops: Query block with the class "finder" */
+.finder .aoir-finder-head {
+  display: grid; grid-template-columns: minmax(0, 1fr) 9em 8em;
+  background: var(--aoir-gray); border-bottom: 1px solid var(--aoir-ink);
+  margin: 0 !important;
+}
+.finder .aoir-finder-head > * { padding: 4px 10px; margin: 0; border-right: 1px solid var(--aoir-ink); }
+.finder .aoir-finder-head > :last-child { border-right: 0; }
+.finder .wp-block-post-template { list-style: none; margin: 0 !important; padding: 0; }
+.finder .wp-block-post-template > li { margin: 0 !important; }
+.finder .aoir-finder-row {
+  display: grid !important; grid-template-columns: minmax(0, 1fr) 9em 8em; align-items: baseline;
+  border-bottom: 1px dotted #6b6b6b; margin: 0 !important; gap: 0 !important;
+}
+.finder .aoir-finder-row > * { padding: 6px 10px; margin: 0 !important; font-size: 15px; }
+.finder .aoir-finder-row .wp-block-post-title { font: inherit; }
+.finder .aoir-finder-row .wp-block-post-title a::before {
+  content: ""; display: inline-block; width: 14px; height: 16px; margin-right: 8px; vertical-align: -3px;
+  border: 1px solid currentColor;
+  background: linear-gradient(currentColor, currentColor) 2px 5px / 8px 1px no-repeat, linear-gradient(currentColor, currentColor) 2px 8px / 8px 1px no-repeat;
+}
+.finder .aoir-finder-row:is(:hover, :focus-within) { background: var(--aoir-ink); color: var(--aoir-paper); }
+.finder .aoir-finder-row:is(:hover, :focus-within) a { color: var(--aoir-paper); }
+.finder .wp-block-query-pagination { padding: 12px; margin: 0; }
+@media (max-width: 600px) {
+  .finder .aoir-finder-head { display: none; }
+  .finder .aoir-finder-row { grid-template-columns: minmax(0, 1fr); }
+  .finder .aoir-finder-row > :not(:first-child) { padding-top: 0; font-size: 13px; }
+}
+
+/* info strip at the top of a window: Group with the class "infobar" */
+.infobar { display: flex; justify-content: space-between; gap: 12px; padding: 3px 12px !important; border-bottom: 1px solid var(--aoir-ink); font-size: 14px; }
+.infobar > * { margin: 0 !important; }
+
+/* ---------- buttons ---------- */
+.wp-block-button__link, .wp-element-button, .aoir-btn {
+  border: 2px solid var(--aoir-ink) !important;
+  border-radius: 9px;
+  box-shadow: 2px 2px 0 var(--aoir-ink);
+}
+.wp-block-button__link:hover, .wp-element-button:hover { background: var(--aoir-paper); color: var(--aoir-ink); }
+.wp-block-button__link:active, .wp-element-button:active { background: var(--aoir-ink); color: var(--aoir-paper); box-shadow: none; transform: translate(2px, 2px); }
+/* the default (Return-key) button gets the thick outer ring */
+.wp-block-button.is-style-default-action .wp-block-button__link { outline: 3px solid var(--aoir-ink); outline-offset: 2px; }
+
+/* ---------- footer strip ---------- */
+.aoir-strip a, .aoir-strip p { background: var(--aoir-paper); border: 1px solid var(--aoir-ink); padding: 2px 8px; margin: 0; }
+.aoir-strip a:hover { background: var(--aoir-ink); }
+
+/* ---------- people grid (committee pages) ---------- */
+.aoir-people img { border: 2px solid var(--aoir-ink); box-shadow: 2px 2px 0 var(--aoir-ink); filter: grayscale(1); transition: filter .25s ease; }
+.aoir-people figure:hover img, .aoir-people figure:focus-within img { filter: none; }
+
+/* ---------- members-only gate ---------- */
+.aoir-gate .wp-block-buttons, .aoir-gate .aoir-gate-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: flex-end; }
+.aoir-gate .aoir-gate-actions a { display: inline-block; padding: 9px 18px; border: 2px solid var(--aoir-ink); border-radius: 9px; box-shadow: 2px 2px 0 var(--aoir-ink); font: 700 16px/1 var(--wp--preset--font-family--ui); text-decoration: none; background: var(--aoir-paper); }
+.aoir-gate .aoir-gate-actions a.is-default { outline: 3px solid var(--aoir-ink); outline-offset: 2px; }
+.aoir-gate .aoir-gate-actions a:hover { background: var(--aoir-ink); color: var(--aoir-paper); }
+.aoir-gate .wa_login_shortcode input[type="submit"], .aoir-gate .wa_login_shortcode button { font: 700 16px/1 var(--wp--preset--font-family--ui); padding: 8px 18px; border: 2px solid var(--aoir-ink); border-radius: 9px; background: var(--aoir-paper); cursor: pointer; }
+
+/* images, captions, embeds sit inside windows with a hard border */
+.aoir-wbody .wp-block-image img { border: 2px solid var(--aoir-ink); }
+.aoir-wbody .wp-block-image.is-style-plain img { border: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* ---------- AIR-L / SPIR: feeds and search ---------- */
+.aoir-search { display: grid; gap: 4px; font-size: 14px; }
+.aoir-search-row { display: flex; gap: 10px; }
+.aoir-search input[type="search"] {
+  flex: 1; min-width: 0; font: 16px var(--wp--preset--font-family--ui); padding: 6px 8px;
+  border: 2px solid var(--aoir-ink); border-radius: 0; background: var(--aoir-paper); box-shadow: inset 2px 2px 0 var(--aoir-gray);
+}
+.aoir-search button { cursor: pointer; }
+
+/* RSS block → Styles → Finder list */
+.wp-block-rss.is-style-finder { list-style: none; margin: 0; padding: 0; font-size: 15px; }
+.wp-block-rss.is-style-finder .wp-block-rss__item {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 14px; align-items: baseline;
+  padding: 6px 12px; border-bottom: 1px dotted #6b6b6b; margin: 0;
+}
+.wp-block-rss.is-style-finder .wp-block-rss__item-title a::before {
+  content: ""; display: inline-block; width: 14px; height: 16px; margin-right: 8px; vertical-align: -3px;
+  border: 1px solid currentColor;
+  background: linear-gradient(currentColor, currentColor) 2px 5px / 8px 1px no-repeat, linear-gradient(currentColor, currentColor) 2px 8px / 8px 1px no-repeat;
+}
+.wp-block-rss.is-style-finder .wp-block-rss__item-publish-date { white-space: nowrap; font-size: 14px; }
+.wp-block-rss.is-style-finder .wp-block-rss__item-author { grid-column: 1 / -1; font-size: 13px; padding-left: 22px; }
+.wp-block-rss.is-style-finder .wp-block-rss__item-excerpt { grid-column: 1 / -1; font-size: 14px; padding-left: 22px; margin: 0; }
+.wp-block-rss.is-style-finder .wp-block-rss__item:is(:hover, :focus-within) { background: var(--aoir-ink); color: var(--aoir-paper); }
+.wp-block-rss.is-style-finder .wp-block-rss__item:is(:hover, :focus-within) a { color: var(--aoir-paper); }
+@media (max-width: 600px) { .wp-block-rss.is-style-finder .wp-block-rss__item { grid-template-columns: minmax(0, 1fr); } }
+
+/* "Opens on lists.aoir.org" style hints for links leaving aoir.org */
+.aoir-elsewhere { font-size: 13px; }
+
+/* ---------- page layout ---------- */
+.aoir-desktop { max-width: var(--wp--style--global--wide-size, 1240px); margin: 0 auto !important; padding: 26px 20px 40px; }
+.aoir-stage { align-items: start; }
+.aoir-stage + .aoir-stage { margin-block-start: 26px; }
+.aoir-main > * + * { margin-block-start: 26px; }
+.push-down { margin-top: 36px !important; }
+.push-in { margin-left: 40px !important; }
+@media (max-width: 920px) { .push-down { margin-top: 0 !important; } .push-in { margin-left: 0 !important; } .aoir-desktop { padding: 16px 16px 32px; } }
+.aoir-wbody .wp-block-post-content > :where(p, ul, ol, blockquote) { max-width: 72ch; }
+.aoir-main > .aoir-gate { max-width: 640px; margin-inline: auto; }
+.aoir-footer { max-width: var(--wp--style--global--wide-size, 1240px); margin: 0 auto !important; padding: 0 20px 40px; }
+.aoir-strip { font-size: 14px; }
+.aoir-strip p:has(> a:only-child) { background: none; border: 0; padding: 0; }
+.aoir-strip a { display: inline-block; text-decoration: none; }
+.aoir-meta { font-size: 14px; }
+.aoir-meta > * { margin: 0 !important; }
+.wp-block-categories.is-finder-folders, .aoir-folders ul { list-style: none; margin: 0; padding: 0; }
+.aoir-folders li { display: flex; justify-content: space-between; padding: 5px 12px; border-bottom: 1px dotted #6b6b6b; }
+.aoir-folders li a::before {
+  content: ""; display: inline-block; width: 18px; height: 13px; margin-right: 8px; vertical-align: -1px;
+  border: 1px solid currentColor; border-radius: 1px 4px 1px 1px;
+}
+.wp-block-search__input { border: 2px solid var(--aoir-ink); border-radius: 0; font-size: 16px; }
+
+/* ---------- Readable view ----------
+   A switch in the menu bar (added by assets/windows.js), also on automatically when
+   the system asks for more contrast. Plain fonts, bigger text, no patterns or shadows,
+   one column. Remembered per visitor in their browser. */
+.aoir-readable-toggle { font: inherit; background: none; border: 0; padding: 2px 10px; cursor: pointer; color: inherit; }
+.aoir-readable-toggle:hover, .aoir-readable-toggle[aria-pressed="true"] { background: var(--aoir-ink); color: var(--aoir-paper); }
+html.aoir-readable body { font-size: 19px; line-height: 1.7; }
+html.aoir-readable :where(.has-small-font-size, .infobar, .aoir-meta, .aoir-elsewhere) { font-size: 17px !important; }
+html.aoir-readable a { text-decoration-thickness: 2px; }
+html.aoir-readable .aoir-titlebar, html.aoir-readable .is-style-band { background: var(--aoir-paper) !important; }
+html.aoir-readable :where(.is-style-window, .is-style-note, .is-style-slab, .wp-block-button__link, .wp-element-button, .aoir-people img) { box-shadow: none !important; }
+html.aoir-readable .aoir-desktop { grid-template-columns: minmax(0, 1fr); max-width: 900px; }
+html.aoir-readable .aoir-icons { display: none !important; }
+html.aoir-readable .aoir-stage { grid-template-columns: minmax(0, 1fr) !important; }
+html.aoir-readable .aoir-stage > * { grid-column: 1 / -1 !important; }
+html.aoir-readable .push-down, html.aoir-readable .push-in { margin: 0 !important; }
+html.aoir-readable .aoir-people img { filter: none; }
+
+/* committee biographies (Executive committee pattern) */
+.aoir-bio { padding-bottom: 24px; border-bottom: 1px dotted var(--aoir-ink); }
+.aoir-bio img { border: 2px solid var(--aoir-ink); box-shadow: 2px 2px 0 var(--aoir-ink); }
+.aoir-bio-name { font-size: 22px !important; margin-bottom: 0 !important; }
+.aoir-bio-role { margin-top: 2px !important; }
+.aoir-bio p { max-width: 72ch; }
+
+/* ---------- SPIR archive (aoir-spir plugin) ---------- */
+.aoir-spir-filters label { display: grid; gap: 4px; font-size: 15px; }
+.aoir-spir-filters input[type="search"], .aoir-spir-filters select {
+  font: 17px var(--wp--preset--font-family--ui); padding: 6px 8px; width: 100%;
+  border: 2px solid var(--aoir-ink); border-radius: 0; background: var(--aoir-paper); box-shadow: inset 2px 2px 0 var(--aoir-gray);
+}
+.aoir-spir-filters fieldset { border: 0; padding: 0; margin: 0 0 1em; }
+.aoir-spir-filters fieldset label { display: inline-flex; gap: 6px; align-items: center; margin-right: 14px; font-size: 16px; }
+.aoir-spir-filters input[type="radio"] { width: 18px; height: 18px; accent-color: var(--aoir-ink); }
+.aoir-spir-actions { display: flex; gap: 14px; align-items: center; }
+.finder .aoir-finder-main > * { margin: 0 !important; }
+.finder .aoir-finder-main .wp-block-post-title { font-weight: 700; }
+.finder .aoir-finder-authors { font-size: 15px; margin-top: 2px !important; }
+.aoir-spir-byline { font-size: 18px; }
+.aoir-spir-facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 0 0 1em; }
+.aoir-spir-facts dt { font-weight: 700; }
+.aoir-spir-facts dd { margin: 0; }
+.aoir-spir-cite { border: 2px solid var(--aoir-ink); padding: 8px 12px; margin-bottom: 1em; }
+.aoir-spir-cite summary { cursor: pointer; font-weight: 700; }
+.aoir-spir-kw-h { font-size: 17px !important; }
+.aoir-spir-kw { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.aoir-spir-kw a { display: inline-block; border: 1px solid var(--aoir-ink); padding: 2px 8px; font-size: 15px; text-decoration: none; }
+.aoir-spir-kw a:hover { background: var(--aoir-ink); color: var(--aoir-paper); }
+
+/* ---------- shop (Fourthwall products) ---------- */
+.aoir-products { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 22px; }
+.aoir-product { display: flex; flex-direction: column; gap: 6px; }
+.aoir-product img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border: 2px solid var(--aoir-ink); background: var(--aoir-paper); }
+.aoir-product h3 { font-size: 16px; margin: 4px 0 0; line-height: 1.3; }
+.aoir-product .aoir-price { margin: 0; font-weight: 700; }
+.aoir-product .wp-element-button { align-self: flex-start; margin-top: auto; }
+.aoir-icon-shop { --aoir-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 5.5 H13.5 L12.5 14.5 H3.5 Z' fill='%23fff' stroke='%23000'/%3E%3Cpath d='M5.5 7 V4 a2.5 2.5 0 0 1 5 0 V7' fill='none' stroke='%23000'/%3E%3C/svg%3E"); }
+.finder .aoir-finder-row--two { grid-template-columns: minmax(0, 1fr) 5em; }

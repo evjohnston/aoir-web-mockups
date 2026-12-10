@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIR-L — AoIR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="airl">
+<a class="skip" href="#main">Skip to content</a>
+<header id="menubar"></header>
+<div class="desktop">
+  <main class="stage" id="main">
+
+    <section class="window span-7" aria-labelledby="w1h">
+      <div class="titlebar"><span class="box" aria-hidden="true"></span><span class="t" id="w1" aria-hidden="true">AIR-L</span><button class="shade" type="button" aria-expanded="true" aria-label="Collapse AIR-L"></button></div>
+      <div class="wbody">
+        <h1 id="w1h">AIR-L mailing list</h1>
+        <p class="read">AIR-L is AoIR's free, open mailing list, with more than 7,500 subscribers. It carries calls for papers, jobs, events and discussion across internet research. You don't need to be an AoIR member to join.</p>
+        <p class="small">To post, email <a href="mailto:air-l@lists.aoir.org">air-l@lists.aoir.org</a> from the address you subscribed with. Please read the <a href="#">rules and etiquette</a> first.</p>
+      </div>
+    </section>
+
+    <section class="window span-5 push-down" id="subscribe" aria-labelledby="w2">
+      <div class="titlebar"><span class="box" aria-hidden="true"></span><h2 class="t" id="w2">Subscribe</h2><button class="shade" type="button" aria-expanded="true" aria-label="Collapse Subscribe"></button></div>
+      <div class="wbody">
+        <form id="airl-sub">
+          <label class="field">Email address<input type="email" name="email" autocomplete="email" required></label>
+          <label class="field">Name (optional)<input type="text" name="name" autocomplete="name"></label>
+          <fieldset class="field radios">
+            <legend>How do you want messages?</legend>
+            <label><input type="radio" name="mode" value="each" checked> Each message</label>
+            <label><input type="radio" name="mode" value="digest"> Daily digest</label>
+          </fieldset>
+          <div class="btn-row"><button class="btn default" type="submit">Subscribe</button></div>
+          <p id="airl-sub-msg" role="status" class="small"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="window span-8" aria-labelledby="w3">
+      <div class="titlebar"><span class="box" aria-hidden="true"></span><h2 class="t" id="w3">Archive</h2><button class="shade" type="button" aria-expanded="true" aria-label="Collapse Archive"></button></div>
+      <div class="infobar"><span id="airl-count" role="status">Loading…</span><span>December 2026</span></div>
+      <div class="wbody">
+        <form role="search" id="airl-search" onsubmit="return false">
+          <label class="field">Search the archive<span class="search-row"><input type="search" name="q" id="airl-q"><button class="btn" type="submit">Find</button></span></label>
+        </form>
+      </div>
+      <div class="wbody flush">
+        <table class="list">
+          <caption class="sr-only">AIR-L messages</caption>
+          <thead><tr><th scope="col">Subject and sender</th><th scope="col">Date</th></tr></thead>
+          <tbody id="airl-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="window span-4" id="settings" aria-labelledby="w4">
+      <div class="titlebar"><span class="box" aria-hidden="true"></span><h2 class="t" id="w4">Your subscription</h2><button class="shade" type="button" aria-expanded="true" aria-label="Collapse Your subscription"></button></div>
+      <div class="wbody">
+        <p class="small">Log in to change how you get AIR-L. Your list settings live in your aoir.org account, alongside your membership if you have one.</p>
+        <div class="ruled small">
+          <p><a href="login.html?next=members.html%23airl">Each message or daily digest</a></p>
+          <p><a href="login.html?next=members.html%23airl">Pause mail while you're away</a></p>
+          <p><a href="login.html?next=members.html%23airl">Change your email address</a></p>
+          <p><a href="login.html?next=members.html%23airl">Unsubscribe</a></p>
+        </div>
+        <p class="small" style="margin-top:12px">No account? Every AIR-L email has an unsubscribe link at the bottom.</p>
+      </div>
+    </section>
+
+    <section class="window span-4" aria-labelledby="w5">
+      <div class="titlebar"><span class="box" aria-hidden="true"></span><h2 class="t" id="w5">Browse by month</h2><button class="shade" type="button" aria-expanded="true" aria-label="Collapse Browse by month"></button></div>
+      <div class="wbody flush">
+        <ul class="year-list">
+          <li><a href="airl.html" aria-current="true">December 2026</a><span>30 shown</span></li>
+          <li><a href="#">November 2026</a><span></span></li>
+          <li><a href="#">October 2026</a><span></span></li>
+          <li><a href="#">Every month since the list began…</a><span></span></li>
+        </ul>
+      </div>
+    </section>
+
+    <footer id="strip"></footer>
+  </main>
+  <nav id="icons"></nav>
+</div>
+<script src="site.js"></script>
+<script src="data/airl-snapshot.js"></script>
+<script src="airl.js"></script>
+</body>
+</html>

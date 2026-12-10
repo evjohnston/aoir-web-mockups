@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Members — AoIR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="members">
+<a class="skip" href="#main">Skip to content</a>
+<header id="menubar"></header>
+<div class="desktop">
+  <main class="stage" id="main">
+
+    <section class="window alert span-6" id="gate" style="grid-column: 3 / span 6; margin-top: 40px" aria-labelledby="w1h">
+      <div class="titlebar"><span class="box" aria-hidden="true"></span><span class="t" id="w1" aria-hidden="true">Members only</span><button class="shade" type="button" aria-expanded="true" aria-label="Collapse Members only"></button></div>
+      <div class="wbody">
+        <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="3.5" y="7.5" width="9" height="7" fill="#fff" stroke="#000"/><path d="M5.5 7.5 V5 a2.5 2.5 0 0 1 5 0 V7.5" fill="none" stroke="#000" stroke-width="1.5"/><rect x="7" y="10" width="2" height="3"/></svg>
+        <div>
+          <h2 class="sm" id="w1h">This is for AoIR members</h2>
+          <p>Log in with your AoIR membership account to see it. Not a member yet? Membership starts at $15 a year.</p>
+          <div class="btn-row" style="justify-content:flex-end">
+            <a class="btn" href="membership.html">Join AoIR</a>
+            <a class="btn default" href="login.html?next=members.html">Log In</a>
+          </div>
+          <p class="small" style="margin-top:12px">Mockup: <button type="button" class="linkish" data-member="1">preview as a logged-in member</button></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="window span-8 member" aria-labelledby="w2h">
+      <div class="titlebar"><span class="box" aria-hidden="true"></span><span class="t" id="w2" aria-hidden="true">Members area</span><button class="shade" type="button" aria-expanded="true" aria-label="Collapse Members area"></button></div>
+      <div class="wbody">
+        <h1 id="w2h">Welcome back, Lynn</h1>
+        <p class="read">Everything that comes with your AoIR membership, in one place: recordings, conference registration, the member directory, your aoir.social account and your AIR-L settings.</p>
+        <div class="btn-row"><a class="btn default" href="#details">Edit My Details</a><a class="btn" href="membership.html#dues">Renew Early</a></div>
+      </div>
+    </section>
+
+    <section class="window span-4 push-down member" aria-labelledby="w3">
+      <div class="titlebar"><span class="box" aria-hidden="true"></span><h2 class="t" id="w3">At a glance</h2><button class="shade" type="button" aria-expanded="true" aria-label="Collapse At a glance"></button></div>
+      <div class="wbody">
+        <dl class="kv">
+          <dt>Level:</dt><dd>Standard individual</dd>
+          <dt>Status:</dt><dd>Active</dd>
+          <dt>Renews:</dt><dd>15 Jan 2027</dd>
+          <dt>Member since:</dt><dd>2014</dd>
+        </dl>
+        <div class="btn-row"><button type="button" class="btn" data-member="0">Log Out</button></div>
+      </div>
+    </section>
+
+    <section class="window span-12 member" id="details" aria-labelledby="wd">
+      <div class="titlebar"><span class="box" aria-hidden="true"></span><h2 class="t" id="wd">Your details</h2><button class="shade" type="button" aria-expanded="true" aria-label="Collapse Your details"></button></div>
+      <div class="wbody">
+        <form class="details-form" onsubmit="document.getElementById('details-saved').textContent='Saved. (Mockup: nothing was changed.)'; return false">
+          <label class="field">Name<input type="text" value="Lynn Example" autocomplete="name"></label>
+          <label class="field">Email<input type="email" value="lynn@example.edu" autocomplete="email"></label>
+          <label class="field">Institution<input type="text" value="Example University" autocomplete="organization"></label>
+          <label class="field">Country<input type="text" value="Canada" autocomplete="country-name"></label>
+          <label class="field">Research areas<input type="text" value="platform governance, content moderation"></label>
+          <label class="check"><input type="checkbox" checked> Show me in the member directory</label>
+          <div class="btn-row"><button class="btn default" type="submit">Save Details</button><a class="btn" href="#">Receipts and Invoices</a></div>
+          <p id="details-saved" role="status" class="small"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="window span-7 member" aria-labelledby="w4">
+      <div class="titlebar"><span class="box" aria-hidden="true"></span><h2 class="t" id="w4">Lecture recordings</h2><button class="shade" type="button" aria-expanded="true" aria-label="Collapse Lecture recordings"></button></div>
+      <div class="wbody flush">
+        <table class="list">
+          <thead><tr><th>Name</th><th>Date</th><th>Type</th></tr></thead>
+          <tbody>
+            <tr><td><span class="ico"></span><a href="#">Alternative platforms roundtable</a></td><td class="meta">1 Sep 2026</td><td class="meta">video</td></tr>
+            <tr><td><span class="ico"></span><a href="#">Ethics in internet research roundtable</a></td><td class="meta">21 Aug 2026</td><td class="meta">video</td></tr>
+            <tr><td><span class="ico folder"></span><a href="#">2026 Lecture Series</a></td><td class="meta">19 Jul 2026</td><td class="meta">folder</td></tr>
+            <tr><td><span class="ico folder"></span><a href="#">Legacy Talk Series</a></td><td class="meta">2020–2025</td><td class="meta">folder</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="window span-5 member" aria-labelledby="w5">
+      <div class="titlebar"><span class="box" aria-hidden="true"></span><h2 class="t" id="w5">Conference</h2><button class="shade" type="button" aria-expanded="true" aria-label="Collapse Conference"></button></div>
+      <div class="wbody">
+        <p><b>AoIR2027 · Rimini.</b> Members register at the member rate. Registration opens in 2027.</p>
+        <div class="ruled small">
+          <p><a href="conference.html">My conference registration</a></p>
+          <p><a href="conference.html">Submission and review information</a></p>
+          <p><a href="awards.html">Awards and travel scholarships</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="window span-6 member" aria-labelledby="w6">
+      <div class="titlebar"><span class="box" aria-hidden="true"></span><h2 class="t" id="w6">Member directory</h2><button class="shade" type="button" aria-expanded="true" aria-label="Collapse Member directory"></button></div>
+      <div class="wbody">
+        <p>Find other members by name, institution or research area.</p>
+        <form class="search" role="search" method="get" action="members.html" onsubmit="return false">
+          <label class="field">Search the directory<span class="search-row"><input type="search" name="q" required><button class="btn" type="submit">Find</button></span></label>
+        </form>
+        <p class="small" style="margin-top:10px">Members choose whether they appear in the directory, under Edit My Details.</p>
+      </div>
+    </section>
+
+    <section class="window span-6 member" id="airl" aria-labelledby="w7">
+      <div class="titlebar"><span class="box" aria-hidden="true"></span><h2 class="t" id="w7">aoir.social</h2><button class="shade" type="button" aria-expanded="true" aria-label="Collapse aoir.social"></button></div>
+      <div class="wbody">
+        <p>Members get a free account on <b>aoir.social</b>, AoIR's Mastodon server.</p>
+        <div class="btn-row"><a class="btn default" href="https://aoir.social/auth/sign_up">Request an Account</a><a class="btn" href="https://aoir.social/">Go to aoir.social</a></div>
+      </div>
+    </section>
+
+    <section class="window span-6 member" aria-labelledby="w8">
+      <div class="titlebar"><span class="box" aria-hidden="true"></span><h2 class="t" id="w8">AIR-L settings</h2><button class="shade" type="button" aria-expanded="true" aria-label="Collapse AIR-L settings"></button></div>
+      <div class="wbody">
+        <form id="airl-prefs" onsubmit="document.getElementById('airl-saved').textContent='Saved. (Mockup: nothing was changed.)'; return false">
+          <fieldset class="field radios stack">
+            <legend>Send me AIR-L as</legend>
+            <label><input type="radio" name="airl" value="each" checked> Each message</label>
+            <label><input type="radio" name="airl" value="digest"> A daily digest</label>
+            <label><input type="radio" name="airl" value="paused"> Nothing for now (paused)</label>
+            <label><input type="radio" name="airl" value="off"> Unsubscribe</label>
+          </fieldset>
+          <div class="btn-row"><button class="btn default" type="submit">Save</button> <a href="airl.html">Read the archive</a></div>
+          <p id="airl-saved" role="status" class="small"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="window alert span-6 member" aria-labelledby="w9h">
+      <div class="titlebar"><span class="box" aria-hidden="true"></span><span class="t" id="w9" aria-hidden="true">Elections</span><button class="shade" type="button" aria-expanded="true" aria-label="Collapse Elections"></button></div>
+      <div class="wbody">
+        <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="10" fill="#fff" stroke="#000"/><path d="M3 11.5 L3 15 L6.5 11.5" fill="#fff" stroke="#000"/><rect x="7" y="3" width="2" height="2"/><rect x="7" y="6" width="2" height="4"/></svg>
+        <div>
+          <h2 class="sm" id="w9h">Your vote</h2>
+          <p>Current members vote in executive committee elections. Ballots go out by email; results are posted in <a href="news.html">News</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer id="strip"></footer>
+  </main>
+  <nav id="icons"></nav>
+</div>
+<script src="site.js"></script>
+<script>
+/* Mockup only: fake the logged-in state so both views can be seen. */
+(function () {
+  function set(on) {
+    try { on ? sessionStorage.setItem("aoir-member", "1") : sessionStorage.removeItem("aoir-member"); } catch (e) {}
+    document.body.classList.toggle("is-member", on);
+  }
+  var on = false;
+  try { on = sessionStorage.getItem("aoir-member") === "1"; } catch (e) {}
+  set(on);
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-member]");
+    if (b) set(b.getAttribute("data-member") === "1");
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:group {"className":"aoir-desktop","layout":{"type":"default"}} -->
+<div class="wp-block-group aoir-desktop">
+<!-- wp:group {"tagName":"main","className":"aoir-main","layout":{"type":"default"}} -->
+<main class="wp-block-group aoir-main">
+<!-- wp:group {"className":"aoir-stage","style":{"spacing":{"blockGap":"26px"}},"layout":{"type":"grid","columnCount":12}} -->
+<div class="wp-block-group aoir-stage">
+<!-- wp:group {"metadata":{"name":"SPIR paper"},"tagName":"article","className":"is-style-window","style":{"layout":{"columnSpan":8}},"layout":{"type":"default"}} -->
+<article class="wp-block-group is-style-window">
+<!-- wp:post-title {"level":1} /-->
+<!-- wp:shortcode -->
+[aoir_spir_paper part="byline"]
+<!-- /wp:shortcode -->
+<!-- wp:heading {"fontSize":"medium"} -->
+<h2 class="wp-block-heading has-medium-font-size">Abstract</h2>
+<!-- /wp:heading -->
+<!-- wp:post-content {"layout":{"type":"default"}} /-->
+<!-- wp:shortcode -->
+[aoir_spir_paper part="pdf"]
+<!-- /wp:shortcode -->
+</article>
+<!-- /wp:group -->
+<!-- wp:group {"metadata":{"name":"At a glance"},"tagName":"section","className":"is-style-window","style":{"layout":{"columnSpan":4}},"layout":{"type":"default"}} -->
+<section class="wp-block-group is-style-window">
+<!-- wp:shortcode -->
+[aoir_spir_paper part="details"]
+<!-- /wp:shortcode -->
+<!-- wp:paragraph {"fontSize":"small"} -->
+<p class="has-small-font-size"><a href="/spir/">Back to all papers</a></p>
+<!-- /wp:paragraph -->
+</section>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+</main>
+<!-- /wp:group -->
+<!-- wp:template-part {"slug":"desktop-icons","tagName":"div","className":"aoir-icons"} /-->
+</div>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer","className":"aoir-footer"} /-->

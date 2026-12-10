@@ -1,0 +1,36 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "aoir/members-only",
+  "title": "Members only",
+  "category": "theme",
+  "icon": "lock",
+  "description": "Shows its contents only to logged-in AoIR members. Everyone else sees a short message with Log In and Join buttons.",
+  "keywords": [
+    "member",
+    "restricted",
+    "login",
+    "wild apricot"
+  ],
+  "textdomain": "aoir-classic",
+  "attributes": {
+    "roles": {
+      "type": "string",
+      "default": ""
+    },
+    "message": {
+      "type": "string",
+      "default": ""
+    },
+    "showGate": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "supports": {
+    "html": false
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./editor.css",
+  "render": "file:./render.php"
+}

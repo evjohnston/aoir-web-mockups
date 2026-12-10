@@ -6,27 +6,28 @@
 <title>About — AoIR</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="about">
+<a class="skip" href="#main">Skip to content</a>
 <header id="menubar"></header>
 <div class="desktop">
   <main class="stage" id="main">
 
-    <section class="window span-8" aria-labelledby="w1">
-      <div class="titlebar"><button class="close" aria-label="Collapse window"></button><span class="t" id="w1">About AoIR</span><button class="shade" aria-label="Windowshade"></button></div>
+    <section class="window span-8" aria-labelledby="w1h">
+      <div class="titlebar"><span class="box" aria-hidden="true"></span><span class="t" id="w1" aria-hidden="true">About AoIR</span><button class="shade" type="button" aria-expanded="true" aria-label="Collapse About AoIR"></button></div>
       <div class="wbody">
-        <h1>About</h1>
+        <h1 id="w1h">About</h1>
         <p class="read">The Association of Internet Researchers is an academic association dedicated to the advancement of the cross-disciplinary field of internet studies. It is a member-based support network promoting critical and scholarly internet research independent from traditional disciplines and existing across academic borders. The association is international in scope.</p>
       </div>
     </section>
 
     <section class="window span-4 push-down" aria-labelledby="w2">
-      <div class="titlebar"><button class="close" aria-label="Collapse window"></button><span class="t" id="w2">Get Info</span><button class="shade" aria-label="Windowshade"></button></div>
+      <div class="titlebar"><span class="box" aria-hidden="true"></span><h2 class="t" id="w2">At a glance</h2><button class="shade" type="button" aria-expanded="true" aria-label="Collapse At a glance"></button></div>
       <div class="wbody">
         <dl class="kv">
-          <dt>Kind:</dt><dd>Association</dd>
+          <dt>Type:</dt><dd>Association</dd>
           <dt>Created:</dt><dd>1998</dd>
           <dt>Meetings:</dt><dd>27</dd>
           <dt>AIR-L:</dt><dd>7,500+ subscribers</dd>
@@ -36,9 +37,9 @@
     </section>
 
     <section class="window span-7" aria-labelledby="w3">
-      <div class="titlebar"><button class="close" aria-label="Collapse window"></button><span class="t" id="w3">What we do</span><button class="shade" aria-label="Windowshade"></button></div>
+      <div class="titlebar"><span class="box" aria-hidden="true"></span><h2 class="t" id="w3">What we do</h2><button class="shade" type="button" aria-expanded="true" aria-label="Collapse What we do"></button></div>
       <div class="wbody ruled">
-        <p id="air-l"><b>AIR-L.</b> A free, open-access mailing list with over 7,500 subscribers. <a href="#">Subscribe</a> · <a href="#">Rules &amp; etiquette</a></p>
+        <p id="air-l"><b>AIR-L.</b> A free, open-access mailing list with over 7,500 subscribers. <a href="airl.html#subscribe">Subscribe</a> · <a href="airl.html">Archive</a></p>
         <p><b>The annual conference.</b> One of the premier academic conferences in the field. <a href="conference.html">AoIR2027</a></p>
         <p><b>Special issues.</b> Selected refereed papers with ICS and Internet Policy Review. <a href="publications.html">Publications</a></p>
         <p><b>Resources.</b> The Ethical Guidelines and the Risky Research Guide. <a href="ethics.html">Ethics</a></p>
@@ -47,36 +48,41 @@
     </section>
 
     <section class="window span-5" aria-labelledby="w4">
-      <div class="titlebar"><button class="close" aria-label="Collapse window"></button><span class="t" id="w4">Executive Committee</span><button class="shade" aria-label="Windowshade"></button></div>
-      <div class="infobar"><span>2025–2027</span><span>6 shown</span></div>
+      <div class="titlebar"><span class="box" aria-hidden="true"></span><h2 class="t" id="w4">Executive Committee</h2><button class="shade" type="button" aria-expanded="true" aria-label="Collapse Executive Committee"></button></div>
+      <div class="infobar"><span>2025–2027</span><span>9 members</span></div>
       <div class="wbody flush">
         <table class="list">
           <tbody>
-            <tr><td>Sarah T. Roberts</td><td class="meta">President</td></tr>
-            <tr><td>Andra Siibak</td><td class="meta">Vice President</td></tr>
-            <tr><td>Nicholas John</td><td class="meta">Past President</td></tr>
-            <tr><td>Robert W. Gehl</td><td class="meta">Treasurer</td></tr>
-            <tr><td>Nathalie Schäfer</td><td class="meta">Secretary</td></tr>
-            <tr><td>Lynrose Jane Genon</td><td class="meta">Grad. Student Rep.</td></tr>
+            <tr><td><a href="committee.html#sarah-t-roberts">Sarah T. Roberts</a></td><td class="meta">President</td></tr>
+            <tr><td><a href="committee.html#andra-siibak">Andra Siibak</a></td><td class="meta">Vice President</td></tr>
+            <tr><td><a href="committee.html#nicholas-john">Nicholas John</a></td><td class="meta">Past President</td></tr>
+            <tr><td><a href="committee.html#robert-w-gehl">Robert W. Gehl</a></td><td class="meta">Treasurer</td></tr>
+            <tr><td><a href="committee.html#nathalie-schafer">Nathalie Schäfer</a></td><td class="meta">Secretary</td></tr>
+            <tr><td><a href="committee.html#lynrose-jane-genon">Lynrose Jane Genon</a></td><td class="meta">Grad. Student Rep.</td></tr>
+            <tr><td><a href="committee.html#admire-mare">Admire Mare</a></td><td class="meta">Open Seat</td></tr>
+            <tr><td><a href="committee.html#rebecca-scharlach">Rebecca Scharlach</a></td><td class="meta">Open Seat</td></tr>
+            <tr><td><a href="committee.html#meg-jing-zeng">Meg Jing Zeng</a></td><td class="meta">Open Seat</td></tr>
           </tbody>
         </table>
       </div>
+      <div class="wbody small"><a href="committee.html">Biographies</a> · <a href="aoirchive-committees.html">Past committees</a></div>
     </section>
 
-    <section class="window alert span-7 push-in" id="staff" aria-labelledby="w5">
-      <div class="titlebar"><button class="close" aria-label="Collapse window"></button><span class="t" id="w5">Contact</span><button class="shade" aria-label="Windowshade"></button></div>
+    <section class="window alert span-7 push-in" id="staff" aria-labelledby="w5h">
+      <div class="titlebar"><span class="box" aria-hidden="true"></span><span class="t" id="w5" aria-hidden="true">Contact</span><button class="shade" type="button" aria-expanded="true" aria-label="Collapse Contact"></button></div>
       <div class="wbody">
         <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9" fill="#fff" stroke="#000"/><path d="M2 4 L8 9 L14 4" fill="none" stroke="#000"/></svg>
         <div>
-          <p><b>Professional staff.</b> Communications and Membership Coordinator: Emerson Victoria Johnston, ac [at] aoir [dot] org.</p>
-          <p class="small">Conference questions go to the current conference committee.</p>
-          <div class="btn-row" style="justify-content:flex-end"><a class="btn" href="#">All Staff…</a><a class="btn default" href="#">Contact Form</a></div>
+          <h2 class="sm" id="w5h">Professional staff</h2>
+          <p><b>Emerson Johnston</b>, Communications and Membership Coordinator<br><a href="mailto:ac@aoir.org">ac@aoir.org</a></p>
+          <p><b>Ann McLean</b>, Conference Coordinator<br><a href="mailto:confcoordinator@aoir.org">confcoordinator@aoir.org</a></p>
+          <p class="small">Questions about the programme or reviewing go to the current conference committee.</p>
         </div>
       </div>
     </section>
 
     <section class="window span-5" aria-labelledby="w6">
-      <div class="titlebar"><button class="close" aria-label="Collapse window"></button><span class="t" id="w6">Governance</span><button class="shade" aria-label="Windowshade"></button></div>
+      <div class="titlebar"><span class="box" aria-hidden="true"></span><h2 class="t" id="w6">Governance</h2><button class="shade" type="button" aria-expanded="true" aria-label="Collapse Governance"></button></div>
       <div class="wbody ruled small">
         <p><a href="#">Bylaws</a></p>
         <p><a href="#">Code of conduct</a></p>

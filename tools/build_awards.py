@@ -6,6 +6,7 @@ from html import escape as e
 from itertools import groupby
 
 sys.path.insert(0, os.path.dirname(__file__))
+import a11y  # noqa: E402
 from awards_data import AWARDS
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -180,7 +181,7 @@ def page_classic(a):
             f'      <div class="titlebar"><button class="close" aria-label="Collapse window"></button><span class="t" id="w3">Past Recipients</span><button class="shade" aria-label="Windowshade"></button></div>\n'
             f'      <div class="infobar"><span>{count}</span><span>newest first</span></div>\n'
             f'      <div class="wbody flush">\n        <table class="list">\n          <thead>{head_row}</thead>\n          <tbody>\n{rows}\n          </tbody>\n        </table>{foot}\n      </div>\n    </section>\n\n')
-    out += cwin("span-6", "w4", "Get Info", f'        <dl class="kv">\n{facts}\n        </dl>')
+    out += cwin("span-6", "w4", "At a glance", f'        <dl class="kv">\n{facts}\n        </dl>')
     out += cwin("span-6 push-down", "w5", a["rules_title"],
                 f'        <div class="ruled small">\n        <ul>\n{rules}\n        </ul>\n        </div>\n        <div class="btn-row">{more}</div>')
     out += '    <footer id="strip"></footer>\n  </main>\n  <nav id="icons"></nav>\n</div>\n<script src="site.js"></script>\n</body>\n</html>\n'
@@ -190,9 +191,9 @@ def page_classic(a):
 def main():
     n = 0
     for a in AWARDS:
-        for site in ("windowed", "flat", "neon", "classic"):
+        for site in ("classic",):  # the other designs are frozen in archive/
             html = page_neon(a) if site == "neon" else page_classic(a) if site == "classic" else page_windowed(site, a)
-            open(os.path.join(ROOT, site, a["slug"] + ".html"), "w").write(html)
+            open(os.path.join(ROOT, site, a["slug"] + ".html"), "w").write(a11y.fix(html))
             n += 1
     print(f"wrote {n} pages")
 

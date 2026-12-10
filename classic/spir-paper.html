@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper · SPIR — AoIR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="spir">
+<a class="skip" href="#main">Skip to content</a>
+<header id="menubar"></header>
+<div class="desktop">
+  <main class="stage" id="main">
+    <p class="crumbs span-12"><a href="spir.html">SPIR</a> <span aria-hidden="true">›</span> <span id="crumb-year"></span></p>
+
+    <article class="window span-8" aria-labelledby="paper-title" id="paper">
+      <div class="titlebar"><span class="box" aria-hidden="true"></span><span class="t" aria-hidden="true" id="paper-bar">Paper</span><button class="shade" type="button" aria-expanded="true" aria-label="Collapse paper"></button></div>
+      <div class="wbody">
+        <h1 id="paper-title">Loading…</h1>
+        <p class="byline" id="paper-authors"></p>
+        <h2 class="sm">Abstract</h2>
+        <div class="read" id="paper-abstract"></div>
+        <div class="btn-row">
+          <a class="btn default" id="paper-pdf" href="#">Read the Paper (PDF)</a>
+          <button type="button" class="btn" id="paper-cite-btn" aria-expanded="false" aria-controls="paper-cite">Cite</button>
+        </div>
+        <div class="inset" id="paper-cite" hidden>
+          <p class="small" style="margin-top:0">APA</p>
+          <p id="paper-cite-text"></p>
+          <button type="button" class="btn" id="paper-copy">Copy Citation</button> <span id="paper-copied" role="status"></span>
+        </div>
+      </div>
+    </article>
+
+    <section class="window span-4" aria-labelledby="w-info">
+      <div class="titlebar"><span class="box" aria-hidden="true"></span><h2 class="t" id="w-info">At a glance</h2><button class="shade" type="button" aria-expanded="true" aria-label="Collapse At a glance"></button></div>
+      <div class="wbody">
+        <dl class="kv" id="paper-facts"></dl>
+        <h3 class="sm" style="margin-top:16px">Keywords</h3>
+        <ul class="chips" id="paper-keywords"></ul>
+      </div>
+    </section>
+
+    <footer id="strip"></footer>
+  </main>
+  <nav id="icons"></nav>
+</div>
+<script src="site.js"></script>
+<script src="data/spir-index.js"></script>
+<script src="data/spir-abstracts.js"></script>
+<script src="spir-paper.js"></script>
+</body>
+</html>

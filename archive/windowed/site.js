@@ -2,7 +2,7 @@
 (function () {
   var page = document.body.getAttribute("data-page") || "home";
 
-  var LOGO = '<img src="../assets/aoir-mark.svg" alt="AoIR">';
+  var LOGO = '<img src="../../assets/aoir-mark.svg" alt="AoIR">';
 
   var NAV = [
     ["home", "index.html", "/home"],
@@ -80,6 +80,6 @@
 /* time machine switcher ("Take me back to ____") */
 (function () {
   var s = document.createElement("script");
-  s.src = "../assets/timemachine.js";
+  s.src = "../../assets/timemachine.js";
   document.body.appendChild(s);
 })();

@@ -6,18 +6,19 @@
 <title>AoIR — Association of Internet Researchers</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="home">
+<a class="skip" href="#main">Skip to content</a>
 <header id="menubar"></header>
 <div class="desktop">
   <main class="stage" id="main">
 
-    <section class="window span-8" aria-labelledby="w1">
-      <div class="titlebar"><button class="close" aria-label="Collapse window"></button><span class="t" id="w1">Welcome to AoIR</span><button class="shade" aria-label="Windowshade"></button></div>
+    <section class="window span-8" aria-labelledby="w1h">
+      <div class="titlebar"><span class="box" aria-hidden="true"></span><span class="t" id="w1" aria-hidden="true">Welcome to AoIR</span><button class="shade" type="button" aria-expanded="true" aria-label="Collapse Welcome to AoIR"></button></div>
       <div class="wbody">
-        <h1>Association of Internet Researchers</h1>
+        <h1 id="w1h">Association of Internet Researchers</h1>
         <p class="small" style="margin-top:-6px">est. 1998 · 27 annual meetings · 294 news items</p>
         <div class="band">
           <span class="chip">Next annual meeting · the 28th</span>
@@ -32,31 +33,31 @@
     </section>
 
     <section class="window span-4 push-down" aria-labelledby="w2">
-      <div class="titlebar"><button class="close" aria-label="Collapse window"></button><span class="t" id="w2">Join the stack</span><button class="shade" aria-label="Windowshade"></button></div>
+      <div class="titlebar"><span class="box" aria-hidden="true"></span><h2 class="t" id="w2">Membership</h2><button class="shade" type="button" aria-expanded="true" aria-label="Collapse Membership"></button></div>
       <div class="wbody">
         <p>Membership runs from <b>$15</b> (non-OECD) to <b>$65</b> (standard) a year.</p>
         <div class="inset ruled">
           <ul class="small">
             <li>Conference discount</li>
-            <li>Paper archive (SPIR)</li>
-            <li>Members-only talks</li>
+            <li>Members-only recordings</li>
+            <li>Book and journal discounts</li>
             <li>aoir.social account</li>
             <li>A vote</li>
           </ul>
         </div>
         <div class="btn-row">
           <a class="btn default" href="membership.html">Join AoIR</a>
-          <a class="btn" href="login.html">Log In</a>
+          <a class="btn" href="members.html">Members Area</a>
         </div>
       </div>
     </section>
 
     <section class="window span-12" aria-labelledby="w3">
-      <div class="titlebar"><button class="close" aria-label="Collapse window"></button><span class="t" id="w3">News</span><button class="shade" aria-label="Windowshade"></button></div>
+      <div class="titlebar"><span class="box" aria-hidden="true"></span><h2 class="t" id="w3">News</h2><button class="shade" type="button" aria-expanded="true" aria-label="Collapse News"></button></div>
       <div class="infobar"><span>294 items</span><span>8 folders</span></div>
       <div class="wbody flush">
         <table class="list">
-          <thead><tr><th>Name</th><th>Date Modified</th><th>Kind</th></tr></thead>
+          <thead><tr><th>Name</th><th>Date</th><th>Type</th></tr></thead>
           <tbody>
             <tr><td><span class="ico"></span><a href="news.html">Call for AoIR conference hosts in 2029 and 2030</a></td><td class="meta">11 Oct 2026</td><td class="meta">call</td></tr>
             <tr><td><span class="ico"></span><a href="awards.html">AoIR2026 Dissertation Award winner and honorable mentions</a></td><td class="meta">17 Sep 2026</td><td class="meta">award</td></tr>
@@ -71,8 +72,8 @@
       </div>
     </section>
 
-    <section class="window alert span-7 push-in" role="region" aria-labelledby="w4">
-      <div class="titlebar"><button class="close" aria-label="Collapse window"></button><span class="t" id="w4">Note</span><button class="shade" aria-label="Windowshade"></button></div>
+    <section class="window alert span-7 push-in" aria-labelledby="w4h">
+      <div class="titlebar"><span class="box" aria-hidden="true"></span><span class="t" id="w4" aria-hidden="true">Note</span><button class="shade" type="button" aria-expanded="true" aria-label="Collapse Note"></button></div>
       <div class="wbody">
         <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="10" fill="#fff" stroke="#000"/><path d="M3 11.5 L3 15 L6.5 11.5" fill="#fff" stroke="#000"/><rect x="7" y="3" width="2" height="2"/><rect x="7" y="6" width="2" height="4"/></svg>
         <div>
@@ -80,7 +81,7 @@
           <p><b>Host AoIR2029 or AoIR2030:</b> the 30th and 31st annual meetings are seeking conference committees.</p>
           <p><b>2027 Flashpoint Symposium:</b> proposals are open.</p>
           <div class="btn-row" style="justify-content:flex-end">
-            <button class="btn" type="button" onclick="this.closest('.window').classList.add('shaded')">Later</button>
+            <button class="btn" type="button" onclick="this.closest('.window').querySelector('.shade').click()">Hide</button>
             <a class="btn default" href="conference.html#flashpoint">Read Calls</a>
           </div>
         </div>
@@ -88,18 +89,42 @@
     </section>
 
     <section class="window span-5" aria-labelledby="w5">
-      <div class="titlebar"><button class="close" aria-label="Collapse window"></button><span class="t" id="w5">Legacy Lecture Series</span><button class="shade" aria-label="Windowshade"></button></div>
+      <div class="titlebar"><span class="box" aria-hidden="true"></span><h2 class="t" id="w5">AIR-L</h2><button class="shade" type="button" aria-expanded="true" aria-label="Collapse AIR-L"></button></div>
+      <div class="infobar"><span>Latest on the mailing list</span><span>7,500+ subscribers</span></div>
+      <div class="wbody flush">
+        <table class="list">
+          <tbody>
+            <tr><td><span class="ico"></span><a href="airl.html">CFP for open access book on 'Data at the Margins'</a></td><td class="meta">10 Dec</td></tr>
+            <tr><td><span class="ico"></span><a href="airl.html">2027 Oxford-Berkeley Summer Doctoral Program</a></td><td class="meta">10 Dec</td></tr>
+            <tr><td><span class="ico"></span><a href="airl.html">Ideas and inspiration for using the Wayback Machine?</a></td><td class="meta">10 Dec</td></tr>
+            <tr><td><span class="ico"></span><a href="airl.html">CFP: Information Ethics Roundtable (IER27)</a></td><td class="meta">9 Dec</td></tr>
+          </tbody>
+        </table>
+      </div>
       <div class="wbody">
-        <div class="pane">
-          <div class="content ruled small">
-            <p><a href="publications.html#lectures">Alternative platforms</a> · 1 Sep 2026</p>
-            <p><a href="publications.html#lectures">Ethics in internet research</a> · 21 Aug</p>
-            <p><a href="publications.html#lectures">2026 series recordings</a> · 19 Jul</p>
-            <p>&nbsp;</p>
-          </div>
-          <div class="sb"><i>▲</i><i>▼</i></div>
-        </div>
-        <p class="small" style="margin-top:10px">Recordings are for members. <a href="login.html">Log in</a></p>
+        <form class="search" role="search" method="get" action="airl.html">
+          <label class="field">Search the AIR-L archive<span class="search-row"><input type="search" name="q" required><button class="btn" type="submit">Find</button></span></label>
+        </form>
+        <p class="small"><a href="airl.html">Everything AIR-L</a> · <a href="airl.html#subscribe">Subscribe</a> · <a href="members.html#airl">My settings</a></p>
+      </div>
+    </section>
+
+    <section class="window span-12" aria-labelledby="w6">
+      <div class="titlebar"><span class="box" aria-hidden="true"></span><h2 class="t" id="w6">Conference papers (SPIR)</h2><button class="shade" type="button" aria-expanded="true" aria-label="Collapse Conference papers (SPIR)"></button></div>
+      <div class="infobar"><span>Selected Papers of Internet Research</span><span>open access</span></div>
+      <div class="wbody flush">
+        <table class="list">
+          <tbody>
+            <tr><td><span class="ico"></span><a href="spir.html">Scaling AI in the cloud: the disruption of “cloudification” in connected and autonomous vehicles</a></td><td class="meta">Alex Gekker</td></tr>
+            <tr><td><span class="ico"></span><a href="spir.html">Digital identity, datafication and epidermalisation in Mae La refugee camp</a></td><td class="meta">Mirca Madianou</td></tr>
+            <tr><td><span class="ico"></span><a href="spir.html">TikTok One as a super tool suite: platform power and the distribution of platform tools</a></td><td class="meta">Kaushar Mahetaji</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="wbody">
+        <form class="search" role="search" method="get" action="spir.html">
+          <label class="field">Search conference papers<span class="search-row"><input type="search" name="q" required><button class="btn" type="submit">Find</button></span></label>
+        </form>
       </div>
     </section>
 
