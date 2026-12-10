@@ -81,3 +81,49 @@ add_action( 'admin_post_aoir_clean_posts', function () {
 	wp_safe_redirect( add_query_arg( 'cleaned', $n, admin_url( 'themes.php?page=aoir-setup' ) ) );
 	exit;
 } );
+
+/* ------------------------------------------------- small content fixes */
+
+/** "Uncategorized" says nothing; leave it out of category lists and post rows. */
+add_filter( 'render_block_core/post-terms', function ( $html ) {
+	$sep  = '<span class="wp-block-post-terms__separator">[^<]*</span>';
+	$link = '<a [^>]*rel="tag"[^>]*>Uncategori[sz]ed</a>';
+	// Remove the link with one separator: the one before it, or (if it comes first) the one after.
+	$out = preg_replace( "#{$sep}{$link}#", '', $html, -1, $n );
+	if ( ! $n ) {
+		$out = preg_replace( "#{$link}(?:{$sep})?#", '', $html );
+	}
+	return $out;
+} );
+add_filter( 'render_block_core/categories', function ( $html ) {
+	return preg_replace( '#<li class="cat-item[^"]*">\s*<a [^>]*>Uncategori[sz]ed</a>[^<]*</li>#', '', $html );
+} );
+
+/**
+ * Pages copied from the old site wrote email addresses as plain text, sometimes in
+ * brackets ("[codeofconduct@aoir.org]"). Make them clickable.
+ */
+add_filter( 'the_content', function ( $content ) {
+	if ( ! is_page() || false === strpos( $content, '@' ) ) {
+		return $content;
+	}
+	$parts   = preg_split( '#(<[^>]+>)#', $content, -1, PREG_SPLIT_DELIM_CAPTURE );
+	$in_link = 0;
+	foreach ( $parts as $i => $part ) {
+		if ( '' !== $part && '<' === $part[0] ) {
+			if ( preg_match( '#^<a\b#i', $part ) ) {
+				$in_link++;
+			} elseif ( preg_match( '#^</a>#i', $part ) ) {
+				$in_link = max( 0, $in_link - 1 );
+			}
+			continue;
+		}
+		if ( ! $in_link ) {
+			// Not Mastodon handles like @name@aoir.social (an @ right before the name).
+			$parts[ $i ] = preg_replace_callback( '#(?<![@\w.%+-])\[?([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})\b\]?#', function ( $m ) {
+				return '<a href="mailto:' . esc_attr( $m[1] ) . '">' . esc_html( $m[1] ) . '</a>';
+			}, $part );
+		}
+	}
+	return implode( '', $parts );
+}, 20 );

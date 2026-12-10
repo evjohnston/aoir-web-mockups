@@ -11,7 +11,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'AOIR_CLASSIC_VERSION', '0.2.0' );
+define( 'AOIR_CLASSIC_VERSION', '0.2.1' );
 
 require_once __DIR__ . '/inc/members.php';
 require_once __DIR__ . '/inc/services.php';

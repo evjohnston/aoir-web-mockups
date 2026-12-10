@@ -123,7 +123,7 @@
   "title": "Contact",
   "slug": "contact",
   "parent": "",
-  "template": "",
+  "template": "page-wide",
   "file": "contact.html",
   "order": 22
  },

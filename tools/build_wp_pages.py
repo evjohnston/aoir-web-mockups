@@ -390,10 +390,23 @@ PATTERN_PAGES = [  # title, slug, parent slug, template, pattern slug
 
 
 def contact_page():
-    return "\n".join([
-        para("Questions, comments or concerns? We want to hear from you. Write to the person below who fits best, and we'll route your message to the right place."),
-        '<!-- wp:pattern {"slug":"aoir-classic/staff-contact"} /-->',
+    """One Contact window (the page uses the full-width template, so no window-in-a-window)."""
+    import sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from committee_current import STAFF
+    staff = "\n".join(para('<strong>%s</strong>, %s<br><a href="mailto:%s">%s</a>' % (n, t, e, e)) for n, t, e in STAFF)
+    inner = "\n".join([
+        heading("Contact", 1),
+        para("Questions, comments or concerns? We want to hear from you. Write to the person below who fits best, and we'll route your message to the right place.", "reading"),
+        heading("Professional staff", 2, "medium"),
+        staff,
+        para("Questions about the programme or reviewing go to the current conference committee.", "small"),
     ])
+    a = {"metadata": {"name": "Contact"}, "tagName": "section", "className": "is-style-window",
+         "style": {"layout": {"columnSpan": 8}}, "layout": {"type": "default"}}
+    win = "<!-- wp:group %s -->\n<section class=\"wp-block-group is-style-window\">\n%s\n</section>\n<!-- /wp:group -->" % (json.dumps(a), inner)
+    return ('<!-- wp:group {"className":"aoir-stage","style":{"spacing":{"blockGap":"26px"}},"layout":{"type":"grid","columnCount":12}} -->\n'
+            '<div class="wp-block-group aoir-stage">\n%s\n</div>\n<!-- /wp:group -->') % win
 
 
 def main():
@@ -412,7 +425,7 @@ def main():
         order += 1
         manifest.append({"title": title, "slug": slug, "parent": parent, "template": "", "file": slug + ".html", "order": order})
     open(os.path.join(OUT, "contact.html"), "w").write(contact_page())
-    manifest.append({"title": "Contact", "slug": "contact", "parent": "", "template": "", "file": "contact.html", "order": order + 1})
+    manifest.append({"title": "Contact", "slug": "contact", "parent": "", "template": "page-wide", "file": "contact.html", "order": order + 1})
     for title, slug, parent, template, pattern in PATTERN_PAGES:
         order += 1
         manifest.append({"title": title, "slug": slug, "parent": parent, "template": template, "pattern": pattern, "order": order})

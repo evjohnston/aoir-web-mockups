@@ -92,6 +92,12 @@ function aoir_build_starter_pages( $replace_divi = false ) {
 		$made[] = $page['title'];
 	}
 
+	// The site's name, if it still has WordPress's placeholder.
+	if ( in_array( get_option( 'blogname' ), array( 'My WordPress Site', 'My Blog', 'My Site', '' ), true ) ) {
+		update_option( 'blogname', 'Association of Internet Researchers' );
+		$made[] = __( 'Site title set to "Association of Internet Researchers"', 'aoir-classic' );
+	}
+
 	// Home page and News page, only on a site that hasn't chosen its own yet.
 	if ( 'posts' === get_option( 'show_on_front' ) && ! get_option( 'page_on_front' ) ) {
 		$home = get_page_by_path( 'home' );
@@ -149,6 +155,27 @@ add_action( 'admin_menu', function () {
 	add_theme_page( __( 'AoIR setup', 'aoir-classic' ), __( 'AoIR setup', 'aoir-classic' ), 'publish_pages', 'aoir-setup', 'aoir_setup_page' );
 } );
 
+/** Replace one starter page's content with the theme's current version (old text kept as a revision). */
+add_action( 'admin_post_aoir_reset_page', function () {
+	$slug = isset( $_GET['page_path'] ) ? sanitize_text_field( wp_unslash( $_GET['page_path'] ) ) : '';
+	check_admin_referer( 'aoir_reset_page_' . $slug );
+	if ( ! current_user_can( 'publish_pages' ) ) {
+		wp_die( esc_html__( 'Not allowed.', 'aoir-classic' ) );
+	}
+	foreach ( aoir_starter_pages() as $page ) {
+		if ( aoir_starter_path( $page ) !== $slug ) {
+			continue;
+		}
+		$found = get_page_by_path( $slug );
+		if ( $found ) {
+			wp_update_post( wp_slash( array( 'ID' => $found->ID, 'post_content' => aoir_starter_content( $page ) ) ) );
+			update_post_meta( $found->ID, '_wp_page_template', $page['template'] );
+		}
+	}
+	wp_safe_redirect( add_query_arg( 'reset', rawurlencode( $slug ), admin_url( 'themes.php?page=aoir-setup' ) ) );
+	exit;
+} );
+
 add_action( 'admin_post_aoir_build_pages', function () {
 	check_admin_referer( 'aoir_build_pages' );
 	if ( ! current_user_can( 'publish_pages' ) ) {
@@ -167,6 +194,9 @@ function aoir_setup_page() {
 		<?php if ( isset( $_GET['built'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification ?>
 			<div class="notice notice-success"><p><?php echo esc_html( sprintf( __( '%d pages created or replaced.', 'aoir-classic' ), (int) $_GET['built'] ) ); // phpcs:ignore WordPress.Security.NonceVerification ?></p></div>
 		<?php endif; ?>
+		<?php if ( isset( $_GET['reset'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification ?>
+			<div class="notice notice-success"><p><?php echo esc_html( sprintf( __( '/%s/ now has the theme\'s current version. The previous text is in the page\'s revisions.', 'aoir-classic' ), sanitize_text_field( wp_unslash( $_GET['reset'] ) ) ) ); // phpcs:ignore WordPress.Security.NonceVerification ?></p></div>
+		<?php endif; ?>
 		<?php if ( isset( $_GET['cleaned'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification ?>
 			<div class="notice notice-success"><p><?php echo esc_html( sprintf( __( '%d posts moved to the Trash.', 'aoir-classic' ), (int) $_GET['cleaned'] ) ); // phpcs:ignore WordPress.Security.NonceVerification ?></p></div>
 		<?php endif; ?>
@@ -178,7 +208,7 @@ function aoir_setup_page() {
 				<tr>
 					<td><?php echo esc_html( ( $page['parent'] ? '— ' : '' ) . $page['title'] ); ?></td>
 					<td><code>/<?php echo esc_html( aoir_starter_path( $page ) ); ?>/</code></td>
-					<td><?php echo $found ? ( aoir_is_divi_page( $found ) ? '<strong>' . esc_html__( 'Old Divi version', 'aoir-classic' ) . '</strong> · ' : '' ) . '<a href="' . esc_url( get_edit_post_link( $found->ID ) ) . '">' . esc_html__( 'Edit', 'aoir-classic' ) . '</a> · <a href="' . esc_url( get_permalink( $found ) ) . '">' . esc_html__( 'View', 'aoir-classic' ) . '</a>' : esc_html__( 'Missing', 'aoir-classic' ); ?></td>
+					<td><?php echo $found ? ( aoir_is_divi_page( $found ) ? '<strong>' . esc_html__( 'Old Divi version', 'aoir-classic' ) . '</strong> · ' : '' ) . '<a href="' . esc_url( get_edit_post_link( $found->ID ) ) . '">' . esc_html__( 'Edit', 'aoir-classic' ) . '</a> · <a href="' . esc_url( get_permalink( $found ) ) . '">' . esc_html__( 'View', 'aoir-classic' ) . '</a> · <a href="' . esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=aoir_reset_page&page_path=' . rawurlencode( aoir_starter_path( $page ) ) ), 'aoir_reset_page_' . aoir_starter_path( $page ) ) ) . '" onclick="return confirm(\'' . esc_js( __( 'Replace this page with the theme\'s current version? Your edits stay in the page\'s revisions.', 'aoir-classic' ) ) . '\')">' . esc_html__( 'Reset to theme version', 'aoir-classic' ) . '</a>' : esc_html__( 'Missing', 'aoir-classic' ); ?></td>
 				</tr>
 			<?php endforeach; ?>
 			</tbody>
