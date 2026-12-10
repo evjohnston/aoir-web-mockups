@@ -71,7 +71,7 @@ Still to do before launch:
 
 ## Try it
 
-[Open in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://evjohnston.github.io/aoir-web-mockups/wordpress/aoir-classic/blueprint.json): a throwaway WordPress in the browser with the theme and demo pages. It works once this repo is on GitHub Pages. Or upload the zips to Playground or a local WordPress (the Studio app or LocalWP) by hand.
+[Open in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://www.emersonjohnston.org/aoir-web-mockups/wordpress/aoir-classic/blueprint.json): a throwaway WordPress in the browser with the theme and demo pages. It works once this repo is on GitHub Pages. Or upload the zips to Playground or a local WordPress (the Studio app or LocalWP) by hand.
 
 ## Rebuild the zips
 

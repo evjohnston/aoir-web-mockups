@@ -5,7 +5,7 @@
   "features": { "networking": true },
   "login": true,
   "steps": [
-    { "step": "installTheme", "themeData": { "resource": "url", "url": "https://evjohnston.github.io/aoir-web-mockups/wordpress/aoir-classic.zip" }, "options": { "activate": true } },
+    { "step": "installTheme", "themeData": { "resource": "url", "url": "https://www.emersonjohnston.org/aoir-web-mockups/wordpress/aoir-classic.zip" }, "options": { "activate": true } },
     { "step": "setSiteOptions", "options": { "blogname": "Association of Internet Researchers", "permalink_structure": "/%year%/%monthnum%/%postname%/" } },
     { "step": "runPHP", "code": "<?php require '/wordpress/wp-load.php'; require '/wordpress/wp-content/themes/aoir-classic/tools/demo-content.php';" }
   ]
