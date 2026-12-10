@@ -114,6 +114,22 @@ function aoir_build_starter_pages( $replace_divi = false ) {
 	return $made;
 }
 
+/**
+ * Theme 0.2.0–0.2.2 put the "next conference" page at /aoir2026/, which replaced the
+ * imported AoIR 2026 page. That page now lives at /conference/; put the original back.
+ */
+function aoir_restore_conference_page() {
+	$page = get_page_by_path( 'aoir2026' );
+	if ( ! $page ) {
+		return;
+	}
+	$original = get_post_meta( $page->ID, '_aoir_original_content', true );
+	if ( $original && false !== strpos( $page->post_content, 'AoIR2027 Rimini' ) ) {
+		wp_update_post( wp_slash( array( 'ID' => $page->ID, 'post_content' => $original ) ) );
+		delete_post_meta( $page->ID, '_wp_page_template' );
+	}
+}
+
 /*
  * Build on activation, and again whenever a new version of the theme is uploaded,
  * so pages added in an update appear without anyone pressing a button.
@@ -122,6 +138,7 @@ function aoir_run_setup() {
 	if ( ! current_user_can( 'publish_pages' ) ) {
 		return;
 	}
+	aoir_restore_conference_page();
 	set_transient( 'aoir_setup_built', aoir_build_starter_pages( true ), 10 * MINUTE_IN_SECONDS );
 	update_option( 'aoir_classic_built_version', AOIR_CLASSIC_VERSION );
 }

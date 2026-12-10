@@ -16,11 +16,11 @@
   "order": 2
  },
  {
-  "title": "AoIR 2026",
-  "slug": "aoir2026",
+  "title": "Conference",
+  "slug": "conference",
   "parent": "",
   "template": "page-wide",
-  "file": "aoir2026.html",
+  "file": "conference.html",
   "order": 3
  },
  {

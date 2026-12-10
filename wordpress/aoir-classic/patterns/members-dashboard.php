@@ -62,8 +62,8 @@ $m = aoir_members_settings();
 <!-- /wp:paragraph -->
 <!-- wp:list {"className":"is-style-ruled","fontSize":"small"} -->
 <ul class="wp-block-list is-style-ruled has-small-font-size">
-<!-- wp:list-item --><li><a href="/aoir2026/">My conference registration</a></li><!-- /wp:list-item -->
-<!-- wp:list-item --><li><a href="/aoir2026/">Submission and review information</a></li><!-- /wp:list-item -->
+<!-- wp:list-item --><li><a href="/conference/">My conference registration</a></li><!-- /wp:list-item -->
+<!-- wp:list-item --><li><a href="/sub_review_info_aoir/">Submission and review information</a></li><!-- /wp:list-item -->
 <!-- wp:list-item --><li><a href="/awards/">Awards and travel scholarships</a></li><!-- /wp:list-item -->
 </ul>
 <!-- /wp:list -->

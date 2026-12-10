@@ -38,7 +38,7 @@ $airl = aoir_services()['airl'];
 <div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/past-conferences/">Past Conferences…</a></div>
 <!-- /wp:button -->
 <!-- wp:button {"className":"is-style-default-action"} -->
-<div class="wp-block-button is-style-default-action"><a class="wp-block-button__link wp-element-button" href="/aoir2026/">Conference Info</a></div>
+<div class="wp-block-button is-style-default-action"><a class="wp-block-button__link wp-element-button" href="/conference/">Conference Info</a></div>
 <!-- /wp:button -->
 </div>
 <!-- /wp:buttons -->

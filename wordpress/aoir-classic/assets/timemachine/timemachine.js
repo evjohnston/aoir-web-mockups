@@ -10,7 +10,7 @@
   var SITE = me.src.split("/wp-content/")[0] + "/";            // this WordPress site
   // Where each "today" link in the old designs goes on the new site (same slugs as the old aoir.org).
   var PAGES = {
-    index: "", about: "about/", news: "news/", conference: "aoir2026/", publications: "publications/",
+    index: "", about: "about/", news: "news/", conference: "conference/", publications: "publications/",
     membership: "membership/", awards: "awards/", ethics: "ethics/", login: "members/",
     "award-book": "awards/nancy-baym-annual-book-award/", "award-dissertation": "awards/dissertation-award/",
     "award-travel": "awards/travel-scholarship/", "aoirchive-committees": "aoirchive/aoirchive_exec/"

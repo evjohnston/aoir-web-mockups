@@ -22,7 +22,7 @@ EXPORT = os.path.join(ROOT, "archived-mockups", "WordPress.2026-11-16.xml")
 
 # Mockup file -> address on the new site (same slugs as the current aoir.org).
 LINKS = {
-    "index.html": "/", "about.html": "/about/", "news.html": "/news/", "conference.html": "/aoir2026/",
+    "index.html": "/", "about.html": "/about/", "news.html": "/news/", "conference.html": "/conference/",
     "publications.html": "/publications/", "membership.html": "/membership/", "awards.html": "/awards/",
     "ethics.html": "/ethics/", "login.html": "/members/", "members.html": "/members/", "airl.html": "/mailing-lists/",
     "spir.html": "/spir/", "shop.html": "/shop/", "committee.html": "/executivecommittee/",
@@ -359,7 +359,7 @@ def clean_divi(body, title):
 MOCKUP = [  # title, slug, parent slug, mockup file
     ("About", "about", "", "about"),
     ("Membership", "membership", "", "membership"),
-    ("AoIR 2026", "aoir2026", "", "conference"),
+    ("Conference", "conference", "", "conference"),
     ("Publications", "publications", "", "publications"),
     ("Awards", "awards", "", "awards"),
     ("Nancy Baym Annual Book Award", "nancy-baym-annual-book-award", "awards", "award-book"),
