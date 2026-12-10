@@ -90,7 +90,9 @@ def parse(s):
 
 # ---------------------------------------------------------------- inline HTML
 def link(href):
-    m = re.match(r"https?://(?:www\.)?aoir\.org/(?!wp-content/)(.*)$", href)
+    # Pages on the current aoir.org become the same page on the new site. Uploaded files
+    # (wp-content/) and the old /reports/ PDFs aren't in WordPress, so they keep pointing at aoir.org.
+    m = re.match(r"https?://(?:www\.)?aoir\.org/(?!wp-content/|reports/)(.*)$", href)
     if m:
         return "{{home}}" + m.group(1)      # a page on the current aoir.org -> the same page on the new site
     if href.startswith(("http", "mailto:", "#")):
@@ -343,14 +345,16 @@ def export_pages():
 def clean_divi(body, title):
     s = re.sub(r"\[/?et_pb_[^\]]*\]", "", body)
     s = re.sub(r"<!--.*?-->", "", s, flags=re.S)
-    s = re.sub(r'\s(style|class|id|data-[\w-]+)="[^"]*"', "", s)
-    s = re.sub(r"<(/?)(div|span|section)\b[^>]*>", "", s)
+    s = re.sub(r'\s(style|class|data-[\w-]+)="[^"]*"', "", s)   # keep id="" so in-page links (bylaws contents) work
+    s = re.sub(r"<(?:div|section)\b[^>]*>|</(?:div|section)>", "", s)
+    s = re.sub(r'<span\b(?![^>]*\bid=)[^>]*>', "", s)   # spans go, unless they carry an anchor id
+    s = re.sub(r"</span>", "", s)
     s = re.sub(r"<h1[^>]*>.*?</h1>", "", s, count=1, flags=re.S)            # the template shows the title
     first = re.match(r"\s*<h[2-3][^>]*>(.*?)</h[2-3]>", s, re.S)
     if first and re.sub(r"\W", "", H.unescape(re.sub("<[^>]+>", "", first.group(1))).lower()) == re.sub(r"\W", "", title.lower()):
         s = s[first.end():]
     s = re.sub(r"\[(?:at)\]", "@", s).replace(" [dot] ", ".")
-    s = re.sub(r"https?://(www\.)?aoir\.org/(?!wp-content/)", "{{home}}", s)   # page links; images stay on the old site for now
+    s = re.sub(r"https?://(www\.)?aoir\.org/(?!wp-content/|reports/)", "{{home}}", s)   # page links; images and PDFs stay on the old site for now
     s = re.sub(r"\n{3,}", "\n\n", s).strip()
     return s
 

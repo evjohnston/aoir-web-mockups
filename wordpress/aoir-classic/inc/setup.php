@@ -38,6 +38,20 @@ function aoir_starter_content( $page ) {
 	return str_replace( '{{home}}', trailingslashit( home_url() ), $content );
 }
 
+/** Put a starter page's content in place and remember what the theme wrote, so later updates can tell if anyone edited it. */
+function aoir_write_starter( $post_id, $page ) {
+	$content = aoir_starter_content( $page );
+	wp_update_post( wp_slash( array( 'ID' => $post_id, 'post_content' => $content ) ) );
+	update_post_meta( $post_id, '_wp_page_template', $page['template'] );
+	update_post_meta( $post_id, '_aoir_starter_hash', md5( get_post_field( 'post_content', $post_id, 'raw' ) ) );
+}
+
+/** True if the page still holds exactly what the theme last wrote (nobody has edited it). */
+function aoir_starter_unedited( $post ) {
+	$hash = get_post_meta( $post->ID, '_aoir_starter_hash', true );
+	return $hash && md5( $post->post_content ) === $hash;
+}
+
 /** Is this an old page imported from the Divi site, still in its Divi layout? */
 function aoir_is_divi_page( $post ) {
 	return $post && false !== strpos( $post->post_content, '[et_pb_' );
@@ -57,12 +71,13 @@ function aoir_build_starter_pages( $replace_divi = false ) {
 		if ( $existing ) {
 			if ( $replace_divi && aoir_is_divi_page( $existing ) ) {
 				update_post_meta( $existing->ID, '_aoir_original_content', wp_slash( $existing->post_content ) );
-				wp_update_post( wp_slash( array( 'ID' => $existing->ID, 'post_content' => aoir_starter_content( $page ) ) ) );
-				if ( $page['template'] ) {
-					update_post_meta( $existing->ID, '_wp_page_template', $page['template'] );
-				}
+				aoir_write_starter( $existing->ID, $page );
 				/* translators: %s: page title */
 				$made[] = sprintf( __( '%s (old Divi version replaced)', 'aoir-classic' ), $page['title'] );
+			} elseif ( aoir_starter_unedited( $existing ) && md5( aoir_starter_content( $page ) ) !== get_post_meta( $existing->ID, '_aoir_starter_hash', true ) ) {
+				aoir_write_starter( $existing->ID, $page ); // unedited, and the theme has a newer version
+				/* translators: %s: page title */
+				$made[] = sprintf( __( '%s (updated to the theme\'s newer version)', 'aoir-classic' ), $page['title'] );
 			}
 			continue;
 		}
@@ -89,6 +104,7 @@ function aoir_build_starter_pages( $replace_divi = false ) {
 		if ( $page['template'] ) {
 			update_post_meta( $id, '_wp_page_template', $page['template'] );
 		}
+		update_post_meta( $id, '_aoir_starter_hash', md5( get_post_field( 'post_content', $id, 'raw' ) ) );
 		$made[] = $page['title'];
 	}
 
@@ -185,11 +201,28 @@ add_action( 'admin_post_aoir_reset_page', function () {
 		}
 		$found = get_page_by_path( $slug );
 		if ( $found ) {
-			wp_update_post( wp_slash( array( 'ID' => $found->ID, 'post_content' => aoir_starter_content( $page ) ) ) );
-			update_post_meta( $found->ID, '_wp_page_template', $page['template'] );
+			aoir_write_starter( $found->ID, $page );
 		}
 	}
 	wp_safe_redirect( add_query_arg( 'reset', rawurlencode( $slug ), admin_url( 'themes.php?page=aoir-setup' ) ) );
+	exit;
+} );
+
+/** Reset every starter page to the theme's version (previous text kept in each page's revisions). */
+add_action( 'admin_post_aoir_reset_all', function () {
+	check_admin_referer( 'aoir_reset_all' );
+	if ( ! current_user_can( 'publish_pages' ) ) {
+		wp_die( esc_html__( 'Not allowed.', 'aoir-classic' ) );
+	}
+	$n = 0;
+	foreach ( aoir_starter_pages() as $page ) {
+		$found = get_page_by_path( aoir_starter_path( $page ) );
+		if ( $found ) {
+			aoir_write_starter( $found->ID, $page );
+			$n++;
+		}
+	}
+	wp_safe_redirect( add_query_arg( 'built', $n, admin_url( 'themes.php?page=aoir-setup' ) ) );
 	exit;
 } );
 
@@ -236,15 +269,21 @@ function aoir_setup_page() {
 			<p><label><input type="checkbox" name="replace_divi" value="1" checked> <?php esc_html_e( 'Also replace pages marked "Old Divi version" with the new version (the old text is kept as a revision).', 'aoir-classic' ); ?></label></p>
 			<?php submit_button( __( 'Build Missing Pages', 'aoir-classic' ), 'primary', 'submit', false ); ?>
 		</form>
-		<?php $dupes = aoir_duplicate_posts(); ?>
-		<h2><?php esc_html_e( 'Imported posts', 'aoir-classic' ); ?></h2>
+		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="margin-top:10px" onsubmit="return confirm('<?php echo esc_js( __( 'Replace every page in this list with the theme\'s current version? Any edits stay in each page\'s revisions.', 'aoir-classic' ) ); ?>')">
+			<input type="hidden" name="action" value="aoir_reset_all">
+			<?php wp_nonce_field( 'aoir_reset_all' ); ?>
+			<?php submit_button( __( 'Reset All Starter Pages', 'aoir-classic' ), 'secondary', 'submit', false ); ?>
+			<span class="description"><?php esc_html_e( 'Pages you haven\'t edited are updated automatically when the theme updates; use this to refresh pages built by older versions.', 'aoir-classic' ); ?></span>
+		</form>
+		<?php $dupes = array_merge( aoir_duplicate_posts(), array_keys( aoir_duplicate_pages() ) ); ?>
+		<h2><?php esc_html_e( 'Imported posts and pages', 'aoir-classic' ); ?></h2>
 		<?php if ( $dupes ) : ?>
-			<p><?php echo esc_html( sprintf( _n( '%d post is a duplicate (same title and date as another) or WordPress\'s sample "Hello world!" post.', '%d posts are duplicates (same title and date as another) or WordPress\'s sample "Hello world!" post.', count( $dupes ), 'aoir-classic' ), count( $dupes ) ) ); ?></p>
+			<p><?php echo esc_html( sprintf( _n( '%d post or page is a duplicate (same title and date as another) or WordPress\'s sample "Hello world!" post.', '%d posts and pages are duplicates (same title and date as another) or WordPress\'s sample "Hello world!" post.', count( $dupes ), 'aoir-classic' ), count( $dupes ) ) ); ?></p>
 			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 				<input type="hidden" name="action" value="aoir_clean_posts">
 				<?php wp_nonce_field( 'aoir_clean_posts' ); ?>
 				<?php submit_button( __( 'Move Them to the Trash', 'aoir-classic' ), 'secondary', 'submit', false ); ?>
-				<span class="description"><?php esc_html_e( 'The oldest copy of each post stays. Anything moved can be restored from Posts → Trash for 30 days.', 'aoir-classic' ); ?></span>
+				<span class="description"><?php esc_html_e( 'The oldest copy of each stays, and child pages under a duplicate move to the original. Anything moved can be restored from the Trash for 30 days.', 'aoir-classic' ); ?></span>
 			</form>
 		<?php else : ?>
 			<p><?php esc_html_e( 'No duplicate posts found.', 'aoir-classic' ); ?></p>

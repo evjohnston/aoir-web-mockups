@@ -50,7 +50,7 @@ $m = aoir_members_settings();
 <!-- wp:group {"metadata":{"name":"Lecture recordings"},"tagName":"section","className":"is-style-window flush","style":{"layout":{"columnSpan":7}},"layout":{"type":"default"}} -->
 <section class="wp-block-group is-style-window flush">
 <!-- wp:table {"hasFixedLayout":false,"className":"is-style-finder"} -->
-<figure class="wp-block-table is-style-finder"><table><thead><tr><th>Name</th><th>Date</th><th>Type</th></tr></thead><tbody><tr><td><a href="#">Alternative platforms roundtable</a></td><td>1 Sep 2026</td><td>video</td></tr><tr><td><a href="#">Ethics in internet research roundtable</a></td><td>21 Aug 2026</td><td>video</td></tr><tr><td><a href="#">2026 Lecture Series: all recordings</a></td><td>19 Jul 2026</td><td>folder</td></tr><tr><td><a href="#">Legacy Talk Series archive</a></td><td>2020–2025</td><td>folder</td></tr></tbody></table></figure>
+<figure class="wp-block-table is-style-finder"><table><thead><tr><th>Name</th><th>Date</th><th>Type</th></tr></thead><tbody><tr><td><a href="/2026-aoir-lecture-series/">Alternative platforms roundtable</a></td><td>1 Sep 2026</td><td>video</td></tr><tr><td><a href="/next-up-in-the-aoir-legacy-lecture-series-a-roundtable-on-ethics-in-internet-research/">Ethics in internet research roundtable</a></td><td>21 Aug 2026</td><td>video</td></tr><tr><td><a href="/2026-aoir-lecture-series/">2026 Lecture Series: all recordings</a></td><td>19 Jul 2026</td><td>folder</td></tr><tr><td><a href="/category/lecture-series/">Legacy Talk Series archive</a></td><td>2020–2025</td><td>folder</td></tr></tbody></table></figure>
 <!-- /wp:table -->
 </section>
 <!-- /wp:group -->
