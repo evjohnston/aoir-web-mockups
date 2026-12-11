@@ -160,6 +160,14 @@
   "order": 25
  },
  {
+  "title": "Photo Archive",
+  "slug": "photos",
+  "parent": "",
+  "template": "page-wide",
+  "pattern": "photo-archive",
+  "order": 26
+ },
+ {
   "title": "Nancy Baym Annual Book Award",
   "slug": "nancy-baym-annual-book-award",
   "parent": "awards",

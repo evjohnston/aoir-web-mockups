@@ -19,17 +19,10 @@
 <!-- /wp:paragraph -->
 </section>
 <!-- /wp:group -->
-<!-- wp:group {"metadata":{"name":"AoIR2026 Regenerations"},"tagName":"section","className":"is-style-window","style":{"layout":{"columnSpan":12}},"layout":{"type":"default"}} -->
+<!-- wp:group {"metadata":{"name":"Products"},"tagName":"section","className":"is-style-window","style":{"layout":{"columnSpan":12}},"layout":{"type":"default"}} -->
 <section class="wp-block-group is-style-window">
 <!-- wp:shortcode -->
-[aoir_shop collection="aoir2026" limit="8"]
-<!-- /wp:shortcode -->
-</section>
-<!-- /wp:group -->
-<!-- wp:group {"metadata":{"name":"Everything"},"tagName":"section","className":"is-style-window","style":{"layout":{"columnSpan":12}},"layout":{"type":"default"}} -->
-<section class="wp-block-group is-style-window">
-<!-- wp:shortcode -->
-[aoir_shop collection="all" limit="24"]
+[aoir_shop browse="yes"]
 <!-- /wp:shortcode -->
 </section>
 <!-- /wp:group -->

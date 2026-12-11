@@ -292,9 +292,13 @@ def window(sec):
     title = " ".join(title_el.text().split()) if title_el else ""
     span = next((int(x[5:]) for x in c if x.startswith("span-")), 12)
     style = "is-style-note" if "alert" in c else "is-style-window"
-    classes = [style] + [x for x in c if x in ("push-down", "push-in")]
+    classes = [style] + [x for x in c if x in ("push-down", "push-in", "row-2")]
     parts, flush = [], False
-    for child in sec.children:
+    sb = sec.first(lambda n: "scrapbook" in n.cls())
+    if sb is not None:   # community photo slideshow: the theme draws it from approved uploads
+        parts.append('<!-- wp:shortcode -->\n[aoir_scrapbook start="%s"]\n<!-- /wp:shortcode -->' % (sb.attrs.get("data-start") or "0"))
+        flush = True
+    for child in ([] if sb is not None else sec.children):
         if not isinstance(child, Node) or "titlebar" in child.cls():
             continue
         cc = child.cls()
@@ -390,6 +394,7 @@ PATTERN_PAGES = [  # title, slug, parent slug, template, pattern slug
     ("Mailing List", "mailing-lists", "", "page-wide", "airl-hub"),
     ("Shop", "shop", "", "page-wide", "shop"),
     ("Executive Committee", "executivecommittee", "", "page-wide", "executive-committee"),
+    ("Photo Archive", "photos", "", "page-wide", "photo-archive"),
 ]
 
 

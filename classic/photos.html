@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo Archive — AoIR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="photos">
+<a class="skip" href="#main">Skip to content</a>
+<header id="menubar"></header>
+<div class="desktop">
+  <main class="stage" id="main">
+
+    <section class="window span-8" aria-labelledby="p1h">
+      <div class="titlebar"><span class="box" aria-hidden="true"></span><span class="t" aria-hidden="true">Photo Archive</span><button class="shade" type="button" aria-expanded="true" aria-label="Collapse Photo Archive"></button></div>
+      <div class="wbody">
+        <h1 id="p1h">AoIR in pictures</h1>
+        <p class="read">Panels, poster sessions, coffee breaks and conference dinners from 27 years of annual meetings. Members can add their own photos; an editor looks at each one before it appears here and in the Scrapbook windows around the site.</p>
+        <p class="small">The photos below are stand-ins from Wikimedia Commons until members add their own.</p>
+      </div>
+    </section>
+
+    <section class="window span-4 push-down" id="add" aria-labelledby="p2">
+      <div class="titlebar"><span class="box" aria-hidden="true"></span><h2 class="t" id="p2">Add Your Photos</h2><button class="shade" type="button" aria-expanded="true" aria-label="Collapse Add Your Photos"></button></div>
+      <div class="wbody">
+        <p class="small" style="margin-top:0">For members. You're logged in as Lynn Example.</p>
+        <form class="photo-form" onsubmit="document.getElementById('photo-sent').textContent='Thanks. An editor will look at it soon. (Mockup: nothing was uploaded.)'; return false">
+          <label class="field">Photo (JPEG or PNG, up to 10 MB)<input type="file" accept="image/jpeg,image/png,image/webp" required></label>
+          <label class="field">What's happening?<input type="text" placeholder="Poster session, AoIR2025" required maxlength="140"></label>
+          <label class="field">Year<select><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>Earlier</option></select></label>
+          <label class="field">Credit the photo to<input type="text" value="Lynn Example" autocomplete="name"></label>
+          <label class="check"><input type="checkbox" required> I took this photo or have permission to share it, and the people in it are happy for it to be online.</label>
+          <div class="btn-row"><button class="btn default" type="submit">Upload</button></div>
+          <p id="photo-sent" class="small" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="window span-8" aria-labelledby="p3">
+      <div class="titlebar"><span class="box" aria-hidden="true"></span><h2 class="t" id="p3">All Photos</h2><button class="shade" type="button" aria-expanded="true" aria-label="Collapse All Photos"></button></div>
+      <div class="infobar"><span>8 items</span><span>newest first</span></div>
+      <div class="wbody">
+        <!-- photo-archive -->
+        <h3 class="photo-year">2026</h3>
+        <ul class="postcards photo-grid">
+          <li><a href="../assets/community/color/workshop.jpg"><img src="../assets/community/tile-workshop.png" alt="" width="204" height="136" loading="lazy"><span class="pc-name">Pre-conference workshop</span></a><span class="pc-meta">Photo: Amuzujoe</span></li>
+          <li><a href="../assets/community/color/table-talk.jpg"><img src="../assets/community/tile-table-talk.png" alt="" width="204" height="136" loading="lazy"><span class="pc-name">Lunch-table conversation</span></a><span class="pc-meta">Photo: NEXT Conference</span></li>
+        </ul>
+        <h3 class="photo-year">2025</h3>
+        <ul class="postcards photo-grid">
+          <li><a href="../assets/community/color/registration.jpg"><img src="../assets/community/tile-registration.png" alt="" width="204" height="136" loading="lazy"><span class="pc-name">Registration desk, day one</span></a><span class="pc-meta">Photo: SotM 2024</span></li>
+          <li><a href="../assets/community/color/coffee.jpg"><img src="../assets/community/tile-coffee.png" alt="" width="204" height="136" loading="lazy"><span class="pc-name">The coffee break</span></a><span class="pc-meta">Photo: NEXT Conference</span></li>
+        </ul>
+        <h3 class="photo-year">2024</h3>
+        <ul class="postcards photo-grid">
+          <li><a href="../assets/community/color/poster-session.jpg"><img src="../assets/community/tile-poster-session.png" alt="" width="204" height="136" loading="lazy"><span class="pc-name">Poster session</span></a><span class="pc-meta">Photo: David Eppstein</span></li>
+          <li><a href="../assets/community/color/hallway.jpg"><img src="../assets/community/tile-hallway.png" alt="" width="204" height="136" loading="lazy"><span class="pc-name">Catching up between panels</span></a><span class="pc-meta">Photo: NEXT Conference</span></li>
+        </ul>
+        <h3 class="photo-year">2023</h3>
+        <ul class="postcards photo-grid">
+          <li><a href="../assets/community/color/panel.jpg"><img src="../assets/community/tile-panel.png" alt="" width="204" height="136" loading="lazy"><span class="pc-name">A plenary panel</span></a><span class="pc-meta">Photo: UNU-WIDER</span></li>
+          <li><a href="../assets/community/color/dinner.jpg"><img src="../assets/community/tile-dinner.png" alt="" width="204" height="136" loading="lazy"><span class="pc-name">Conference dinner</span></a><span class="pc-meta">Photo: NOAASatellites</span></li>
+        </ul>
+        <details class="credits"><summary>Photo credits</summary><p class="small">These are stand-ins from Wikimedia Commons until members add their own; they keep their licences. Poster session: <a href="https://commons.wikimedia.org/wiki/File:GD09_Poster_Session.jpg">David Eppstein</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>; Catching up between panels: <a href="https://commons.wikimedia.org/wiki/File:2013_-_NEXT13_-_Coffee-_Networking-Break_-_8764_%288682576413%29.jpg">NEXT Conference</a>, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>; Registration desk, day one: <a href="https://commons.wikimedia.org/wiki/File:Registration_desk%2C_State_of_the_Map_2024_Day_1.jpg">SotM 2024</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a>; The coffee break: <a href="https://commons.wikimedia.org/wiki/File:2013_-_NEXT13_-_Coffee-_Networking-Break_-_8749_%288683692900%29.jpg">NEXT Conference</a>, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>; A plenary panel: <a href="https://commons.wikimedia.org/wiki/File:Jos%C3%A9_Antonio_Ocampo%2C_Pranab_Bardhan_%26_Anthony_J._Venables.jpg">UNU-WIDER</a>, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>; Pre-conference workshop: <a href="https://commons.wikimedia.org/wiki/File:EWE_WIKIMEDIANS_05.jpg">Amuzujoe</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>; Lunch-table conversation: <a href="https://commons.wikimedia.org/wiki/File:2013_-_NEXT13_-_Coffee-_Networking-Break_-_9029_%288683678972%29.jpg">NEXT Conference</a>, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>; Conference dinner: <a href="https://commons.wikimedia.org/wiki/File:2013_NOAA_Satellite_Conference_%2814379192167%29.jpg">NOAASatellites</a>, Public domain.</p></details>
+        <!-- /photo-archive -->
+      </div>
+    </section>
+
+    <!-- scrapbook -->
+    <section class="window span-4" aria-labelledby="sb1">
+      <div class="titlebar"><span class="box" aria-hidden="true"></span><h2 class="t" id="sb1">Scrapbook</h2><button class="shade" type="button" aria-expanded="true" aria-label="Collapse Scrapbook"></button></div>
+      <div class="wbody flush scrapbook" data-start="5" data-interval="6000">
+        <div class="sb-bar"><span class="sb-count">1 of 8</span><span>AoIR community · stand-in photos</span></div>
+        <ul class="sb-slides">
+          <li><a href="photos.html"><img src="../assets/community/poster-session.png" alt="" width="332" height="222" loading="lazy"><span class="sb-cap">Poster session<span class="sr-only"> (open the Photo Archive)</span></span></a></li>
+          <li><a href="photos.html"><img src="../assets/community/hallway.png" alt="" width="332" height="222" loading="lazy"><span class="sb-cap">Catching up between panels<span class="sr-only"> (open the Photo Archive)</span></span></a></li>
+          <li><a href="photos.html"><img src="../assets/community/registration.png" alt="" width="332" height="222" loading="lazy"><span class="sb-cap">Registration desk, day one<span class="sr-only"> (open the Photo Archive)</span></span></a></li>
+          <li><a href="photos.html"><img src="../assets/community/coffee.png" alt="" width="332" height="222" loading="lazy"><span class="sb-cap">The coffee break<span class="sr-only"> (open the Photo Archive)</span></span></a></li>
+          <li><a href="photos.html"><img src="../assets/community/panel.png" alt="" width="332" height="222" loading="lazy"><span class="sb-cap">A plenary panel<span class="sr-only"> (open the Photo Archive)</span></span></a></li>
+          <li><a href="photos.html"><img src="../assets/community/workshop.png" alt="" width="332" height="222" loading="lazy"><span class="sb-cap">Pre-conference workshop<span class="sr-only"> (open the Photo Archive)</span></span></a></li>
+          <li><a href="photos.html"><img src="../assets/community/table-talk.png" alt="" width="332" height="222" loading="lazy"><span class="sb-cap">Lunch-table conversation<span class="sr-only"> (open the Photo Archive)</span></span></a></li>
+          <li><a href="photos.html"><img src="../assets/community/dinner.png" alt="" width="332" height="222" loading="lazy"><span class="sb-cap">Conference dinner<span class="sr-only"> (open the Photo Archive)</span></span></a></li>
+        </ul>
+        <div class="sb-controls"><button type="button" class="sb-prev"><span class="sr-only">Previous photo</span></button><button type="button" class="sb-pause" aria-pressed="false">Pause</button><button type="button" class="sb-next"><span class="sr-only">Next photo</span></button><a class="sb-add" href="photos.html#add">Add Yours…</a></div>
+      </div>
+    </section>
+    <!-- /scrapbook -->
+
+    <footer id="strip"></footer>
+  </main>
+  <nav id="icons"></nav>
+</div>
+<script src="site.js"></script>
+</body>
+</html>

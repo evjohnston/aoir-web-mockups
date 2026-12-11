@@ -6,7 +6,7 @@
  * Description: Latest posts as a Finder list. Put it inside a Window with the class "flush".
  */
 ?>
-<!-- wp:query {"queryId":11,"query":{"perPage":7,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":false},"className":"finder"} -->
+<!-- wp:query {"queryId":11,"query":{"perPage":15,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":false},"className":"finder"} -->
 <div class="wp-block-query finder">
 <!-- wp:group {"className":"aoir-finder-head","layout":{"type":"default"}} -->
 <div class="wp-block-group aoir-finder-head">

@@ -11,8 +11,8 @@ $airl = aoir_services()['airl'];
 <!-- wp:group {"className":"aoir-stage","style":{"spacing":{"blockGap":"26px"}},"layout":{"type":"grid","columnCount":12}} -->
 <div class="wp-block-group aoir-stage">
 
-<!-- wp:group {"metadata":{"name":"Welcome to AoIR"},"tagName":"section","className":"is-style-window","style":{"layout":{"columnSpan":8}},"layout":{"type":"default"}} -->
-<section class="wp-block-group is-style-window">
+<!-- wp:group {"metadata":{"name":"Welcome to AoIR"},"tagName":"section","className":"is-style-window row-2","style":{"layout":{"columnSpan":8}},"layout":{"type":"default"}} -->
+<section class="wp-block-group is-style-window row-2">
 <!-- wp:heading {"level":1} -->
 <h1 class="wp-block-heading">Association of Internet Researchers</h1>
 <!-- /wp:heading -->
@@ -76,6 +76,14 @@ $airl = aoir_services()['airl'];
 <!-- /wp:button -->
 </div>
 <!-- /wp:buttons -->
+</section>
+<!-- /wp:group -->
+
+<!-- wp:group {"metadata":{"name":"Scrapbook"},"tagName":"section","className":"is-style-window flush","style":{"layout":{"columnSpan":4}},"layout":{"type":"default"}} -->
+<section class="wp-block-group is-style-window flush">
+<!-- wp:shortcode -->
+[aoir_scrapbook start="0"]
+<!-- /wp:shortcode -->
 </section>
 <!-- /wp:group -->
 

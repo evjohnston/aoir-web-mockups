@@ -1,0 +1,74 @@
+[
+ {
+  "slug": "poster-session",
+  "caption": "Poster session",
+  "author": "David Eppstein",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "year": 2024,
+  "source": "https://commons.wikimedia.org/wiki/File:GD09_Poster_Session.jpg"
+ },
+ {
+  "slug": "hallway",
+  "caption": "Catching up between panels",
+  "author": "NEXT Conference",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "year": 2024,
+  "source": "https://commons.wikimedia.org/wiki/File:2013_-_NEXT13_-_Coffee-_Networking-Break_-_8764_%288682576413%29.jpg"
+ },
+ {
+  "slug": "registration",
+  "caption": "Registration desk, day one",
+  "author": "SotM 2024",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "year": 2025,
+  "source": "https://commons.wikimedia.org/wiki/File:Registration_desk%2C_State_of_the_Map_2024_Day_1.jpg"
+ },
+ {
+  "slug": "coffee",
+  "caption": "The coffee break",
+  "author": "NEXT Conference",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "year": 2025,
+  "source": "https://commons.wikimedia.org/wiki/File:2013_-_NEXT13_-_Coffee-_Networking-Break_-_8749_%288683692900%29.jpg"
+ },
+ {
+  "slug": "panel",
+  "caption": "A plenary panel",
+  "author": "UNU-WIDER",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "year": 2023,
+  "source": "https://commons.wikimedia.org/wiki/File:Jos%C3%A9_Antonio_Ocampo%2C_Pranab_Bardhan_%26_Anthony_J._Venables.jpg"
+ },
+ {
+  "slug": "workshop",
+  "caption": "Pre-conference workshop",
+  "author": "Amuzujoe",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "year": 2026,
+  "source": "https://commons.wikimedia.org/wiki/File:EWE_WIKIMEDIANS_05.jpg"
+ },
+ {
+  "slug": "table-talk",
+  "caption": "Lunch-table conversation",
+  "author": "NEXT Conference",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "year": 2026,
+  "source": "https://commons.wikimedia.org/wiki/File:2013_-_NEXT13_-_Coffee-_Networking-Break_-_9029_%288683678972%29.jpg"
+ },
+ {
+  "slug": "dinner",
+  "caption": "Conference dinner",
+  "author": "NOAASatellites",
+  "licence": "Public domain",
+  "licence_url": "",
+  "year": 2023,
+  "source": "https://commons.wikimedia.org/wiki/File:2013_NOAA_Satellite_Conference_%2814379192167%29.jpg"
+ }
+]

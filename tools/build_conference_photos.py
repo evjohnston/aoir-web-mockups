@@ -129,6 +129,22 @@ def dither(src, size, fx=.5, fy=.5):
     return Image.fromarray(atkinson(a * 255)).convert("1")
 
 
+def colour(src, size, fx=.5, fy=.5):
+    """The same crop in full colour at twice the size, shown on hover."""
+    W, H = size[0] * 2, size[1] * 2
+    im = Image.open(src).convert("RGB")
+    w, h = im.size
+    cw, ch = (int(h * W / H), h) if w / h > W / H else (w, int(w * H / W))
+    x0, y0 = int((w - cw) * fx), int((h - ch) * fy)
+    return im.crop((x0, y0, x0 + cw, y0 + ch)).resize((W, H), Image.LANCZOS)
+
+
+def save_colour(im, name):
+    for out in OUTS:
+        os.makedirs(os.path.join(out, "color"), exist_ok=True)
+        im.save(os.path.join(out, "color", name + ".jpg"), quality=74, optimize=True, progressive=True)
+
+
 def online_tile():
     """No city for the online years: a dithered grey desktop with a small window on it."""
     W, H = TILE
@@ -235,8 +251,10 @@ def main():
     for slug, (*_, fx, fy) in PHOTOS.items():
         src = fetch(slug)
         save(dither(src, TILE, fx, fy), slug)
+        save_colour(colour(src, TILE, fx, fy), slug)
         print("tile", slug)
     save(dither(fetch("rimini"), HERO, .5, .55), "rimini-wide")
+    save_colour(colour(fetch("rimini"), HERO, .5, .55), "rimini-wide")
     save(online_tile(), "online")
 
     page = os.path.join(ROOT, "classic", "conference.html")

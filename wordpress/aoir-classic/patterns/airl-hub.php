@@ -53,8 +53,8 @@ $a = aoir_services()['airl'];
 </section>
 <!-- /wp:group -->
 
-<!-- wp:group {"metadata":{"name":"Latest threads"},"tagName":"section","className":"is-style-window flush","style":{"layout":{"columnSpan":8}},"layout":{"type":"default"}} -->
-<section class="wp-block-group is-style-window flush">
+<!-- wp:group {"metadata":{"name":"Latest threads"},"tagName":"section","className":"is-style-window flush row-2","style":{"layout":{"columnSpan":8}},"layout":{"type":"default"}} -->
+<section class="wp-block-group is-style-window flush row-2">
 <!-- wp:rss {"feedURL":"<?php echo esc_url( $a['feed'] ); ?>","itemsToShow":15,"displayDate":true,"displayAuthor":true,"className":"is-style-finder"} /-->
 </section>
 <!-- /wp:group -->
@@ -72,6 +72,15 @@ $a = aoir_services()['airl'];
 <!-- /wp:list -->
 </section>
 <!-- /wp:group -->
+
+<!-- wp:group {"metadata":{"name":"Scrapbook"},"tagName":"section","className":"is-style-window flush","style":{"layout":{"columnSpan":4}},"layout":{"type":"default"}} -->
+<section class="wp-block-group is-style-window flush">
+<!-- wp:shortcode -->
+[aoir_scrapbook start="5"]
+<!-- /wp:shortcode -->
+</section>
+<!-- /wp:group -->
+
 
 </div>
 <!-- /wp:group -->
