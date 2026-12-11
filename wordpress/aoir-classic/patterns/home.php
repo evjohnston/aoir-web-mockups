@@ -29,6 +29,9 @@ $airl = aoir_services()['airl'];
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
+<!-- wp:image {"sizeSlug":"full"} -->
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/conferences/rimini-wide.png' ) ); ?>" alt="The Ponte di Tiberio, a Roman bridge over the Marecchia in Rimini"/><figcaption class="wp-element-caption">Ponte di Tiberio, Rimini. Photo: Terragio67, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></figcaption></figure>
+<!-- /wp:image -->
 <!-- wp:paragraph {"fontSize":"reading"} -->
 <p class="has-reading-font-size"><strong>17–20 November 2027.</strong> More information will be available here in the new year. Thank you to everyone who came to #AoIR2026 in Mexico City, 14–17 October 2026.</p>
 <!-- /wp:paragraph -->

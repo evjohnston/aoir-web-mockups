@@ -35,7 +35,11 @@ function aoir_starter_content( $page ) {
 		$file    = get_theme_file_path( 'starter/' . $page['file'] );
 		$content = is_readable( $file ) ? file_get_contents( $file ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions
 	}
-	return str_replace( '{{home}}', trailingslashit( home_url() ), $content );
+	return str_replace(
+		array( '{{home}}', '{{theme}}' ),
+		array( trailingslashit( home_url() ), trailingslashit( get_theme_file_uri() ) ),
+		$content
+	);
 }
 
 /** Put a starter page's content in place and remember what the theme wrote, so later updates can tell if anyone edited it. */

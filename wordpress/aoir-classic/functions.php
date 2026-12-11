@@ -11,7 +11,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'AOIR_CLASSIC_VERSION', '0.2.4' );
+define( 'AOIR_CLASSIC_VERSION', '0.2.5' );
 
 require_once __DIR__ . '/inc/members.php';
 require_once __DIR__ . '/inc/services.php';
@@ -55,7 +55,10 @@ add_action( 'init', function () {
 		'core/rss'        => array( 'finder' => __( 'Finder list', 'aoir-classic' ) ),
 		'core/button'     => array( 'default-action' => __( 'Default (ringed)', 'aoir-classic' ) ),
 		'core/navigation' => array( 'desktop-icons' => __( 'Desktop icons', 'aoir-classic' ) ),
-		'core/image'      => array( 'plain' => __( 'No border', 'aoir-classic' ) ),
+		'core/image'      => array(
+			'plain'         => __( 'No border', 'aoir-classic' ),
+			'window-header' => __( 'Window header picture', 'aoir-classic' ),
+		),
 	);
 	foreach ( $styles as $block => $list ) {
 		foreach ( $list as $name => $label ) {

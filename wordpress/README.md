@@ -29,6 +29,7 @@ The menu bar and footer link to the same addresses as the current site (`/about/
 - **Other styles:** Dithered band, Inset box (Group); Chip, Slab (Paragraph); Ruled (List); Finder list (Table, RSS); Default (ringed) (Button).
 - **Desktop colour:** Appearance → Editor → Styles → Colors → "Desktop (orange)".
 - **Desktop icons** take their picture from the link's CSS class: `aoir-icon-home`, `-about`, `-news`, `-conference`, `-publications`, `-membership`, `-awards`, `-ethics`, `-members`, `-mail`, `-shop`.
+- **Conference pictures:** the Conference page has a picture of each host city, in pure black and white to match the windows (photos from Wikimedia Commons, credited under "Photo credits" on the page). A picture at the top of a window uses the Image style "Window header picture". To add a new city, put its photo in `tools/build_conference_photos.py` in the mockup repo and run it: plain photos uploaded straight to WordPress stay in colour.
 - **Staff contacts:** the "Professional staff contacts" pattern.
 - **Dragging:** windows can be dragged around by their title bar, as in the mockup (mouse or touch, wide screens only; off in Readable view). Double-click a title bar to put a window back. Positions aren't saved.
 - **Take me back:** the button in the bottom-right corner shows AoIR in the eight past aoir.org designs. Their menus link to the real pages on the new site. Turn it off with `add_filter( 'aoir_time_machine', '__return_false' );`.

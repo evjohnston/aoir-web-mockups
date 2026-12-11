@@ -14,5 +14,6 @@ In `classic/`, the header, footer and desktop icons are injected by `site.js`, a
 Tools:
 - `tools/a11y.py`: the accessibility pass for mockup pages (headings, collapse buttons, skip link, font). The build scripts run it automatically.
 - `tools/build_awards.py`, `tools/build_committees.py`: regenerate the award and past-committee pages.
+- `tools/build_conference_photos.py`: the black-and-white pictures of each conference city (photos from Wikimedia Commons, dithered to 1-bit) and the Past Conferences window built from them, in the mockup and the theme.
 - `tools/harvest_spir.py`, `tools/parse_spir.py`: download SPIR from spir.aoir.org and build the data files.
 - `tools/check_links.py`: check every link in the mockup, theme and plugin.

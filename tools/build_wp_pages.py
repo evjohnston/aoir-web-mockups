@@ -417,7 +417,11 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     manifest, order = [], 0
     for title, slug, parent, src in MOCKUP:
-        open(os.path.join(OUT, slug + ".html"), "w").write(mockup_page(src))
+        page = mockup_page(src)
+        if src == "conference":
+            from build_conference_photos import theme_starter  # pictures and postcards as real blocks
+            page = theme_starter(page)
+        open(os.path.join(OUT, slug + ".html"), "w").write(page)
         order += 1
         manifest.append({"title": title, "slug": slug, "parent": parent, "template": "page-wide", "file": slug + ".html", "order": order})
     exp = export_pages()
