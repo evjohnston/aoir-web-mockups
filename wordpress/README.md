@@ -33,6 +33,8 @@ The menu bar and footer link to the same addresses as the current site (`/about/
 - **Resizing:** drag the grow box in a window's bottom-right corner to resize it; the window you click comes to the front. Same rules as dragging (wide screens, not in Readable view). Double-click the title bar to put it back.
 - **Long lists** (News, AIR-L threads, Finder tables) scroll inside their window, up to 540px tall.
 - **Community photos:** the Photo Archive page (`/photos/`) shows members' photos and has an upload form for members; uploads wait under **Media → Community photos** until an editor approves them (admins get an email). Approved photos are drawn in black and white, with colour on hover, and fill the **Scrapbook** windows (`[aoir_scrapbook]`) on the home, Conference and Mailing List pages, which move to the next photo every 6 seconds (they pause on hover and for "reduce motion"). Until the first photo is approved, stand-in photos from Wikimedia Commons are shown. Needs the GD image library, which most hosts have.
+- **Wild Apricot** stays the membership system and appears inside the site: membership levels and upcoming events drawn from its API, and its join, profile, directory, event registration and donation forms embedded in windows. Set it up under **Settings → Wild Apricot** (steps in [MIGRATION.md](MIGRATION.md#3-membership-wild-apricot-shown-inside-aoirorg)).
+- **Photo style:** Media → Community photos → Photo style switches every picture on the site between black and white (colour on hover) and plain colour.
 - **Shop browsing:** `[aoir_shop browse="yes"]` lists every product with Collection and Type buttons. Fourthwall has no product types, so Type is guessed from product names (tee, hoodie, mug…); change the words with the `aoir_shop_kinds` filter.
 - **Staff contacts:** the "Professional staff contacts" pattern.
 - **Dragging:** windows can be dragged around by their title bar, as in the mockup (mouse or touch, wide screens only; off in Readable view). Double-click a title bar to put a window back. Positions aren't saved.
@@ -42,7 +44,7 @@ The menu bar and footer link to the same addresses as the current site (`/about/
 
 - A page using the **Members area** template is visible only to current members (and editors). Everyone else gets a window with Log In and Join buttons; lapsed members get Renew. Its text is also kept out of the REST API, feeds, excerpts and search.
 - The **Members only** block hides part of any page, optionally for particular levels only.
-- "Current member" means an active **Paid Memberships Pro** level, once PMPro is installed. Settings → AoIR members can narrow that to particular levels and sets the account, renewal and join pages. (It also still works with the Wild Apricot Login plugin, if that's ever needed during the switch.)
+- "Current member" comes from Wild Apricot through the **Wild Apricot Login** plugin: Settings → AoIR members lists which of its level roles count. (The theme also understands Paid Memberships Pro levels, if AoIR ever moves membership into WordPress.)
 
 ## Shop
 

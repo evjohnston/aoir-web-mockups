@@ -47,26 +47,15 @@
 
 <!-- wp:group {"metadata": {"name": "Dues (US$, per year)"}, "tagName": "section", "className": "is-style-window", "style": {"layout": {"columnSpan": 7}}, "layout": {"type": "default"}, "anchor": "dues"} -->
 <section id="dues" class="wp-block-group is-style-window">
-<!-- wp:list {"className": "is-style-ruled"} -->
-<ul class="wp-block-list is-style-ruled"><!-- wp:list-item -->
-<li>Standard individual: <strong>$65</strong></li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li>Student, incl. PhD: <strong>$45</strong></li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li>Individuals in non-OECD countries: <strong>$15</strong></li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li>Lifetime (protected from future increases): <strong>$1,500</strong></li>
-<!-- /wp:list-item --></ul>
-<!-- /wp:list -->
+<!-- wp:shortcode -->
+[aoir_wa_levels]
+<!-- /wp:shortcode -->
 <!-- wp:buttons {"layout": {"type": "flex", "justifyContent": "right"}} -->
 <div class="wp-block-buttons"><!-- wp:button -->
 <div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#inst">Institutional…</a></div>
 <!-- /wp:button -->
 <!-- wp:button {"className":"is-style-default-action"} -->
-<div class="wp-block-button is-style-default-action"><a class="wp-block-button__link wp-element-button" href="https://members.aoir.org/page-1446871">Join AoIR</a></div>
+<div class="wp-block-button is-style-default-action"><a class="wp-block-button__link wp-element-button" href="#join">Join AoIR</a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons -->
 </section>
@@ -88,6 +77,14 @@
 <!-- wp:paragraph {"fontSize": "small"} -->
 <p class="has-small-font-size">Bespoke packages: <a href="{{home}}about/#staff">contact the office</a>.</p>
 <!-- /wp:paragraph -->
+</section>
+<!-- /wp:group -->
+
+<!-- wp:group {"metadata": {"name": "Join AoIR"}, "tagName": "section", "className": "is-style-window", "style": {"layout": {"columnSpan": 12}}, "layout": {"type": "default"}, "anchor": "join"} -->
+<section id="join" class="wp-block-group is-style-window">
+<!-- wp:shortcode -->
+[aoir_wa_widget name="join"]
+<!-- /wp:shortcode -->
 </section>
 <!-- /wp:group -->
 

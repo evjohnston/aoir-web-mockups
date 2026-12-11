@@ -358,6 +358,42 @@ add_action( 'admin_post_aoir_photo_upload', function () {
 	aoir_photo_back( 'sent' );
 } );
 
+/* --------------------------------------------------- photo style: black and white or colour */
+
+/** 'bw' (1-bit pictures that turn to colour on hover, the default) or 'colour' (plain colour photos). */
+function aoir_photo_style() {
+	return 'colour' === get_option( 'aoir_photo_style', 'bw' ) ? 'colour' : 'bw';
+}
+
+add_action( 'admin_init', function () {
+	register_setting( 'aoir_photos', 'aoir_photo_style', array(
+		'type'              => 'string',
+		'default'           => 'bw',
+		'sanitize_callback' => function ( $v ) { return 'colour' === $v ? 'colour' : 'bw'; },
+	) );
+} );
+
+/**
+ * In colour mode, every conference and community picture is swapped for its colour copy
+ * (…/conferences/x.png → …/conferences/color/x.jpg), in page content, patterns and shortcodes alike.
+ */
+// Editors who approve photos can also set the style (options.php needs manage_options otherwise).
+add_filter( 'option_page_capability_aoir_photos', function () { return 'edit_others_posts'; } );
+
+add_filter( 'render_block', function ( $html ) {
+	if ( 'colour' !== aoir_photo_style() || false === strpos( $html, '.png' ) ) {
+		return $html;
+	}
+	return preg_replace( '#(/(?:conferences|community)/)(?!online\.png)([\w-]+)\.png#', '$1color/$2.jpg', $html );
+} );
+
+add_filter( 'body_class', function ( $classes ) {
+	if ( 'colour' === aoir_photo_style() ) {
+		$classes[] = 'aoir-photos-colour';
+	}
+	return $classes;
+} );
+
 /* --------------------------------------------------- approving (Media → Community photos) */
 
 add_action( 'admin_menu', function () {
@@ -398,7 +434,15 @@ function aoir_photos_admin_page() {
 	?>
 	<div class="wrap">
 		<h1><?php esc_html_e( 'Community photos', 'aoir-classic' ); ?></h1>
-		<p><?php esc_html_e( 'Photos members have sent for the Photo Archive. Approved photos appear on the Photo Archive page and in the Scrapbook windows, in black and white (colour on hover).', 'aoir-classic' ); ?></p>
+		<p><?php esc_html_e( 'Photos members have sent for the Photo Archive. Approved photos appear on the Photo Archive page and in the Scrapbook windows.', 'aoir-classic' ); ?></p>
+		<form method="post" action="options.php" class="card" style="max-width:640px">
+			<?php settings_fields( 'aoir_photos' ); ?>
+			<h2><?php esc_html_e( 'Photo style', 'aoir-classic' ); ?></h2>
+			<p><?php esc_html_e( 'For every picture on the site: conference cities, the Rimini header, the Scrapbook windows and the Photo Archive.', 'aoir-classic' ); ?></p>
+			<p><label><input type="radio" name="aoir_photo_style" value="bw" <?php checked( aoir_photo_style(), 'bw' ); ?>> <strong><?php esc_html_e( 'Black and white', 'aoir-classic' ); ?></strong>: <?php esc_html_e( '1-bit pictures that match the windows, turning to colour on hover', 'aoir-classic' ); ?></label></p>
+			<p><label><input type="radio" name="aoir_photo_style" value="colour" <?php checked( aoir_photo_style(), 'colour' ); ?>> <strong><?php esc_html_e( 'Colour', 'aoir-classic' ); ?></strong>: <?php esc_html_e( 'ordinary colour photos', 'aoir-classic' ); ?></label></p>
+			<?php submit_button( __( 'Save Photo Style', 'aoir-classic' ), 'secondary', 'submit', false ); ?>
+		</form>
 		<?php if ( ! function_exists( 'imagecreatefromstring' ) ) : ?>
 			<div class="notice notice-warning"><p><?php esc_html_e( 'This server has no GD image library, so approved photos can\'t be drawn in black and white.', 'aoir-classic' ); ?></p></div>
 		<?php endif; ?>

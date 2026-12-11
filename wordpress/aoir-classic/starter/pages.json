@@ -112,12 +112,12 @@
   "order": 18
  },
  {
-  "title": "Support the AoIR Community",
+  "title": "Donate",
   "slug": "donate",
   "parent": "",
-  "template": "",
-  "file": "donate.html",
-  "order": 21
+  "template": "page-wide",
+  "order": 21,
+  "pattern": "donate"
  },
  {
   "title": "Contact",
@@ -166,6 +166,14 @@
   "template": "page-wide",
   "pattern": "photo-archive",
   "order": 26
+ },
+ {
+  "title": "Events",
+  "slug": "events",
+  "parent": "",
+  "template": "page-wide",
+  "pattern": "events",
+  "order": 27
  },
  {
   "title": "Nancy Baym Annual Book Award",

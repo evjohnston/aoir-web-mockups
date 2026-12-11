@@ -43,7 +43,7 @@
       <div class="titlebar"><span class="box" aria-hidden="true"></span><h2 class="t" id="w3">Dues (US$, per year)</h2><button class="shade" type="button" aria-expanded="true" aria-label="Collapse Dues (US$, per year)"></button></div>
       <div class="wbody">
         <div class="pane">
-          <div class="content">
+          <div class="content" data-shortcode="[aoir_wa_levels]">
             <ul class="price-list">
               <li><span>Standard individual</span><b>$65</b></li>
               <li><span>Student, incl. PhD</span><b>$45</b></li>
@@ -52,7 +52,7 @@
             </ul>
           </div>
         </div>
-        <div class="btn-row" style="justify-content:flex-end"><a class="btn" href="#inst">Institutional…</a><a class="btn default" href="https://members.aoir.org/page-1446871">Join AoIR</a></div>
+        <div class="btn-row" style="justify-content:flex-end"><a class="btn" href="#inst">Institutional…</a><a class="btn default" href="#join">Join AoIR</a></div>
       </div>
     </section>
 
@@ -65,6 +65,29 @@
           <li><span>Tier 2 · 10 regular + 20 student</span><b>$1,100</b></li>
         </ul>
         <p class="small" style="margin-top:12px">Bespoke packages: <a href="about.html#staff">contact the office</a>.</p>
+      </div>
+    </section>
+
+    <section class="window span-12" id="join" aria-labelledby="wj">
+      <div class="titlebar"><span class="box" aria-hidden="true"></span><h2 class="t" id="wj">Join AoIR</h2><button class="shade" type="button" aria-expanded="true" aria-label="Collapse Join AoIR"></button></div>
+      <div class="wbody">
+        <div class="wa-preview" data-shortcode='[aoir_wa_widget name="join"]'>
+          <p class="small" style="margin-top:0">Wild Apricot's membership application, shown here in AoIR's style. Payment and your details stay with Wild Apricot.</p>
+          <form class="details-form" onsubmit="document.getElementById('join-sent').textContent='Mockup: on the live site this is Wild Apricot\'s own form.'; return false">
+            <fieldset class="field radios stack" style="grid-column:1 / -1"><legend>Membership level</legend>
+              <label><input type="radio" name="lvl" checked> Standard individual · $65</label>
+              <label><input type="radio" name="lvl"> Student, incl. PhD · $45</label>
+              <label><input type="radio" name="lvl"> Individuals in non-OECD countries · $15</label>
+              <label><input type="radio" name="lvl"> Lifetime · $1,500</label>
+            </fieldset>
+            <label class="field">First name<input type="text" autocomplete="given-name"></label>
+            <label class="field">Last name<input type="text" autocomplete="family-name"></label>
+            <label class="field">Email<input type="email" autocomplete="email"></label>
+            <label class="field">Institution<input type="text" autocomplete="organization"></label>
+            <div class="btn-row"><button class="btn default" type="submit">Next</button></div>
+            <p id="join-sent" class="small" role="status"></p>
+          </form>
+        </div>
       </div>
     </section>
 

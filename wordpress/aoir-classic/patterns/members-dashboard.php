@@ -23,10 +23,10 @@ $m = aoir_members_settings();
 <!-- wp:buttons -->
 <div class="wp-block-buttons">
 <!-- wp:button {"className":"is-style-default-action"} -->
-<div class="wp-block-button is-style-default-action"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( $m['profile_url'] ); ?>">My Membership</a></div>
+<div class="wp-block-button is-style-default-action"><a class="wp-block-button__link wp-element-button" href="#profile">My Membership</a></div>
 <!-- /wp:button -->
 <!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( $m['renew_url'] ); ?>">Renew</a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#profile">Renew</a></div>
 <!-- /wp:button -->
 </div>
 <!-- /wp:buttons -->
@@ -38,12 +38,20 @@ $m = aoir_members_settings();
 <!-- wp:list {"className":"is-style-ruled","fontSize":"small"} -->
 <ul class="wp-block-list is-style-ruled has-small-font-size">
 <!-- wp:list-item --><li>Membership year renews <strong>15 January</strong></li><!-- /wp:list-item -->
-<!-- wp:list-item --><li><a href="<?php echo esc_url( $m['profile_url'] ); ?>">Update your details</a></li><!-- /wp:list-item -->
-<!-- wp:list-item --><li><a href="<?php echo esc_url( $m['profile_url'] ); ?>">Receipts and invoices</a></li><!-- /wp:list-item -->
+<!-- wp:list-item --><li><a href="#profile">Update your details</a></li><!-- /wp:list-item -->
+<!-- wp:list-item --><li><a href="#profile">Receipts and invoices</a></li><!-- /wp:list-item -->
 <!-- wp:list-item --><li><a href="/contact/">Contact the office</a></li><!-- /wp:list-item -->
 </ul>
 <!-- /wp:list -->
 <!-- wp:loginout /-->
+</section>
+<!-- /wp:group -->
+
+<!-- wp:group {"metadata":{"name":"My Membership"},"tagName":"section","className":"is-style-window flush","style":{"layout":{"columnSpan":12}},"layout":{"type":"default"},"anchor":"profile"} -->
+<section id="profile" class="wp-block-group is-style-window flush">
+<!-- wp:shortcode -->
+[aoir_wa_widget name="profile"]
+<!-- /wp:shortcode -->
 </section>
 <!-- /wp:group -->
 
@@ -62,7 +70,7 @@ $m = aoir_members_settings();
 <!-- /wp:paragraph -->
 <!-- wp:list {"className":"is-style-ruled","fontSize":"small"} -->
 <ul class="wp-block-list is-style-ruled has-small-font-size">
-<!-- wp:list-item --><li><a href="/conference/">My conference registration</a></li><!-- /wp:list-item -->
+<!-- wp:list-item --><li><a href="/events/">Events and registration</a></li><!-- /wp:list-item -->
 <!-- wp:list-item --><li><a href="/sub_review_info_aoir/">Submission and review information</a></li><!-- /wp:list-item -->
 <!-- wp:list-item --><li><a href="/awards/">Awards and travel scholarships</a></li><!-- /wp:list-item -->
 </ul>
@@ -70,21 +78,11 @@ $m = aoir_members_settings();
 </section>
 <!-- /wp:group -->
 
-<!-- wp:group {"metadata":{"name":"Member directory"},"tagName":"section","className":"is-style-window","style":{"layout":{"columnSpan":6}},"layout":{"type":"default"}} -->
-<section class="wp-block-group is-style-window">
-<!-- wp:paragraph -->
-<p>Find other members by name, institution or research area.</p>
-<!-- /wp:paragraph -->
-<!-- wp:paragraph {"className":"aoir-elsewhere"} -->
-<p class="aoir-elsewhere">Members choose whether they appear in the directory from their account page.</p>
-<!-- /wp:paragraph -->
-<!-- wp:buttons -->
-<div class="wp-block-buttons">
-<!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/directory/">Open the Directory</a></div>
-<!-- /wp:button -->
-</div>
-<!-- /wp:buttons -->
+<!-- wp:group {"metadata":{"name":"Member directory"},"tagName":"section","className":"is-style-window flush","style":{"layout":{"columnSpan":12}},"layout":{"type":"default"},"anchor":"directory"} -->
+<section id="directory" class="wp-block-group is-style-window flush">
+<!-- wp:shortcode -->
+[aoir_wa_widget name="directory"]
+<!-- /wp:shortcode -->
 </section>
 <!-- /wp:group -->
 

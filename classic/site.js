@@ -204,6 +204,7 @@
     return m && m[2] !== "online" ? { bw: m[0], colour: m[1] + "color/" + m[2] + ".jpg" } : null;
   }
   function tint(card, on) {
+    if (document.documentElement.classList.contains("photos-colour")) return;
     card.querySelectorAll("img").forEach(function (img) {
       var c = colourOf(img);
       if (on && img.closest("[hidden]")) return;
@@ -211,6 +212,17 @@
       if (!img.getAttribute("data-bw")) img.setAttribute("data-bw", c.bw);
       img.src = on ? c.colour : c.bw;
       img.classList.toggle("in-colour", on);
+    });
+  }
+  // ?photos=colour previews the theme's "Colour" photo style: plain colour photos everywhere.
+  if (/[?&]photos=colou?r\b/.test(location.search)) {
+    document.documentElement.classList.add("photos-colour");
+    document.querySelectorAll("img").forEach(function (img) { var c = colourOf(img); if (c) img.src = c.colour; });
+    document.querySelectorAll("a[href]").forEach(function (a) {
+      if (/\.html(\?|#|$)/.test(a.getAttribute("href")) && !/photos=/.test(a.getAttribute("href"))) {
+        var h = a.getAttribute("href").split("#");
+        a.setAttribute("href", h[0] + (h[0].indexOf("?") > -1 ? "&" : "?") + "photos=colour" + (h[1] ? "#" + h[1] : ""));
+      }
     });
   }
   var CARD = ".postcards li, .aoir-postcard, .hero, .sb-slides li, figure.wp-block-image";

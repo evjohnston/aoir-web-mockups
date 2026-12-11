@@ -11,12 +11,13 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'AOIR_CLASSIC_VERSION', '0.2.6' );
+define( 'AOIR_CLASSIC_VERSION', '0.2.7' );
 
 require_once __DIR__ . '/inc/members.php';
 require_once __DIR__ . '/inc/services.php';
 require_once __DIR__ . '/inc/shop.php';
 require_once __DIR__ . '/inc/photos.php';
+require_once __DIR__ . '/inc/wildapricot.php';
 require_once __DIR__ . '/inc/setup.php';
 require_once __DIR__ . '/inc/legacy.php';
 

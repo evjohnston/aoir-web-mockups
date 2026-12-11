@@ -1,12 +1,12 @@
 # Moving everything onto aoir.org
 
-Goal: one site. Membership, AIR-L, SPIR and the shop all live on the new aoir.org, and the old addresses keep working through redirects.
+Goal: one site. Membership, AIR-L, SPIR and the shop all appear on the new aoir.org, and the old addresses keep working through redirects. Wild Apricot stays AoIR's membership system; aoir.org shows it in its own windows.
 
 | Today | Moves to | What it takes | State |
 |---|---|---|---|
 | spir.aoir.org (OJS) | aoir.org/spir/ | `aoir-spir` plugin + import | **Built**, needs a real WordPress test |
 | shop.aoir.org (Fourthwall) | aoir.org/shop/ | Storefront token | **Built**, needs the token |
-| members.aoir.org (Wild Apricot) | aoir.org/members/, /membership/ | Paid Memberships Pro + data export | Theme ready; setup and import to do |
+| members.aoir.org (Wild Apricot) | shown inside aoir.org/membership/, /members/, /events/, /donate/ | Wild Apricot Login plugin + an API key | **Built**, needs the plugin, key and CSS |
 | lists.aoir.org (Mailman) | aoir.org/mailing-lists/ | Mailman API access + a small plugin | Planned; needs server access |
 
 ## 1. SPIR → aoir.org/spir/
@@ -36,29 +36,33 @@ Fourthwall stays the shop engine: payment, printing, shipping and returns. Its p
 
 Later, the API also supports a cart on aoir.org, so people only leave for the final payment step.
 
-## 3. Membership (members.aoir.org) → aoir.org
+## 3. Membership: Wild Apricot, shown inside aoir.org
 
-Recommended engine: **Paid Memberships Pro** (free core, widely used, Stripe and PayPal). The theme already treats an active PMPro level as "current member", with no other change needed.
+**Wild Apricot stays the membership system.** Dues, renewals (15 January), receipts, the member directory, event registration and donations all keep running there, with no data to move and no cards to re-enter. aoir.org shows it in its own windows, so members never feel they've left the site.
 
-| Wild Apricot feature | On aoir.org |
-|---|---|
-| Levels and dues ($65 / $45 / $15 / lifetime / institutional) | PMPro levels |
-| Join, renew, auto-renew (15 January) | PMPro checkout with recurring billing |
-| Profile, receipts | PMPro account page (`/membership-account/`) |
-| Member directory | PMPro Member Directory add-on (members opt in) |
-| Members-only pages, recordings | Members area template and Members-only block (built) |
-| Conference registration | Event Tickets (or WooCommerce) with a member price, and the PMPro integration |
-| Donations | GiveWP, or a PMPro donation add-on |
-| Google / Microsoft / Apple sign-in | A social-login plugin |
+| What | On aoir.org | How |
+|---|---|---|
+| Logging in | aoir.org's Log In | **Wild Apricot Login** plugin: members sign in with their members.aoir.org account |
+| Members-only pages, recordings, photo uploads | Members area template, Members-only block | Settings → AoIR members lists which Wild Apricot level roles count as members |
+| Membership levels and dues | Membership page, drawn by the theme | Wild Apricot API (`[aoir_wa_levels]`) |
+| Join | Membership page, "Join AoIR" window | Wild Apricot's application form, embedded |
+| Profile, renewal, receipts | Members page, "My Membership" window | Wild Apricot's profile, embedded |
+| Member directory | Members page, "Member directory" window | Wild Apricot's directory, embedded (its privacy settings apply) |
+| Events | Conference and Events pages, drawn by the theme; "Register" opens the form on /events/ | Wild Apricot API (`[aoir_wa_events]`) + the event's registration form, embedded |
+| Donations | Donate page | Wild Apricot's donation form, embedded |
+
+The embedded forms are Wild Apricot's own, so payment and personal details never touch WordPress. They take their look from Wild Apricot; the theme's **assets/wildapricot-widgets.css** makes them black and white in Atkinson Hyperlegible to match.
 
 **Steps**
-1. Build the levels and pages on the new site; test with Stripe in test mode.
-2. Export contacts from Wild Apricot (Contacts → Export: name, email, level, status, renewal date, and the custom fields AoIR uses).
-3. Import with PMPro's "Import Members from CSV", keeping each person's level and **expiry date**, so nobody loses paid-up time.
-4. **Card details can't move.** Wild Apricot won't hand over stored payment methods. Members on auto-renew have to re-enter a card at their next renewal. Email everyone before switching, with a link to set it up.
-5. Email members their new login (a "set your password" link), then switch.
-6. Point `members.aoir.org` DNS at the new site and redirect its common pages (`/Sys/Profile` → `/membership-account/`, `/page-1446871` (Join) → `/membership/`, `/donate` → `/donate/`, everything else → `/members/`).
-7. Keep Wild Apricot read-only for a month or two, then cancel.
+1. Install and activate **Wild Apricot Login** (Plugins → Add New). In Wild Apricot → Settings → Security → Authorized applications, add a *WordPress* application for single sign-on and paste its API key, Client ID and Client secret into the plugin. Turn on its role sync.
+2. Settings → AoIR members: list the roles the plugin created for current members (one per level).
+3. Wild Apricot → Settings → Security → Authorized applications → add a *Server application* with read-only access, and paste its API key into **Settings → Wild Apricot** on aoir.org (for the levels and events lists).
+4. On the same settings page, check each page's address on members.aoir.org (Join is `page-1446871`, Profile `Sys/Profile`, Events `events`, Donate `donate`; add the member directory's page). The page shows the widget address it will embed.
+5. Copy the CSS shown at the bottom of Settings → Wild Apricot into Wild Apricot → Website → Settings → CSS customization.
+6. Test in Safari and Firefox, logged in and out. Wild Apricot widgets need cookies from members.aoir.org; because it's under aoir.org, browsers should allow them, but check. If a browser blocks one, the window shows a link to open the form on members.aoir.org.
+7. Keep members.aoir.org running: it's where the forms live. Point links in emails and old pages at the aoir.org pages instead.
+
+**If AoIR ever moves off Wild Apricot**, the theme also understands Paid Memberships Pro levels (inc/members.php), so the members-only parts keep working; only the embedded windows would change.
 
 ## 4. AIR-L (lists.aoir.org) → aoir.org/mailing-lists/
 
@@ -74,7 +78,7 @@ AIR-L has 7,500+ subscribers. **Mailman should keep doing the sending** in the b
 
 Every old address should 301-redirect to its new home, so bookmarks, citations, search results and links in old emails keep working:
 - **SPIR:** handled by the `aoir-spir` plugin once the domain points at the new site.
-- **members.aoir.org and lists.aoir.org:** point their DNS at the new site and add a redirect list (the Redirection plugin is the easy way). Lists for both are in the sections above.
+- **lists.aoir.org:** point its DNS at the new site and add a redirect list (the Redirection plugin is the easy way); see section 4. **members.aoir.org** stays where it is, since the embedded forms live there.
 - **Inside page content:** when pages are rebuilt, link to the new aoir.org addresses (`/spir/…`, `/membership/`, `/mailing-lists/`), not the old subdomains.
 - **Domain move:** if the new site is built on a temporary address, replace *only that full address* (`https://new-site.example` → `https://aoir.org`) when going live. Never search-and-replace a bare `aoir.org`, or `lists.aoir.org` turns into `lists.lists.aoir.org`.
 - **Check:** run `python3 tools/check_links.py` before and after going live to test every link in the theme, plugin and mockup.

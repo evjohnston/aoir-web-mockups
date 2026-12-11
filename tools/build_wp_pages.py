@@ -220,6 +220,8 @@ def convert(n):
         t = n.strip()
         return para(H.escape(t, quote=False)) if t else ""
     c, t = n.cls(), n.tag
+    if n.attrs.get("data-shortcode"):   # a mockup preview of something the theme draws live (Wild Apricot, photos)
+        return "<!-- wp:shortcode -->\n%s\n<!-- /wp:shortcode -->" % n.attrs["data-shortcode"]
     if t == "svg" or t == "button" or t == "script":
         return ""
     if t in ("h1", "h2", "h3", "h4"):
@@ -387,7 +389,6 @@ FROM_EXPORT = [  # title, slug, parent slug
     ("Diversity and Inclusivity", "diversity-and-inclusivity", ""),
     ("Mailing List Rules and Etiquette", "mailing-list-rules-and-etiquette", "mailing-lists"),
     ("Political Statement Policy and Process", "political-statement-policy-and-process", "about"),
-    ("Support the AoIR Community", "donate", ""),
 ]
 PATTERN_PAGES = [  # title, slug, parent slug, template, pattern slug
     ("Members", "members", "", "members-area", "members-dashboard"),
@@ -395,6 +396,8 @@ PATTERN_PAGES = [  # title, slug, parent slug, template, pattern slug
     ("Shop", "shop", "", "page-wide", "shop"),
     ("Executive Committee", "executivecommittee", "", "page-wide", "executive-committee"),
     ("Photo Archive", "photos", "", "page-wide", "photo-archive"),
+    ("Events", "events", "", "page-wide", "events"),
+    ("Donate", "donate", "", "page-wide", "donate"),
 ]
 
 

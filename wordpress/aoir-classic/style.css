@@ -3,7 +3,7 @@ Theme Name: AoIR Classic
 Theme URI: https://aoir.org/
 Author: Association of Internet Researchers
 Description: Block theme for aoir.org. Black-and-white "Mac Classic" windows, set entirely in Atkinson Hyperlegible, on a solid desktop colour (orange by default). All copy is edited in the block editor; the desktop colour is under Appearance → Editor → Styles → Colors. Includes a Members-only block and a "Members area" page template that work with the Wild Apricot Login plugin.
-Version: 0.2.6
+Version: 0.2.7
 Requires at least: 6.6
 Tested up to: 6.8
 Requires PHP: 7.4
@@ -502,3 +502,16 @@ html.aoir-readable .scrapbook .sb-cap { font-size: 18px; }
 .aoir-product .aoir-sold-out { margin: auto 0 0; align-self: flex-start; border: 1px solid var(--aoir-ink); padding: 2px 8px; font-size: 14px; }
 .aoir-shop-empty, .aoir-shop-more { margin: 12px 0 0; }
 html.aoir-readable .aoir-shop-filter a { box-shadow: none !important; }
+
+/* Wild Apricot inside the windows (inc/wildapricot.php) */
+.aoir-wa { margin: 0; }
+.aoir-wa-frame { display: block; width: 100%; border: 2px solid var(--aoir-ink); background: var(--aoir-paper); box-sizing: border-box; }
+.flush > .aoir-wbody .aoir-wa-frame { border: 0; }
+.aoir-wa-fallback { margin: 8px 0 0 !important; font-size: 14px; }
+.flush > .aoir-wbody .aoir-wa-fallback { padding: 6px 12px 10px; border-top: 1px solid var(--aoir-ink); margin: 0 !important; }
+.aoir-wa-missing { border: 2px dashed var(--aoir-ink); padding: 12px; }
+.aoir-wa-levels li { display: flex; justify-content: space-between; gap: 12px; }
+.aoir-sized .aoir-wa-frame { height: 100% !important; min-height: 240px; }
+
+/* Photo style "Colour" (Media → Community photos): plain colour photos, smooth scaling */
+.aoir-photos-colour img { image-rendering: auto !important; }

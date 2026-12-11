@@ -377,3 +377,6 @@ img.in-colour { image-rendering: auto !important; }
 .photo-year { font-size: 20px; margin: 22px 0 12px; border-bottom: 1px dotted var(--black); padding-bottom: 4px; }
 .photo-year:first-child { margin-top: 0; }
 html.readable .scrapbook .sb-cap { font-size: 18px; }
+
+/* ?photos=colour: preview of the theme's "Colour" photo style */
+html.photos-colour img { image-rendering: auto !important; }

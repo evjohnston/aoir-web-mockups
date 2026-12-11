@@ -1,0 +1,41 @@
+/* aoir.org Classic look for Wild Apricot.
+   Paste into Wild Apricot → Website → Settings → CSS customization.
+   It restyles the forms embedded on aoir.org (join, profile, directory, events, donate)
+   and members.aoir.org itself: black on white, Atkinson Hyperlegible, square fields,
+   rounded Mac buttons. Plain element selectors, so it survives Wild Apricot theme changes. */
+@import url("https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap");
+
+html, body { background: #fff !important; }
+body, body * { font-family: "Atkinson Hyperlegible", Verdana, sans-serif !important; }
+body { color: #000 !important; font-size: 16px !important; line-height: 1.5 !important; }
+h1, h2, h3, h4 { color: #000 !important; font-weight: 700 !important; letter-spacing: 0 !important; }
+a, a:visited { color: #000 !important; text-decoration: underline !important; }
+a:hover { background: #000 !important; color: #fff !important; text-decoration: none !important; }
+
+input[type="text"], input[type="email"], input[type="password"], input[type="tel"], input[type="number"],
+input[type="search"], input[type="url"], input[type="date"], select, textarea {
+  font-size: 16px !important; color: #000 !important; background: #fff !important;
+  border: 2px solid #000 !important; border-radius: 0 !important;
+  box-shadow: inset 2px 2px 0 #ddd !important; padding: 6px 8px !important;
+}
+input[type="checkbox"], input[type="radio"] { accent-color: #000; width: 18px; height: 18px; }
+label, .fieldLabel, .fieldSubContainer label { color: #000 !important; }
+
+input[type="submit"], input[type="button"], button, .button, a.button, .typeButton {
+  font-weight: 700 !important; font-size: 16px !important; color: #000 !important; background: #fff !important;
+  border: 2px solid #000 !important; border-radius: 9px !important;
+  box-shadow: 2px 2px 0 #000 !important; padding: 8px 18px !important; text-shadow: none !important;
+  background-image: none !important; cursor: pointer;
+}
+input[type="submit"]:active, input[type="button"]:active, button:active, .button:active { background: #000 !important; color: #fff !important; box-shadow: none !important; transform: translate(2px, 2px); }
+input[type="submit"]:focus-visible, button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #000 !important; outline-offset: 2px !important; }
+
+table { border-collapse: collapse !important; }
+th { background: #ddd !important; color: #000 !important; font-weight: 400 !important; border-bottom: 1px solid #000 !important; text-align: left; }
+td { border-bottom: 1px dotted #999 !important; }
+tr:hover td { background: #000 !important; color: #fff !important; }
+tr:hover td a { color: #fff !important; }
+
+/* errors and notices stay readable without colour */
+.errorMessage, .mandatorySymbol, .error { color: #000 !important; font-weight: 700 !important; }
+.errorMessage, .infoMessage, .warningMessage { border: 2px solid #000 !important; background: #fff !important; padding: 8px 10px !important; }
