@@ -166,15 +166,86 @@ function aoir_wa_levels() {
 	} );
 }
 
-/** Upcoming public events, soonest first. */
+/**
+ * Upcoming public events, soonest first. Each: Id, Name, StartDate, Location, RegistrationEnabled, Summary.
+ * With an API key they come from the API; without one, from the events page's public RSS feed.
+ */
 function aoir_wa_events() {
-	return aoir_wa_cached( 'events', HOUR_IN_SECONDS, function () {
-		$res = aoir_wa_get( '/events', array( '$filter' => 'IsUpcoming eq true', '$sort' => 'ByStartDate asc', '$top' => 100 ) );
-		if ( is_wp_error( $res ) ) {
-			return $res;
+	if ( aoir_wa_settings()['api_key'] ) {
+		return aoir_wa_cached( 'events', HOUR_IN_SECONDS, function () {
+			$res = aoir_wa_get( '/events', array( '$filter' => 'IsUpcoming eq true', '$sort' => 'ByStartDate asc', '$top' => 100 ) );
+			if ( is_wp_error( $res ) ) {
+				return $res;
+			}
+			$events = isset( $res['Events'] ) ? (array) $res['Events'] : array();
+			return array_values( array_filter( $events, function ( $e ) { return isset( $e['AccessLevel'] ) && 'Public' === $e['AccessLevel']; } ) );
+		} );
+	}
+	return aoir_wa_cached( 'events_feed', HOUR_IN_SECONDS, function () {
+		$addr = aoir_wa_address( 'events' );
+		if ( ! $addr ) {
+			return array();
 		}
-		$events = isset( $res['Events'] ) ? (array) $res['Events'] : array();
-		return array_values( array_filter( $events, function ( $e ) { return isset( $e['AccessLevel'] ) && 'Public' === $e['AccessLevel']; } ) );
+		include_once ABSPATH . WPINC . '/feed.php';
+		$feed = fetch_feed( strtok( $addr['page'], '?' ) . '/RSS' );
+		if ( is_wp_error( $feed ) ) {
+			return $feed;
+		}
+		$events = array();
+		foreach ( $feed->get_items( 0, 100 ) as $item ) {
+			if ( ! preg_match( '#event-(\d+)#', (string) $item->get_permalink(), $m ) ) {
+				continue;
+			}
+			$summary  = trim( preg_replace( '/\s+/', ' ', wp_strip_all_tags( (string) $item->get_description() ) ) );
+			$events[] = array(
+				'Id'                  => (int) $m[1],
+				'Name'                => wp_strip_all_tags( (string) $item->get_title() ),
+				'StartDate'           => '',
+				'Location'            => '',
+				'RegistrationEnabled' => true,
+				'Summary'             => wp_html_excerpt( $summary, 160, '…' ),
+			);
+		}
+		return $events;
+	} );
+}
+
+/**
+ * The most recent public events, newest first (shown when nothing is coming up).
+ * With an API key they come from the API; without one, from the "Past events" list on the public events page.
+ */
+function aoir_wa_past_events() {
+	if ( aoir_wa_settings()['api_key'] ) {
+		return aoir_wa_cached( 'past_events', 6 * HOUR_IN_SECONDS, function () {
+			$res = aoir_wa_get( '/events', array( '$filter' => 'IsUpcoming eq false', '$sort' => 'ByStartDate desc', '$top' => 20 ) );
+			if ( is_wp_error( $res ) ) {
+				return $res;
+			}
+			$events = isset( $res['Events'] ) ? (array) $res['Events'] : array();
+			return array_values( array_filter( $events, function ( $e ) { return isset( $e['AccessLevel'] ) && 'Public' === $e['AccessLevel']; } ) );
+		} );
+	}
+	return aoir_wa_cached( 'past_events_page', 6 * HOUR_IN_SECONDS, function () {
+		$addr = aoir_wa_address( 'events' );
+		if ( ! $addr ) {
+			return array();
+		}
+		$res = wp_remote_get( $addr['widget'], array( 'timeout' => 15 ) );
+		if ( is_wp_error( $res ) || 200 !== wp_remote_retrieve_response_code( $res ) ) {
+			return is_wp_error( $res ) ? $res : new WP_Error( 'aoir_wa_page', 'Events page didn\'t answer' );
+		}
+		// <tr id="idPastEvent_6631861"><td class="left"> 14 Oct 2026 </td><td><a … class="pastEventLink" …>#AoIR2026 Regenerations</a>
+		preg_match_all( '#idPastEvent_(\d+)".*?<td[^>]*>\s*([^<]+?)\s*</td>.*?pastEventLink[^>]*>(.*?)</a>#s', wp_remote_retrieve_body( $res ), $rows, PREG_SET_ORDER );
+		$events = array();
+		foreach ( $rows as $r ) {
+			$events[] = array(
+				'Id'        => (int) $r[1],
+				'Name'      => html_entity_decode( wp_strip_all_tags( $r[3] ), ENT_QUOTES, 'UTF-8' ),
+				'StartDate' => trim( $r[2] ),
+				'Location'  => '',
+			);
+		}
+		return $events;
 	} );
 }
 
@@ -187,13 +258,17 @@ function aoir_wa_event_link( $id ) {
 /* --------------------------------------------------- shortcodes */
 
 add_shortcode( 'aoir_wa_widget', function ( $atts ) {
-	$atts    = shortcode_atts( array( 'name' => 'join', 'height' => 0 ), $atts, 'aoir_wa_widget' );
+	$atts    = shortcode_atts( array( 'name' => 'join', 'height' => 0, 'list' => '' ), $atts, 'aoir_wa_widget' );
 	$widgets = aoir_wa_widgets();
 	$name    = sanitize_key( $atts['name'] );
 	if ( ! isset( $widgets[ $name ] ) ) {
 		return '';
 	}
 	$event = 'events' === $name && isset( $_GET['event'] ) ? absint( $_GET['event'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification
+	if ( 'events' === $name && ! $event && empty( $atts['list'] ) ) {
+		// The Events page draws the list itself; this window only opens for one event's form.
+		return '<span class="aoir-wa-hide-window" hidden></span>';
+	}
 	$addr  = aoir_wa_address( $name, $event );
 	if ( ! $addr ) {
 		return current_user_can( 'manage_options' )
@@ -203,7 +278,12 @@ add_shortcode( 'aoir_wa_widget', function ( $atts ) {
 	$height = (int) $atts['height'] ? (int) $atts['height'] : $widgets[ $name ][1];
 	/* translators: %s: what the form is, e.g. "Membership application (Join)" */
 	$title = sprintf( __( 'Wild Apricot: %s', 'aoir-classic' ), $widgets[ $name ][0] );
-	return '<div class="aoir-wa" data-wa="' . esc_attr( $name ) . '">'
+	$back = '';
+	if ( $event ) {
+		$page = get_page_by_path( 'events' );
+		$back = '<p class="aoir-wa-note"><a href="' . esc_url( $page ? get_permalink( $page ) : home_url( '/events/' ) ) . '">' . esc_html__( '← All events', 'aoir-classic' ) . '</a></p>';
+	}
+	return '<div class="aoir-wa" data-wa="' . esc_attr( $name ) . '">' . $back
 		. '<iframe class="aoir-wa-frame" src="' . esc_url( $addr['widget'] ) . '" title="' . esc_attr( $title ) . '" style="height:' . $height . 'px" loading="lazy" allow="payment" referrerpolicy="strict-origin-when-cross-origin"></iframe>'
 		. '<p class="aoir-wa-fallback">' . esc_html__( 'Form not showing? Your browser may be blocking it.', 'aoir-classic' ) . ' <a href="' . esc_url( $addr['page'] ) . '">' . esc_html__( 'Open it on members.aoir.org', 'aoir-classic' ) . '</a></p>'
 		. '</div>';
@@ -233,23 +313,45 @@ add_shortcode( 'aoir_wa_levels', function () {
 } );
 
 add_shortcode( 'aoir_wa_events', function ( $atts ) {
-	$atts   = shortcode_atts( array( 'limit' => 5 ), $atts, 'aoir_wa_events' );
-	$events = array_slice( aoir_wa_events(), 0, max( 1, (int) $atts['limit'] ) );
-	$all    = get_page_by_path( 'events' ) ? get_permalink( get_page_by_path( 'events' ) ) : home_url( '/events/' );
-	if ( ! $events ) {
-		return '<p>' . esc_html__( 'No upcoming events are open yet.', 'aoir-classic' ) . ' <a href="' . esc_url( $all ) . '">' . esc_html__( 'All events', 'aoir-classic' ) . '</a></p>';
+	$atts     = shortcode_atts( array( 'limit' => 5 ), $atts, 'aoir_wa_events' );
+	$limit    = max( 1, (int) $atts['limit'] );
+	$events   = array_slice( aoir_wa_events(), 0, $limit );
+	$page     = get_page_by_path( 'events' );
+	$all      = $page ? get_permalink( $page ) : home_url( '/events/' );
+	$on_page  = $page && is_page( $page->ID );
+	$note     = '';
+	$upcoming = (bool) $events;
+	if ( ! $upcoming ) {
+		// Nothing coming up: say so, and show the most recent events instead of an empty window.
+		$events = array_slice( aoir_wa_past_events(), 0, min( $limit, 5 ) );
+		$note   = '<p class="aoir-wa-note"><strong>' . esc_html__( 'No upcoming events yet.', 'aoir-classic' ) . '</strong> '
+			. ( $events ? esc_html__( 'The most recent ones:', 'aoir-classic' ) : '' )
+			. ( $on_page ? '' : ' <a href="' . esc_url( $all ) . '">' . esc_html__( 'All events', 'aoir-classic' ) . '</a>' ) . '</p>';
+		if ( ! $events ) {
+			if ( ! aoir_wa_address( 'events' ) && current_user_can( 'manage_options' ) ) {
+				$note .= '<p class="aoir-wa-note aoir-wa-missing">' . sprintf( /* translators: %s: settings link */ esc_html__( 'Add the Wild Apricot events page under %s.', 'aoir-classic' ), '<a href="' . esc_url( admin_url( 'options-general.php?page=aoir-wildapricot' ) ) . '">' . esc_html__( 'Settings → Wild Apricot', 'aoir-classic' ) . '</a>' ) . '</p>';
+			}
+			return $note;
+		}
 	}
 	$rows = '';
 	foreach ( $events as $e ) {
-		$start = isset( $e['StartDate'] ) ? strtotime( $e['StartDate'] ) : 0;
+		$start = ! empty( $e['StartDate'] ) ? strtotime( $e['StartDate'] ) : 0;
 		$when  = $start ? wp_date( get_option( 'date_format' ), $start ) : '';
-		$open  = ! empty( $e['RegistrationEnabled'] );
-		$rows .= '<tr><td><a href="' . esc_url( aoir_wa_event_link( $e['Id'] ) ) . '">' . esc_html( $e['Name'] ) . '</a></td>'
+		$link  = aoir_wa_event_link( $e['Id'] );
+		$about = ! empty( $e['Summary'] ) ? '<br><span class="aoir-wa-summary">' . esc_html( $e['Summary'] ) . '</span>' : '';
+		if ( ! $upcoming ) {
+			$state = '<a href="' . esc_url( $link ) . '">' . esc_html__( 'Details', 'aoir-classic' ) . '</a>';
+		} elseif ( ! empty( $e['RegistrationEnabled'] ) ) {
+			$state = '<a href="' . esc_url( $link ) . '">' . esc_html__( 'Register', 'aoir-classic' ) . '</a>';
+		} else {
+			$state = esc_html__( 'Not open yet', 'aoir-classic' );
+		}
+		$rows .= '<tr><td><a href="' . esc_url( $link ) . '">' . esc_html( $e['Name'] ) . '</a>' . $about . '</td>'
 			. '<td>' . esc_html( $when ) . '</td>'
-			. '<td>' . esc_html( isset( $e['Location'] ) ? $e['Location'] : '' ) . '</td>'
-			. '<td>' . ( $open ? '<a href="' . esc_url( aoir_wa_event_link( $e['Id'] ) ) . '">' . esc_html__( 'Register', 'aoir-classic' ) . '</a>' : esc_html__( 'Not open yet', 'aoir-classic' ) ) . '</td></tr>';
+			. '<td>' . $state . '</td></tr>';
 	}
-	return '<figure class="wp-block-table is-style-finder aoir-wa-events"><table><thead><tr><th>' . esc_html__( 'Event', 'aoir-classic' ) . '</th><th>' . esc_html__( 'Date', 'aoir-classic' ) . '</th><th>' . esc_html__( 'Where', 'aoir-classic' ) . '</th><th>' . esc_html__( 'Registration', 'aoir-classic' ) . '</th></tr></thead><tbody>' . $rows . '</tbody></table></figure>';
+	return $note . '<figure class="wp-block-table is-style-finder aoir-wa-events"><table><thead><tr><th>' . esc_html__( 'Event', 'aoir-classic' ) . '</th><th>' . esc_html__( 'Date', 'aoir-classic' ) . '</th><th>' . esc_html( $upcoming ? __( 'Registration', 'aoir-classic' ) : __( 'Event page', 'aoir-classic' ) ) . '</th></tr></thead><tbody>' . $rows . '</tbody></table></figure>';
 } );
 
 /* --------------------------------------------------- settings: Settings → Wild Apricot */

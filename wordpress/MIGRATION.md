@@ -48,7 +48,7 @@ Later, the API also supports a cart on aoir.org, so people only leave for the fi
 | Join | Membership page, "Join AoIR" window | Wild Apricot's application form, embedded |
 | Profile, renewal, receipts | Members page, "My Membership" window | Wild Apricot's profile, embedded |
 | Member directory | Not used yet (AoIR has none). If one is set up, add its page under Settings → Wild Apricot and a window with `[aoir_wa_widget name="directory"]` | Wild Apricot's directory, embedded (its privacy settings apply) |
-| Events | Conference and Events pages, drawn by the theme; "Register" opens the form on /events/ | Wild Apricot API (`[aoir_wa_events]`) + the event's registration form, embedded |
+| Events | Conference and Events pages (Events is in the menu bar), drawn by the theme; picking an event opens its registration form on /events/ | Wild Apricot's public events feed and page, or the API if a key is set (`[aoir_wa_events]`), + the event's form, embedded |
 | Donations | Donate page | Wild Apricot's donation form, embedded |
 
 The embedded forms are Wild Apricot's own, so payment and personal details never touch WordPress. They take their look from Wild Apricot; the theme's **assets/wildapricot-widgets.css** makes them black and white in Atkinson Hyperlegible to match.
@@ -56,7 +56,7 @@ The embedded forms are Wild Apricot's own, so payment and personal details never
 **Steps**
 1. Install and activate **Wild Apricot Login** (Plugins → Add New). In Wild Apricot → Settings → Security → Authorized applications, add a *WordPress* application for single sign-on and paste its API key, Client ID and Client secret into the plugin. Turn on its role sync.
 2. Settings → AoIR members: list the roles the plugin created for current members (one per level).
-3. Wild Apricot → Settings → Security → Authorized applications → add a *Server application* with read-only access, and paste its API key into **Settings → Wild Apricot** on aoir.org (for the levels and events lists).
+3. Wild Apricot → Settings → Security → Authorized applications → add a *Server application* with read-only access, and paste its API key into **Settings → Wild Apricot** on aoir.org. It's optional: without it the dues show the published prices, and events are read from the events page's public feed.
 4. On the same settings page, check each page's address on members.aoir.org (Join `join`, Profile `Sys/Profile`, Events `page-1446872`, Donate `donate`; Member directory stays empty until AoIR has one). The page shows the widget address it will embed.
 5. Copy the CSS shown at the bottom of Settings → Wild Apricot into Wild Apricot → Website → Settings → CSS customization.
 6. Test in Safari and Firefox, logged in and out. Wild Apricot widgets need cookies from members.aoir.org; because it's under aoir.org, browsers should allow them, but check. If a browser blocks one, the window shows a link to open the form on members.aoir.org.

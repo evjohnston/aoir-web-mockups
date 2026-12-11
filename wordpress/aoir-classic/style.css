@@ -3,7 +3,7 @@ Theme Name: AoIR Classic
 Theme URI: https://aoir.org/
 Author: Association of Internet Researchers
 Description: Block theme for aoir.org. Black-and-white "Mac Classic" windows, set entirely in Atkinson Hyperlegible, on a solid desktop colour (orange by default). All copy is edited in the block editor; the desktop colour is under Appearance → Editor → Styles → Colors. Includes a Members-only block and a "Members area" page template that work with the Wild Apricot Login plugin.
-Version: 0.2.7
+Version: 0.2.8
 Requires at least: 6.6
 Tested up to: 6.8
 Requires PHP: 7.4
@@ -515,3 +515,10 @@ html.aoir-readable .aoir-shop-filter a { box-shadow: none !important; }
 
 /* Photo style "Colour" (Media → Community photos): plain colour photos, smooth scaling */
 .aoir-photos-colour img { image-rendering: auto !important; }
+.aoir-wa-note { margin: 0 !important; padding: 12px 14px; }
+.flush > .aoir-wbody .aoir-wa-note + .aoir-wa-events { border-top: 1px solid var(--aoir-ink); }
+.flush > .aoir-wbody .aoir-wa-missing { margin: 0 14px 14px !important; }
+/* Events page: the registration window only appears once an event is picked */
+.is-style-window:has(> .aoir-wbody .aoir-wa-hide-window) { display: none !important; }
+.aoir-wa-summary { font-size: 14px; }
+.aoir-icon-events { --aoir-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath d='M1.5 4.5 H14.5 V7 a1.5 1.5 0 0 0 0 3 V12.5 H1.5 V10 a1.5 1.5 0 0 0 0 -3 Z' fill='%23fff' stroke='%23000'/%3E%3Crect x='10' y='5' width='1' height='1'/%3E%3Crect x='10' y='7' width='1' height='1'/%3E%3Crect x='10' y='9' width='1' height='1'/%3E%3Crect x='10' y='11' width='1' height='1'/%3E%3Crect x='3' y='7' width='5' height='1'/%3E%3Crect x='3' y='9' width='4' height='1'/%3E%3C/svg%3E"); }

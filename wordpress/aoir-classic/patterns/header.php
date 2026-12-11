@@ -18,6 +18,7 @@
 <!-- wp:navigation-link {"label":"About","url":"/about/","kind":"custom"} /-->
 <!-- wp:navigation-link {"label":"News","url":"/news/","kind":"custom"} /-->
 <!-- wp:navigation-link {"label":"Conference","url":"/conference/","kind":"custom"} /-->
+<!-- wp:navigation-link {"label":"Events","url":"/events/","kind":"custom"} /-->
 <!-- wp:navigation-link {"label":"Publications","url":"/publications/","kind":"custom"} /-->
 <!-- wp:navigation-link {"label":"AIR-L","url":"/mailing-lists/","kind":"custom"} /-->
 <!-- wp:navigation-link {"label":"Membership","url":"/membership/","kind":"custom"} /-->
