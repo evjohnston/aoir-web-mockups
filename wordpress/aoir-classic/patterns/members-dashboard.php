@@ -18,7 +18,7 @@ $m = aoir_members_settings();
 <h1 class="wp-block-heading">Welcome back, [aoir_member]</h1>
 <!-- /wp:heading -->
 <!-- wp:paragraph {"fontSize":"reading"} -->
-<p class="has-reading-font-size">Everything that comes with your AoIR membership, in one place: recordings, conference registration, the member directory, your aoir.social account and your AIR-L settings.</p>
+<p class="has-reading-font-size">Everything that comes with your AoIR membership, in one place: recordings, conference registration, your aoir.social account and your AIR-L settings.</p>
 <!-- /wp:paragraph -->
 <!-- wp:buttons -->
 <div class="wp-block-buttons">
@@ -75,14 +75,6 @@ $m = aoir_members_settings();
 <!-- wp:list-item --><li><a href="/awards/">Awards and travel scholarships</a></li><!-- /wp:list-item -->
 </ul>
 <!-- /wp:list -->
-</section>
-<!-- /wp:group -->
-
-<!-- wp:group {"metadata":{"name":"Member directory"},"tagName":"section","className":"is-style-window flush","style":{"layout":{"columnSpan":12}},"layout":{"type":"default"},"anchor":"directory"} -->
-<section id="directory" class="wp-block-group is-style-window flush">
-<!-- wp:shortcode -->
-[aoir_wa_widget name="directory"]
-<!-- /wp:shortcode -->
 </section>
 <!-- /wp:group -->
 

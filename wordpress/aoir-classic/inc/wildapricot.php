@@ -31,10 +31,10 @@ function aoir_wa_settings() {
 	return wp_parse_args( is_array( $saved ) ? $saved : array(), array(
 		'site'      => 'https://members.aoir.org',
 		'api_key'   => '',
-		'join'      => 'page-1446871',
+		'join'      => 'join',
 		'profile'   => 'Sys/Profile',
 		'directory' => '',
-		'events'    => 'events',
+		'events'    => 'page-1446872',
 		'donate'    => 'donate',
 	) );
 }
@@ -52,8 +52,8 @@ function aoir_wa_widgets() {
 
 /**
  * Address of a Wild Apricot page and of its widget version.
- * A page "page-1446871" on members.aoir.org is https://members.aoir.org/page-1446871, and its widget
- * https://members.aoir.org/widget/page-1446871. A full address pasted into the setting also works.
+ * A page "page-1446872" on members.aoir.org is https://members.aoir.org/page-1446872, and its widget
+ * https://members.aoir.org/widget/page-1446872. A full address pasted into the setting also works.
  *
  * @return array{page:string,widget:string}|null
  */
@@ -299,7 +299,7 @@ function aoir_wa_settings_page() {
 					<p class="description"><?php echo $a ? esc_html( sprintf( /* translators: %s: widget address */ __( 'Embeds %s', 'aoir-classic' ), $a['widget'] ) ) : esc_html__( 'Not set: the page shows nothing here.', 'aoir-classic' ); ?></p></td></tr>
 				<?php endforeach; ?>
 			</table>
-			<p class="description"><?php esc_html_e( 'Each page is its address on the Wild Apricot site (e.g. page-1446871, or the full https:// address). The widget version is the same address with /widget/ before the page, as in Website → Settings → Widgets code.', 'aoir-classic' ); ?></p>
+			<p class="description"><?php esc_html_e( 'Each page is its address on the Wild Apricot site (e.g. join or page-1446872, or the full https:// address). The widget version is the same address with /widget/ before the page, as in Website → Settings → Widgets code.', 'aoir-classic' ); ?></p>
 			<?php submit_button(); ?>
 		</form>
 		<h2><?php esc_html_e( 'Make the widgets match the site', 'aoir-classic' ); ?></h2>
